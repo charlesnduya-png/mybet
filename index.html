@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyBet — Sports Betting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <a class="logo" href="/" aria-label="MyBet home">
+          <span class="logo-word" aria-hidden="true">
+            <span class="logo-my">My</span><span class="logo-bet">Bet</span>
+          </span>
+        </a>
+
+        <nav class="product-nav" aria-label="Products">
+          <a class="is-active" href="#">Sports</a>
+          <a href="#">Live</a>
+          <a href="#">Virtuals</a>
+          <a href="#">Casino</a>
+          <a href="#">Jackpot</a>
+          <a class="nav-news" href="#" title="Match news only on MyBet">
+            <span class="nav-news-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+                <path d="M2 3.5h9.5A1.5 1.5 0 0 1 13 5v6.5H3.5A1.5 1.5 0 0 1 2 10V3.5Z" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M13 6.5h1v4a1.5 1.5 0 0 1-1.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M4.5 6.5h5M4.5 9h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="nav-news-text">News</span>
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="balance-chip" title="Demo balance">
+            <span>Bal</span>
+            <strong id="balanceLabel">KSh 2,500.00</strong>
+          </div>
+          <button class="btn btn-outline" type="button" id="loginBtn">Login</button>
+          <button class="btn btn-accent" type="button" id="registerBtn">Register</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Sports & leagues">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="Search teams or leagues…" />
+        </div>
+
+        <h2 class="side-title">Popular</h2>
+        <ul class="league-list" id="leagueList">
+          <li><button class="league is-active" data-league="all" type="button"><span>🔥</span> All Matches</button></li>
+          <li><button class="league" data-league="live" type="button"><span class="live-dot"></span> Live Now</button></li>
+          <li><button class="league" data-league="epl" type="button"><span>🏴󠁧󠁢󠁥󠁮󠁧󠁿</span> Premier League</button></li>
+          <li><button class="league" data-league="laliga" type="button"><span>🇪🇸</span> La Liga</button></li>
+          <li><button class="league" data-league="seriea" type="button"><span>🇮🇹</span> Serie A</button></li>
+          <li><button class="league" data-league="bundesliga" type="button"><span>🇩🇪</span> Bundesliga</button></li>
+          <li><button class="league" data-league="ucl" type="button"><span>⭐</span> Champions League</button></li>
+          <li><button class="league" data-league="afcon" type="button"><span>🌍</span> AFCON Qualifiers</button></li>
+          <li><button class="league" data-league="kepl" type="button"><span>🇰🇪</span> Kenya Premier League</button></li>
+        </ul>
+
+        <h2 class="side-title">More sports</h2>
+        <ul class="sport-list">
+          <li><button type="button">Basketball</button></li>
+          <li><button type="button">Tennis</button></li>
+          <li><button type="button">Rugby</button></li>
+          <li><button type="button">Cricket</button></li>
+        </ul>
+      </aside>
+
+      <main class="main">
+        <section class="hero-banners" aria-label="Promotions">
+          <article class="banner banner-1">
+            <div>
+              <p class="banner-kicker">Today’s special</p>
+              <h2>Boosted odds on EPL</h2>
+              <p>Pick 3+ legs and unlock up to 50% odds boost.</p>
+            </div>
+            <button class="btn btn-dark" type="button">Bet now</button>
+          </article>
+          <article class="banner banner-2">
+            <div>
+              <p class="banner-kicker">Jackpot</p>
+              <h2>13-game jackpot</h2>
+              <p>Pool standing at <strong>KSh 15,240,000</strong></p>
+            </div>
+            <button class="btn btn-dark" type="button">Play jackpot</button>
+          </article>
+        </section>
+
+        <div class="filters">
+          <div class="tabs" role="tablist">
+            <button class="tab is-active" data-filter="all" type="button">Highlights</button>
+            <button class="tab" data-filter="live" type="button">Live</button>
+            <button class="tab" data-filter="today" type="button">Today</button>
+            <button class="tab" data-filter="tomorrow" type="button">Tomorrow</button>
+          </div>
+          <div class="market-label">1X2</div>
+        </div>
+
+        <section class="matches" id="matches" aria-live="polite"></section>
+      </main>
+
+      <aside class="betslip" aria-label="Bet slip">
+        <div class="betslip-head">
+          <h2>Bet Slip <span id="slipCount">0</span></h2>
+          <button class="link-btn" id="clearSlip" type="button">Clear</button>
+        </div>
+
+        <div class="slip-tabs">
+          <button class="is-active" data-slip="multi" type="button">Multi</button>
+          <button data-slip="single" type="button">Singles</button>
+        </div>
+
+        <div class="slip-empty" id="slipEmpty">
+          <p>Your bet slip is empty</p>
+          <span>Tap odds to add selections</span>
+        </div>
+
+        <ul class="slip-list" id="slipList"></ul>
+
+        <div class="slip-footer" id="slipFooter" hidden>
+          <div class="stake-row">
+            <label for="stakeInput">Stake (KSh)</label>
+            <input id="stakeInput" type="number" min="10" step="10" value="50" />
+          </div>
+          <div class="quick-stakes">
+            <button type="button" data-stake="50">50</button>
+            <button type="button" data-stake="100">100</button>
+            <button type="button" data-stake="200">200</button>
+            <button type="button" data-stake="500">500</button>
+          </div>
+          <div class="summary">
+            <div><span>Total odds</span><strong id="totalOdds">0.00</strong></div>
+            <div><span>Potential win</span><strong id="potentialWin">KSh 0.00</strong></div>
+          </div>
+          <button class="btn btn-place" id="placeBet" type="button">Place Bet</button>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile">
+      <button class="is-active" data-mobile="home" type="button">
+        <span>🏠</span> Home
+      </button>
+      <button data-mobile="live" type="button">
+        <span>🔴</span> Live
+      </button>
+      <button class="slip-fab" data-mobile="slip" type="button">
+        <span class="fab-count" id="fabCount">0</span>
+        Slip
+      </button>
+      <button data-mobile="casino" type="button">
+        <span>🎰</span> Casino
+      </button>
+      <button data-mobile="account" type="button">
+        <span>👤</span> Account
+      </button>
+    </nav>
+
+    <footer class="footer">
+      <p>MyBet demo sportsbook. Visual style inspired by 1xBet. Not affiliated with 1xBet. 18+ · Gamble responsibly.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
