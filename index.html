@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=news8" />
 </head>
 <body>
   <div class="app">
@@ -20,12 +20,12 @@
         </a>
 
         <nav class="product-nav" aria-label="Products">
-          <a class="is-active" href="#">Sports</a>
-          <a href="#">Live</a>
+          <a class="is-active" href="#" data-view="sports" id="navSports">Sports</a>
+          <a href="#" data-view="sports">Live</a>
           <a href="#">Virtuals</a>
           <a href="#">Casino</a>
           <a href="#">Jackpot</a>
-          <a class="nav-news" href="#" title="Match news only on MyBet">
+          <a class="nav-news" href="#news" data-view="news" id="navNews" title="soccer.co.ke news &amp; scores">
             <span class="nav-news-icon" aria-hidden="true">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
                 <path d="M2 3.5h9.5A1.5 1.5 0 0 1 13 5v6.5H3.5A1.5 1.5 0 0 1 2 10V3.5Z" stroke="currentColor" stroke-width="1.4"/>
@@ -48,7 +48,31 @@
       </div>
     </header>
 
-    <div class="layout">
+    <section class="news-view" id="newsView" hidden aria-label="Football news hub">
+      <nav class="news-hub-nav" id="newsHubNav" aria-label="Football sections">
+        <button type="button" class="is-active" data-hub="/">Top Stories</button>
+        <button type="button" data-hub="/fixtures">Matches</button>
+        <button type="button" data-hub="/standings">Table</button>
+        <button type="button" data-hub="/fixtures">Live Scores</button>
+        <button type="button" data-hub="/news">News</button>
+        <button type="button" data-hub="/kenya-football">Kenya</button>
+        <button type="button" data-hub="/transfers">Transfers</button>
+        <button type="button" data-hub="/scorers">Players</button>
+        <button type="button" data-hub="/teams">Clubs</button>
+        <button type="button" data-hub="/news">Video</button>
+        <button type="button" class="news-hub-live" data-hub="/fixtures">Watch Live</button>
+      </nav>
+      <iframe
+        id="soccerHub"
+        class="soccer-hub-iframe"
+        title="Football news &amp; scores"
+        allow="fullscreen"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </section>
+
+    <div class="layout" id="sportsLayout">
       <aside class="sidebar" aria-label="Sports & leagues">
         <div class="search-wrap">
           <input type="search" id="searchInput" placeholder="Search teams or leagues…" />
@@ -158,8 +182,8 @@
         <span class="fab-count" id="fabCount">0</span>
         Slip
       </button>
-      <button data-mobile="casino" type="button">
-        <span>🎰</span> Casino
+      <button class="mobile-news" data-mobile="news" type="button">
+        <span class="mobile-news-icon" aria-hidden="true">📰</span> News
       </button>
       <button data-mobile="account" type="button">
         <span>👤</span> Account
@@ -172,6 +196,6 @@
   </div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=news8"></script>
 </body>
 </html>

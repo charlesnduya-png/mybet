@@ -332,7 +332,82 @@ function placeBet() {
   showToast(`Bet placed · ${money(stakeTotal)} staked`);
 }
 
+function soccerHubBase() {
+  const host = location.hostname;
+  return host === "localhost" || host === "127.0.0.1"
+    ? "http://localhost:3000"
+    : "https://soccer.co.ke";
+}
+
+function soccerHubUrl(path = "/") {
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  const url = new URL(clean, soccerHubBase());
+  url.searchParams.set("embed", "mybet");
+  url.searchParams.set("v", "6");
+  return url.toString();
+}
+
+function setHubPath(path) {
+  const iframe = document.getElementById("soccerHub");
+  const hub = soccerHubUrl(path);
+  if (!iframe) return;
+  iframe.setAttribute("src", hub);
+
+  document.querySelectorAll("#newsHubNav button").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.hub === path);
+  });
+}
+
+function setView(view) {
+  const app = document.querySelector(".app");
+  const newsView = document.getElementById("newsView");
+  const iframe = document.getElementById("soccerHub");
+  const isNews = view === "news";
+
+  app.classList.toggle("is-news", isNews);
+  newsView.hidden = !isNews;
+
+  document.querySelectorAll(".product-nav a").forEach((a) => a.classList.remove("is-active"));
+  document.querySelectorAll(".mobile-nav button").forEach((b) => b.classList.remove("is-active"));
+  if (isNews) {
+    document.getElementById("navNews").classList.add("is-active");
+    document.querySelector('.mobile-nav button[data-mobile="news"]')?.classList.add("is-active");
+  } else {
+    document.getElementById("navSports").classList.add("is-active");
+    document.querySelector('.mobile-nav button[data-mobile="home"]')?.classList.add("is-active");
+  }
+
+  if (isNews && iframe) {
+    const active = document.querySelector("#newsHubNav button.is-active");
+    const path = active?.dataset.hub || "/";
+    const hub = soccerHubUrl(path);
+    // iframe.src is never empty in browsers (falls back to parent URL), so use the attribute.
+    if (iframe.getAttribute("src") !== hub) {
+      iframe.setAttribute("src", hub);
+    }
+  }
+
+  if (isNews) {
+    history.replaceState(null, "", "#news");
+  } else if (location.hash === "#news") {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+
 function bindUI() {
+  document.querySelector(".product-nav").addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-view]");
+    if (!link) return;
+    e.preventDefault();
+    setView(link.dataset.view);
+  });
+
+  document.getElementById("newsHubNav").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-hub]");
+    if (!btn) return;
+    setHubPath(btn.dataset.hub);
+  });
+
   document.getElementById("leagueList").addEventListener("click", (e) => {
     const btn = e.target.closest(".league");
     if (!btn) return;
@@ -411,10 +486,19 @@ function bindUI() {
   document.querySelector(".mobile-nav").addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
+
+    const view = btn.dataset.mobile;
+    if (view === "news") {
+      setView("news");
+      return;
+    }
+    if (view === "home" || view === "live" || view === "account") {
+      setView("sports");
+    }
+
     document.querySelectorAll(".mobile-nav button").forEach((b) => b.classList.remove("is-active"));
     btn.classList.add("is-active");
 
-    const view = btn.dataset.mobile;
     if (view === "slip") {
       els.betslip.classList.toggle("is-open-mobile");
     } else {
@@ -434,3 +518,4 @@ bindUI();
 renderMatches();
 renderSlip();
 els.balanceLabel.textContent = money(state.balance);
+if (location.hash === "#news") setView("news");
