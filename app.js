@@ -339,11 +339,13 @@ function soccerHubBase() {
     : "https://soccer.co.ke";
 }
 
-function soccerHubUrl(path = "/") {
-  const clean = path.startsWith("/") ? path : `/${path}`;
+function soccerHubUrl(path = "/news") {
+  // Never load the soccer homepage hero ("EUROPE & BEYOND") inside MyBet News.
+  const raw = path.startsWith("/") ? path : `/${path}`;
+  const clean = raw === "/" ? "/news" : raw;
   const url = new URL(clean, soccerHubBase());
   url.searchParams.set("embed", "mybet");
-  url.searchParams.set("v", "6");
+  url.searchParams.set("v", "9");
   return url.toString();
 }
 
@@ -379,7 +381,7 @@ function setView(view) {
 
   if (isNews && iframe) {
     const active = document.querySelector("#newsHubNav button.is-active");
-    const path = active?.dataset.hub || "/";
+    const path = active?.dataset.hub || "/news";
     const hub = soccerHubUrl(path);
     // iframe.src is never empty in browsers (falls back to parent URL), so use the attribute.
     if (iframe.getAttribute("src") !== hub) {

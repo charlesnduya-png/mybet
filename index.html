@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=news8" />
+  <link rel="stylesheet" href="styles.css?v=news9" />
 </head>
 <body>
   <div class="app">
@@ -50,7 +50,7 @@
 
     <section class="news-view" id="newsView" hidden aria-label="Football news hub">
       <nav class="news-hub-nav" id="newsHubNav" aria-label="Football sections">
-        <button type="button" class="is-active" data-hub="/">Top Stories</button>
+        <button type="button" class="is-active" data-hub="/news">Top Stories</button>
         <button type="button" data-hub="/fixtures">Matches</button>
         <button type="button" data-hub="/standings">Table</button>
         <button type="button" data-hub="/fixtures">Live Scores</button>
@@ -62,14 +62,16 @@
         <button type="button" data-hub="/news">Video</button>
         <button type="button" class="news-hub-live" data-hub="/fixtures">Watch Live</button>
       </nav>
-      <iframe
-        id="soccerHub"
-        class="soccer-hub-iframe"
-        title="Football news &amp; scores"
-        allow="fullscreen"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-      ></iframe>
+      <div class="soccer-hub-frame">
+        <iframe
+          id="soccerHub"
+          class="soccer-hub-iframe"
+          title="Football news &amp; scores"
+          allow="fullscreen"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
     </section>
 
     <div class="layout" id="sportsLayout">
@@ -196,6 +198,6 @@
   </div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="app.js?v=news8"></script>
+  <script src="app.js?v=news9"></script>
 </body>
 </html>

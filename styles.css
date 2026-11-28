@@ -331,13 +331,29 @@ a {
   color: #001a3d;
 }
 
+.soccer-hub-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #07060f;
+}
+
 .soccer-hub-iframe {
   display: block;
-  flex: 1;
   width: 100%;
-  min-height: 0;
+  /* Crop soccer.co.ke site header; hub pages start below MyBet news nav. */
+  height: calc(100% + 72px);
+  margin-top: -72px;
   border: 0;
   background: #07060f;
+}
+
+@media (max-width: 780px) {
+  .soccer-hub-iframe {
+    height: calc(100% + 96px);
+    margin-top: -96px;
+  }
 }
 
 .app.is-news .layout,
