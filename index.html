@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=innews1" />
+  <link rel="stylesheet" href="styles.css?v=newswhite1" />
 </head>
 <body>
   <div class="app">
@@ -139,8 +139,11 @@
       </nav>
       <div class="news-stage">
         <div class="mybet-news" id="mybetNews" aria-live="polite">
-          <div class="mybet-news-status" id="mybetNewsStatus">Loading stories…</div>
-          <div class="mybet-news-grid" id="mybetNewsGrid"></div>
+          <div class="mybet-news-toolbar">
+            <div class="mybet-news-chips" id="mybetNewsChips" role="navigation" aria-label="Filter news by league"></div>
+            <p class="mybet-news-status" id="mybetNewsStatus">Loading stories…</p>
+          </div>
+          <div class="mybet-news-river" id="mybetNewsGrid"></div>
         </div>
         <div class="soccer-hub-frame" id="soccerHubFrame" hidden>
           <iframe
@@ -344,6 +347,6 @@
   </div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="app.js?v=innews1"></script>
+  <script src="app.js?v=newswhite1"></script>
 </body>
 </html>

@@ -486,48 +486,31 @@ async function resolveArticleImage(article) {
   return url;
 }
 
-function renderNewsCards(articles) {
-  const grid = document.getElementById("mybetNewsGrid");
-  if (!grid) return;
+const NEWS_CHIPS = [
+  { topic: "european-leagues", label: "All Europe" },
+  { topic: "kenyan-football", label: "Kenya" },
+  { topic: "transfers", label: "Transfers" },
+  { topic: "all", label: "Everything" },
+  { topic: "premier-league", label: "Premier League" },
+  { topic: "la-liga", label: "La Liga" },
+  { topic: "bundesliga", label: "Bundesliga" },
+  { topic: "serie-a", label: "Serie A" },
+  { topic: "ligue-1", label: "Ligue 1" },
+  { topic: "eredivisie", label: "Eredivisie" },
+];
 
-  if (!articles.length) {
-    grid.innerHTML = "";
-    return;
-  }
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-  grid.innerHTML = articles
-    .map((a, i) => {
-      const featured = i === 0 ? " is-featured" : "";
-      const video = a.videoUrl ? " is-video" : "";
-      return `
-      <article class="mybet-news-card${featured}${video}" data-id="${a.id}">
-        <a class="mybet-news-media" href="${a.link}" target="_blank" rel="noopener noreferrer">
-          <img
-            class="mybet-news-thumb"
-            alt=""
-            loading="${i < 4 ? "eager" : "lazy"}"
-            referrerpolicy="no-referrer"
-            data-fallback="1"
-          />
-          ${a.videoUrl ? '<span class="mybet-news-play" aria-hidden="true"></span>' : ""}
-        </a>
-        <div class="mybet-news-body">
-          <p class="mybet-news-meta"><span>${a.source || "Football"}</span><span>${formatNewsWhen(a.pubDate)}</span></p>
-          <h3 class="mybet-news-title">
-            <a href="${a.link}" target="_blank" rel="noopener noreferrer">${a.title}</a>
-          </h3>
-          <p class="mybet-news-desc">${a.description || ""}</p>
-          <a class="mybet-news-open" href="${a.link}" target="_blank" rel="noopener noreferrer">Open &amp; read →</a>
-        </div>
-      </article>`;
-    })
-    .join("");
-
-  articles.forEach(async (article) => {
-    const card = grid.querySelector(`[data-id="${CSS.escape(article.id)}"]`);
-    const img = card?.querySelector(".mybet-news-thumb");
-    if (!img) return;
-    const resolved = await resolveArticleImage(article);
+function bindNewsThumb(root, article) {
+  const img = root.querySelector(`[data-id="${CSS.escape(article.id)}"] .mybet-news-thumb`);
+  if (!img) return;
+  resolveArticleImage(article).then((resolved) => {
     if (!resolved) {
       img.classList.add("is-empty");
       return;
@@ -543,6 +526,73 @@ function renderNewsCards(articles) {
     };
     img.src = proxied;
   });
+}
+
+function newsCardHtml(a, opts = {}) {
+  const video = a.videoUrl ? " is-video" : "";
+  const hero = opts.hero ? " is-hero" : "";
+  const side = opts.side ? " is-side" : "";
+  return `
+    <article class="mybet-news-card${video}${hero}${side}" data-id="${escapeHtml(a.id)}">
+      <a class="mybet-news-media" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">
+        <img class="mybet-news-thumb" alt="" loading="${opts.eager ? "eager" : "lazy"}" referrerpolicy="no-referrer" />
+        <span class="mybet-news-shade" aria-hidden="true"></span>
+        ${a.videoUrl ? '<span class="mybet-news-play" aria-hidden="true"></span><span class="mybet-news-watch">WATCH</span>' : ""}
+      </a>
+      <div class="mybet-news-body">
+        <div class="mybet-news-meta">
+          ${a.videoUrl ? '<span class="mybet-news-badge">VIDEO</span>' : ""}
+          <span class="mybet-news-source">${escapeHtml(a.source || "Football")}</span>
+          <span class="mybet-news-date">${escapeHtml(formatNewsWhen(a.pubDate))}</span>
+        </div>
+        <h3 class="mybet-news-title">
+          <a href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.title)}</a>
+        </h3>
+        <p class="mybet-news-desc">${escapeHtml(a.description || "")}</p>
+        <a class="mybet-news-open" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">Open &amp; read →</a>
+      </div>
+    </article>`;
+}
+
+function renderNewsChips(activeTopic) {
+  const chips = document.getElementById("mybetNewsChips");
+  if (!chips) return;
+  chips.innerHTML = NEWS_CHIPS.map(
+    (c) =>
+      `<button type="button" class="mybet-news-chip${c.topic === activeTopic ? " is-active" : ""}" data-topic="${c.topic}">${c.label}</button>`
+  ).join("");
+}
+
+function renderNewsCards(articles) {
+  const grid = document.getElementById("mybetNewsGrid");
+  if (!grid) return;
+
+  if (!articles.length) {
+    grid.innerHTML = `<div class="mybet-news-empty">No stories right now — try another filter.</div>`;
+    return;
+  }
+
+  const hero = articles[0];
+  const side = articles.slice(1, 4);
+  const rest = articles.slice(4);
+
+  grid.innerHTML = `
+    <div class="mybet-news-top">
+      ${newsCardHtml(hero, { hero: true, eager: true })}
+      <div class="mybet-news-sidebar">
+        <p class="mybet-news-sidebar-label">Also trending</p>
+        ${side.map((a) => newsCardHtml(a, { side: true })).join("")}
+      </div>
+    </div>
+    <div class="mybet-news-features-header">
+      <h3>Latest headlines</h3>
+      <span>Auto-updates</span>
+    </div>
+    <div class="mybet-news-grid">
+      ${rest.map((a) => newsCardHtml(a)).join("")}
+    </div>`;
+
+  articles.forEach((article) => bindNewsThumb(grid, article));
 }
 
 async function loadMyBetNews(topic = newsState.topic, videoOnly = newsState.videoOnly) {
@@ -576,10 +626,12 @@ async function loadMyBetNews(topic = newsState.topic, videoOnly = newsState.vide
     });
 
     newsState.articles = articles;
+    renderNewsChips(topic);
     renderNewsCards(articles);
     if (status) {
+      const videos = articles.filter((a) => a.videoUrl).length;
       status.textContent = articles.length
-        ? `${articles.length} stories · ${data.topic || topic}`
+        ? `${articles.length} stories${videos ? ` · ${videos} with video` : ""} · auto-updates`
         : "No stories right now — try another section.";
     }
   } catch (err) {
@@ -658,6 +710,17 @@ function bindUI() {
     const btn = e.target.closest("button[data-mode]");
     if (!btn) return;
     setNewsMode(btn);
+  });
+
+  document.getElementById("mybetNewsChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("button[data-topic]");
+    if (!chip) return;
+    document.querySelectorAll("#newsHubNav button").forEach((b) => b.classList.remove("is-active"));
+    const match = [...document.querySelectorAll("#newsHubNav button[data-mode='feed']")].find(
+      (b) => b.dataset.topic === chip.dataset.topic
+    );
+    (match || document.querySelector("#newsHubNav button[data-mode='feed']"))?.classList.add("is-active");
+    loadMyBetNews(chip.dataset.topic, false);
   });
 
   document.getElementById("leagueList").addEventListener("click", (e) => {
