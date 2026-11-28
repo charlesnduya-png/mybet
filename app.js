@@ -1,3 +1,5 @@
+const crest = (id) => `https://crests.football-data.org/${id}.png`;
+
 const MATCHES = [
   {
     id: "m1",
@@ -5,8 +7,8 @@ const MATCHES = [
     leagueName: "Premier League",
     when: "live",
     kickoff: "67'",
-    home: { name: "Arsenal", short: "ARS", color: "#ef0107" },
-    away: { name: "Chelsea", short: "CHE", color: "#034694" },
+    home: { name: "Arsenal", short: "ARS", color: "#ef0107", logo: crest(57) },
+    away: { name: "Chelsea", short: "CHE", color: "#034694", logo: crest(61) },
     score: [2, 1],
     odds: { home: 1.85, draw: 3.4, away: 4.2 },
   },
@@ -16,8 +18,8 @@ const MATCHES = [
     leagueName: "La Liga",
     when: "live",
     kickoff: "34'",
-    home: { name: "Real Madrid", short: "RMA", color: "#febe10" },
-    away: { name: "Sevilla", short: "SEV", color: "#d4af37" },
+    home: { name: "Real Madrid", short: "RMA", color: "#febe10", logo: crest(86) },
+    away: { name: "Sevilla", short: "SEV", color: "#d4af37", logo: crest(559) },
     score: [1, 0],
     odds: { home: 1.42, draw: 4.5, away: 7.5 },
   },
@@ -27,8 +29,8 @@ const MATCHES = [
     leagueName: "Premier League",
     when: "today",
     kickoff: "Today 17:30",
-    home: { name: "Liverpool", short: "LIV", color: "#c8102e" },
-    away: { name: "Man City", short: "MCI", color: "#6cabdd" },
+    home: { name: "Liverpool", short: "LIV", color: "#c8102e", logo: crest(64) },
+    away: { name: "Man City", short: "MCI", color: "#6cabdd", logo: crest(65) },
     score: null,
     odds: { home: 2.55, draw: 3.35, away: 2.7 },
   },
@@ -38,8 +40,8 @@ const MATCHES = [
     leagueName: "Champions League",
     when: "today",
     kickoff: "Today 22:00",
-    home: { name: "Bayern Munich", short: "BAY", color: "#dc052d" },
-    away: { name: "PSG", short: "PSG", color: "#004170" },
+    home: { name: "Bayern Munich", short: "BAY", color: "#dc052d", logo: crest(5) },
+    away: { name: "PSG", short: "PSG", color: "#004170", logo: crest(524) },
     score: null,
     odds: { home: 2.1, draw: 3.5, away: 3.3 },
   },
@@ -49,8 +51,8 @@ const MATCHES = [
     leagueName: "Serie A",
     when: "today",
     kickoff: "Today 19:45",
-    home: { name: "Inter", short: "INT", color: "#010e80" },
-    away: { name: "Napoli", short: "NAP", color: "#12a0d7" },
+    home: { name: "Inter", short: "INT", color: "#010e80", logo: crest(108) },
+    away: { name: "Napoli", short: "NAP", color: "#12a0d7", logo: crest(113) },
     score: null,
     odds: { home: 2.05, draw: 3.2, away: 3.7 },
   },
@@ -60,8 +62,8 @@ const MATCHES = [
     leagueName: "Bundesliga",
     when: "tomorrow",
     kickoff: "Tomorrow 15:30",
-    home: { name: "Dortmund", short: "BVB", color: "#fde100" },
-    away: { name: "Leipzig", short: "RBL", color: "#dd0741" },
+    home: { name: "Dortmund", short: "BVB", color: "#fde100", logo: crest(4) },
+    away: { name: "Leipzig", short: "RBL", color: "#dd0741", logo: crest(721) },
     score: null,
     odds: { home: 1.95, draw: 3.6, away: 3.8 },
   },
@@ -71,8 +73,18 @@ const MATCHES = [
     leagueName: "AFCON Qualifiers",
     when: "today",
     kickoff: "Today 16:00",
-    home: { name: "Kenya", short: "KEN", color: "#000000" },
-    away: { name: "Ghana", short: "GHA", color: "#006b3f" },
+    home: {
+      name: "Kenya",
+      short: "KEN",
+      color: "#000000",
+      logo: "https://flagcdn.com/w80/ke.png",
+    },
+    away: {
+      name: "Ghana",
+      short: "GHA",
+      color: "#006b3f",
+      logo: "https://flagcdn.com/w80/gh.png",
+    },
     score: null,
     odds: { home: 3.1, draw: 2.95, away: 2.35 },
   },
@@ -82,8 +94,18 @@ const MATCHES = [
     leagueName: "Kenya Premier League",
     when: "tomorrow",
     kickoff: "Tomorrow 15:00",
-    home: { name: "Gor Mahia", short: "GOR", color: "#1b5e20" },
-    away: { name: "AFC Leopards", short: "AFC", color: "#1565c0" },
+    home: {
+      name: "Gor Mahia",
+      short: "GOR",
+      color: "#1b5e20",
+      logo: "https://r2.thesportsdb.com/images/media/team/badge/8hqogn1583765598.png",
+    },
+    away: {
+      name: "AFC Leopards",
+      short: "AFC",
+      color: "#1565c0",
+      logo: "https://r2.thesportsdb.com/images/media/team/badge/4taj3p1583767536.png",
+    },
     score: null,
     odds: { home: 2.2, draw: 2.9, away: 3.4 },
   },
@@ -93,8 +115,8 @@ const MATCHES = [
     leagueName: "La Liga",
     when: "tomorrow",
     kickoff: "Tomorrow 18:00",
-    home: { name: "Barcelona", short: "BAR", color: "#a50044" },
-    away: { name: "Atletico", short: "ATM", color: "#cb3524" },
+    home: { name: "Barcelona", short: "BAR", color: "#a50044", logo: crest(81) },
+    away: { name: "Atletico", short: "ATM", color: "#cb3524", logo: crest(78) },
     score: null,
     odds: { home: 1.9, draw: 3.45, away: 4.0 },
   },
@@ -167,63 +189,111 @@ function selectionKey(matchId, pick) {
   return `${matchId}:${pick}`;
 }
 
+function teamCrest(team) {
+  const fallback = team.short.slice(0, 2);
+  if (!team.logo) {
+    return `<span class="crest crest--fallback" style="--crest:${team.color}">${fallback}</span>`;
+  }
+  return `
+    <span class="crest" style="--crest:${team.color}">
+      <img
+        src="${team.logo}"
+        alt=""
+        width="28"
+        height="28"
+        loading="lazy"
+        decoding="async"
+        onerror="this.remove();this.parentElement.classList.add('crest--fallback');this.parentElement.textContent='${fallback}';"
+      />
+    </span>`;
+}
+
+function renderMatchRow(m) {
+  const picks = [
+    ["home", m.odds.home],
+    ["draw", m.odds.draw],
+    ["away", m.odds.away],
+  ];
+  const isLive = m.when === "live";
+  const timeLabel = isLive ? m.kickoff : m.kickoff.replace(/^Today\s+/i, "").replace(/^Tomorrow\s+/i, "");
+  const dayTag =
+    m.when === "today" ? "Today" : m.when === "tomorrow" ? "Tomorrow" : "";
+
+  return `
+    <article class="match-row ${isLive ? "is-live" : ""}" data-id="${m.id}">
+      <div class="match-meta">
+        ${
+          isLive
+            ? `<span class="match-time match-time--live"><span class="live-dot"></span>${m.kickoff}</span>`
+            : `<span class="match-time">${dayTag ? `<em>${dayTag}</em> ` : ""}${timeLabel}</span>`
+        }
+      </div>
+
+      <div class="match-fixture">
+        <div class="match-side match-side--home">
+          ${teamCrest(m.home)}
+          <span class="match-team">${m.home.name}</span>
+          ${isLive && m.score ? `<span class="match-score">${m.score[0]}</span>` : ""}
+        </div>
+        <div class="match-mid" aria-hidden="true">
+          ${isLive ? `<span class="match-live-label">LIVE</span>` : `<span class="match-vs">VS</span>`}
+        </div>
+        <div class="match-side match-side--away">
+          ${teamCrest(m.away)}
+          <span class="match-team">${m.away.name}</span>
+          ${isLive && m.score ? `<span class="match-score">${m.score[1]}</span>` : ""}
+        </div>
+      </div>
+
+      <div class="odds-row" role="group" aria-label="1X2 odds">
+        ${picks
+          .map(([pick, odd]) => {
+            const key = selectionKey(m.id, pick);
+            const selected = state.selections.has(key) ? "is-selected" : "";
+            return `
+              <button class="odd-btn ${selected}" type="button"
+                data-match="${m.id}" data-pick="${pick}" data-odd="${odd}">
+                <span class="odd-label">${PICK_LABELS[pick]}</span>
+                <span class="odd-value">${odd.toFixed(2)}</span>
+              </button>`;
+          })
+          .join("")}
+      </div>
+    </article>`;
+}
+
 function renderMatches() {
   const list = filteredMatches();
   if (!list.length) {
-    els.matches.innerHTML = `<div class="match-card" style="padding:24px;text-align:center;color:#5d6f64">No matches found.</div>`;
+    els.matches.innerHTML = `<div class="match-empty">No matches found for this filter.</div>`;
     return;
   }
 
-  els.matches.innerHTML = list
-    .map((m) => {
-      const picks = [
-        ["home", m.odds.home],
-        ["draw", m.odds.draw],
-        ["away", m.odds.away],
-      ];
+  const groups = new Map();
+  for (const m of list) {
+    if (!groups.has(m.leagueName)) groups.set(m.leagueName, []);
+    groups.get(m.leagueName).push(m);
+  }
+
+  els.matches.innerHTML = [...groups.entries()]
+    .map(([league, matches]) => {
+      const liveCount = matches.filter((m) => m.when === "live").length;
       return `
-        <article class="match-card" data-id="${m.id}">
-          <div class="match-top">
-            <span>${m.leagueName}</span>
-            ${
-              m.when === "live"
-                ? `<span class="badge-live"><span class="live-dot"></span> LIVE · ${m.kickoff}</span>`
-                : `<span>${m.kickoff}</span>`
-            }
-          </div>
-          <div class="match-body">
-            <div class="teams">
-              <div class="team">
-                <div class="team-name">
-                  <span class="crest" style="background:${m.home.color}">${m.home.short.slice(0, 1)}</span>
-                  ${m.home.name}
-                </div>
-                <span class="score">${m.score ? m.score[0] : ""}</span>
-              </div>
-              <div class="team">
-                <div class="team-name">
-                  <span class="crest" style="background:${m.away.color}">${m.away.short.slice(0, 1)}</span>
-                  ${m.away.name}
-                </div>
-                <span class="score">${m.score ? m.score[1] : ""}</span>
-              </div>
+        <section class="league-board">
+          <header class="league-board__head">
+            <div class="league-board__title">
+              <span class="league-board__mark" aria-hidden="true"></span>
+              <h3>${league}</h3>
             </div>
-            <div class="odds-row">
-              ${picks
-                .map(([pick, odd]) => {
-                  const key = selectionKey(m.id, pick);
-                  const selected = state.selections.has(key) ? "is-selected" : "";
-                  return `
-                    <button class="odd-btn ${selected}" type="button"
-                      data-match="${m.id}" data-pick="${pick}" data-odd="${odd}">
-                      <small>${PICK_LABELS[pick]}</small>
-                      <strong>${odd.toFixed(2)}</strong>
-                    </button>`;
-                })
-                .join("")}
+            <div class="league-board__meta">
+              ${liveCount ? `<span class="league-board__live">${liveCount} live</span>` : ""}
+              <span class="league-board__market">1X2</span>
             </div>
+          </header>
+          <div class="league-board__list">
+            ${matches.map(renderMatchRow).join("")}
           </div>
-        </article>`;
+        </section>`;
     })
     .join("");
 }
@@ -241,13 +311,16 @@ function renderSlip() {
       return `
         <li class="slip-item">
           <div class="slip-item-top">
-            <strong>${s.home} vs ${s.away}</strong>
+            <div class="slip-item-copy">
+              <span class="slip-league">${s.leagueName}</span>
+              <strong>${s.home} vs ${s.away}</strong>
+            </div>
             <button class="remove-sel" type="button" data-key="${s.key}" aria-label="Remove">×</button>
           </div>
-          <div class="slip-meta">${s.leagueName} · ${s.kickoff}</div>
+          <div class="slip-meta">${s.kickoff}</div>
           <div class="slip-pick">
-            <span>${PICK_LABELS[s.pick]} (${s.pickLabel})</span>
-            <span>${s.odd.toFixed(2)}</span>
+            <span class="slip-pick-label"><em>${PICK_LABELS[s.pick]}</em> ${s.pickLabel}</span>
+            <span class="slip-odd">${s.odd.toFixed(2)}</span>
           </div>
         </li>`;
     })
