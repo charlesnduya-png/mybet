@@ -415,7 +415,7 @@ function soccerHubUrl(path = "/news") {
   const clean = raw === "/" ? "/news" : raw;
   const url = new URL(clean, soccerHubBase());
   url.searchParams.set("embed", "mybet");
-  url.searchParams.set("v", "11");
+  url.searchParams.set("v", "12");
   return url.toString();
 }
 
