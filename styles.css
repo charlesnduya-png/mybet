@@ -835,8 +835,10 @@ a {
   display: block;
 }
 
-.sc-news-thumb.is-empty {
-  opacity: 0;
+.sc-news-thumb.is-placeholder {
+  object-fit: cover;
+  opacity: 0.92;
+  filter: saturate(1.05);
 }
 
 .sc-news-shade {

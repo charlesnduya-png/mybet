@@ -474,39 +474,51 @@ async function resolveArticleImage(article) {
   if (cached !== undefined) return cached;
   let url = article.image && !isFragileNewsImage(article.image) ? article.image : null;
   if (!url && article.link) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 7000);
     try {
       const q = new URLSearchParams({
         link: article.link,
         id: article.id || "",
         title: (article.title || "").slice(0, 180),
       });
-      const res = await fetch(`${soccerHubBase()}/api/news-image?${q}`);
+      const res = await fetch(`${soccerHubBase()}/api/news-image?${q}`, {
+        signal: ctrl.signal,
+      });
       const data = await res.json();
       url = data.image && !isFragileNewsImage(data.image) ? data.image : null;
     } catch {
       url = null;
+    } finally {
+      clearTimeout(timer);
     }
   }
   newsState.imageCache.set(article.id, url);
   return url;
 }
 
+const NEWS_PLACEHOLDER = `${soccerHubBase()}/news-placeholder.svg`;
+
 function bindNewsThumb(root, article) {
   const img = root.querySelector(`[data-id="${CSS.escape(article.id)}"] .sc-news-thumb`);
   if (!img) return;
+  img.src = NEWS_PLACEHOLDER;
+  img.classList.add("is-placeholder");
   resolveArticleImage(article).then((resolved) => {
-    if (!resolved) {
-      img.classList.add("is-empty");
-      return;
-    }
+    if (!resolved) return;
     const proxied = proxyNewsImage(resolved);
     img.onerror = () => {
       if (img.dataset.triedDirect) {
-        img.classList.add("is-empty");
+        img.src = NEWS_PLACEHOLDER;
+        img.classList.add("is-placeholder");
         return;
       }
       img.dataset.triedDirect = "1";
       img.src = resolved;
+    };
+    img.onload = () => {
+      if (img.src.includes("news-placeholder")) return;
+      img.classList.remove("is-placeholder");
     };
     img.src = proxied;
   });
@@ -585,6 +597,11 @@ async function loadMyBetNews(topic, videoOnly = false) {
       const prev = newsState.imageCache.get(a.id);
       if ((!a.image || isFragileNewsImage(a.image)) && prev) return { ...a, image: prev };
       return a;
+    });
+    articles.sort((a, b) => {
+      const score = (x) =>
+        (x.videoUrl ? 2 : 0) + (x.image && !isFragileNewsImage(x.image) ? 1 : 0);
+      return score(b) - score(a);
     });
     renderNewsChips(topic);
     renderNewsCards(articles);
