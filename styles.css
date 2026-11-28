@@ -339,6 +339,26 @@ a {
   background: #07060f;
 }
 
+/* Cover soccer floating TV icon + chat bot until hub embed chrome is fully gone. */
+.soccer-hub-frame::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 5.75rem;
+  height: 13.5rem;
+  background: #07060f;
+  z-index: 6;
+  pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+  .soccer-hub-frame::after {
+    width: 6.5rem;
+    height: 15rem;
+  }
+}
+
 .soccer-hub-iframe {
   display: block;
   width: 100%;
