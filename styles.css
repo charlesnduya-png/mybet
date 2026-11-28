@@ -811,10 +811,14 @@ a {
 }
 
 .mybet-news-card.is-side .mybet-news-media {
-  width: 128px;
+  width: 88px;
   flex-shrink: 0;
-  aspect-ratio: auto;
-  min-height: 100%;
+  aspect-ratio: 1;
+  max-height: 88px;
+  min-height: 88px;
+  align-self: center;
+  margin: 10px 0 10px 10px;
+  border-radius: 10px;
 }
 
 .mybet-news-card.is-side .mybet-news-body {
@@ -830,6 +834,7 @@ a {
   position: relative;
   display: block;
   aspect-ratio: 16 / 10;
+  max-height: 148px;
   background: linear-gradient(135deg, #efe8f6, #e7eef8 55%, #f3f0f7);
   overflow: hidden;
 }
@@ -837,10 +842,11 @@ a {
 .mybet-news-card.is-hero .mybet-news-media,
 .mybet-news-card.is-video .mybet-news-media {
   aspect-ratio: 16 / 9;
+  max-height: 220px;
 }
 
 .mybet-news-card.is-hero .mybet-news-media {
-  min-height: 260px;
+  min-height: 0;
 }
 
 .mybet-news-thumb {
@@ -850,6 +856,7 @@ a {
   object-fit: cover;
   object-position: center;
   display: block;
+  image-rendering: auto;
 }
 
 .mybet-news-thumb.is-empty {
@@ -1027,8 +1034,17 @@ a {
 
   .mybet-news-card.is-side .mybet-news-media {
     width: 100%;
+    max-width: none;
     aspect-ratio: 16 / 10;
+    max-height: 140px;
     min-height: 0;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .mybet-news-card.is-hero .mybet-news-media,
+  .mybet-news-card.is-video .mybet-news-media {
+    max-height: 180px;
   }
 }
 
