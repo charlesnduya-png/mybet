@@ -342,17 +342,28 @@ a {
 .soccer-hub-iframe {
   display: block;
   width: 100%;
-  /* Crop soccer.co.ke site header; hub pages start below MyBet news nav. */
+  /* Crop soccer.co.ke site header under MyBet news nav. */
   height: calc(100% + 72px);
   margin-top: -72px;
   border: 0;
   background: #07060f;
 }
 
+/* News feed: also crop soccer page hero ("European league news" banner). */
+.soccer-hub-frame.is-feed .soccer-hub-iframe {
+  height: calc(100% + 260px);
+  margin-top: -260px;
+}
+
 @media (max-width: 780px) {
   .soccer-hub-iframe {
-    height: calc(100% + 96px);
-    margin-top: -96px;
+    height: calc(100% + 108px);
+    margin-top: -108px;
+  }
+
+  .soccer-hub-frame.is-feed .soccer-hub-iframe {
+    height: calc(100% + 320px);
+    margin-top: -320px;
   }
 }
 

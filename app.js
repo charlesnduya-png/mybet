@@ -351,9 +351,14 @@ function soccerHubUrl(path = "/news") {
 
 function setHubPath(path) {
   const iframe = document.getElementById("soccerHub");
+  const frame = document.querySelector(".soccer-hub-frame");
   const hub = soccerHubUrl(path);
   if (!iframe) return;
   iframe.setAttribute("src", hub);
+
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  const isFeed = clean === "/" || clean === "/news" || clean.startsWith("/news");
+  frame?.classList.toggle("is-feed", isFeed);
 
   document.querySelectorAll("#newsHubNav button").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.hub === path);
@@ -382,11 +387,7 @@ function setView(view) {
   if (isNews && iframe) {
     const active = document.querySelector("#newsHubNav button.is-active");
     const path = active?.dataset.hub || "/news";
-    const hub = soccerHubUrl(path);
-    // iframe.src is never empty in browsers (falls back to parent URL), so use the attribute.
-    if (iframe.getAttribute("src") !== hub) {
-      iframe.setAttribute("src", hub);
-    }
+    setHubPath(path);
   }
 
   if (isNews) {
