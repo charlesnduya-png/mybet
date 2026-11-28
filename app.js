@@ -406,38 +406,219 @@ function placeBet() {
 }
 
 function soccerHubBase() {
-  // Always use live soccer.co.ke design in News.
   return "https://soccer.co.ke";
 }
 
-function soccerHubUrl(path = "/news") {
+function soccerHubUrl(path = "/fixtures") {
   const raw = path.startsWith("/") ? path : `/${path}`;
-  const clean = raw === "/" ? "/news" : raw;
+  const clean = raw === "/" ? "/fixtures" : raw;
   const url = new URL(clean, soccerHubBase());
   url.searchParams.set("embed", "mybet");
-  url.searchParams.set("v", "12");
+  url.searchParams.set("v", "13");
   return url.toString();
 }
 
-function setHubPath(path) {
-  const iframe = document.getElementById("soccerHub");
-  const frame = document.getElementById("soccerHubFrame");
-  if (!iframe || !frame) return;
+const newsState = {
+  topic: "european-leagues",
+  videoOnly: false,
+  imageCache: new Map(),
+};
 
-  const clean = (path || "/news").startsWith("/") ? path || "/news" : `/${path}`;
-  iframe.setAttribute("src", soccerHubUrl(clean));
+const NEWS_CHIPS = [
+  { topic: "european-leagues", label: "All Europe" },
+  { topic: "kenyan-football", label: "Kenya" },
+  { topic: "transfers", label: "Transfers" },
+  { topic: "all", label: "Everything" },
+  { topic: "premier-league", label: "Premier League" },
+  { topic: "la-liga", label: "La Liga" },
+  { topic: "bundesliga", label: "Bundesliga" },
+  { topic: "serie-a", label: "Serie A" },
+  { topic: "ligue-1", label: "Ligue 1" },
+];
 
-  const isFeed =
-    clean === "/news" ||
-    clean.startsWith("/news") ||
-    clean === "/kenya-football" ||
-    clean.startsWith("/kenya-football") ||
-    clean === "/transfers";
-  frame.classList.toggle("is-feed", isFeed);
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-  document.querySelectorAll("#newsHubNav button").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.hub === clean);
+function isFragileNewsImage(url) {
+  if (!url) return true;
+  return /news\.google\.com|encrypted-tbn|gstatic\.com\/images|googleusercontent\.com\/news|lh3\.googleusercontent/i.test(
+    url
+  );
+}
+
+function proxyNewsImage(url) {
+  if (!url) return "";
+  if (url.startsWith("/")) return `${soccerHubBase()}${url}`;
+  return `${soccerHubBase()}/api/image?url=${encodeURIComponent(url)}`;
+}
+
+function formatNewsWhen(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const mins = Math.round((Date.now() - d.getTime()) / 60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  return d.toLocaleDateString([], { month: "short", day: "numeric" });
+}
+
+async function resolveArticleImage(article) {
+  const cached = newsState.imageCache.get(article.id);
+  if (cached !== undefined) return cached;
+  let url = article.image && !isFragileNewsImage(article.image) ? article.image : null;
+  if (!url && article.link) {
+    try {
+      const q = new URLSearchParams({
+        link: article.link,
+        id: article.id || "",
+        title: (article.title || "").slice(0, 180),
+      });
+      const res = await fetch(`${soccerHubBase()}/api/news-image?${q}`);
+      const data = await res.json();
+      url = data.image && !isFragileNewsImage(data.image) ? data.image : null;
+    } catch {
+      url = null;
+    }
+  }
+  newsState.imageCache.set(article.id, url);
+  return url;
+}
+
+function bindNewsThumb(root, article) {
+  const img = root.querySelector(`[data-id="${CSS.escape(article.id)}"] .sc-news-thumb`);
+  if (!img) return;
+  resolveArticleImage(article).then((resolved) => {
+    if (!resolved) {
+      img.classList.add("is-empty");
+      return;
+    }
+    const proxied = proxyNewsImage(resolved);
+    img.onerror = () => {
+      if (img.dataset.triedDirect) {
+        img.classList.add("is-empty");
+        return;
+      }
+      img.dataset.triedDirect = "1";
+      img.src = resolved;
+    };
+    img.src = proxied;
   });
+}
+
+function newsCardHtml(a, variant = "") {
+  const video = a.videoUrl ? " is-video" : "";
+  return `
+    <article class="sc-news-card${video}${variant ? ` ${variant}` : ""}" data-id="${escapeHtml(a.id)}">
+      <a class="sc-news-media" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">
+        <img class="sc-news-thumb" alt="" loading="lazy" referrerpolicy="no-referrer" />
+        <span class="sc-news-shade" aria-hidden="true"></span>
+        ${a.videoUrl ? '<span class="sc-news-play" aria-hidden="true"></span>' : ""}
+      </a>
+      <div class="sc-news-body">
+        <div class="sc-news-meta">
+          ${a.videoUrl ? '<span class="sc-news-badge">VIDEO</span>' : ""}
+          <span class="sc-news-source">${escapeHtml(a.source || "Football")}</span>
+          <span class="sc-news-date">${escapeHtml(formatNewsWhen(a.pubDate))}</span>
+        </div>
+        <h3 class="sc-news-title"><a href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.title)}</a></h3>
+        <p class="sc-news-desc">${escapeHtml(a.description || "")}</p>
+        <a class="sc-news-open" href="${escapeHtml(a.link)}" target="_blank" rel="noopener noreferrer">Open &amp; read →</a>
+      </div>
+    </article>`;
+}
+
+function renderNewsChips(activeTopic) {
+  const chips = document.getElementById("mybetNewsChips");
+  if (!chips) return;
+  chips.innerHTML = NEWS_CHIPS.map(
+    (c) =>
+      `<button type="button" class="sc-news-chip${c.topic === activeTopic ? " is-active" : ""}" data-topic="${c.topic}">${c.label}</button>`
+  ).join("");
+}
+
+function renderNewsCards(articles) {
+  const grid = document.getElementById("mybetNewsGrid");
+  if (!grid) return;
+  if (!articles.length) {
+    grid.innerHTML = `<div class="sc-news-empty">No stories right now — try another filter.</div>`;
+    return;
+  }
+  const [hero, ...rest] = articles;
+  const side = rest.slice(0, 3);
+  const more = rest.slice(3);
+  grid.innerHTML = `
+    <div class="sc-news-top">
+      ${newsCardHtml(hero, "is-hero")}
+      <div class="sc-news-side">
+        ${side.map((a) => newsCardHtml(a, "is-side")).join("")}
+      </div>
+    </div>
+    <div class="sc-news-grid">${more.map((a) => newsCardHtml(a)).join("")}</div>`;
+  articles.forEach((a) => bindNewsThumb(grid, a));
+}
+
+async function loadMyBetNews(topic, videoOnly = false) {
+  const status = document.getElementById("mybetNewsStatus");
+  const grid = document.getElementById("mybetNewsGrid");
+  newsState.topic = topic;
+  newsState.videoOnly = videoOnly;
+  if (status) status.textContent = "Loading stories…";
+  try {
+    const res = await fetch(
+      `${soccerHubBase()}/api/news?limit=20&topic=${encodeURIComponent(topic)}`
+    );
+    if (!res.ok) throw new Error(`News ${res.status}`);
+    const data = await res.json();
+    let articles = Array.isArray(data.articles) ? data.articles : [];
+    if (videoOnly) {
+      const vids = articles.filter((a) => a.videoUrl);
+      articles = vids.length ? vids : articles.slice(0, 8);
+    }
+    articles = articles.map((a) => {
+      const prev = newsState.imageCache.get(a.id);
+      if ((!a.image || isFragileNewsImage(a.image)) && prev) return { ...a, image: prev };
+      return a;
+    });
+    renderNewsChips(topic);
+    renderNewsCards(articles);
+    if (status) {
+      const videos = articles.filter((a) => a.videoUrl).length;
+      status.textContent = articles.length
+        ? `${articles.length} stories${videos ? ` · ${videos} with video` : ""} · auto-updates`
+        : "No stories right now.";
+    }
+  } catch (err) {
+    console.warn(err);
+    if (status) status.textContent = "Could not load news. Try again.";
+    if (grid) grid.innerHTML = "";
+  }
+}
+
+function setNewsMode(btn) {
+  const feed = document.getElementById("mybetNews");
+  const frame = document.getElementById("soccerHubFrame");
+  const iframe = document.getElementById("soccerHub");
+  document.querySelectorAll("#newsHubNav button").forEach((b) => b.classList.remove("is-active"));
+  btn?.classList.add("is-active");
+
+  if (btn?.dataset.mode === "frame") {
+    feed.hidden = true;
+    frame.hidden = false;
+    if (iframe) iframe.src = soccerHubUrl(btn.dataset.hub || "/fixtures");
+    return;
+  }
+
+  feed.hidden = false;
+  frame.hidden = true;
+  if (iframe) iframe.removeAttribute("src");
+  loadMyBetNews(btn?.dataset.topic || "european-leagues", btn?.dataset.video === "1");
 }
 
 function setView(view) {
@@ -453,18 +634,17 @@ function setView(view) {
   if (isNews) {
     document.getElementById("navNews").classList.add("is-active");
     document.querySelector('.mobile-nav button[data-mobile="news"]')?.classList.add("is-active");
-    const active = document.querySelector("#newsHubNav button.is-active");
-    setHubPath(active?.dataset.hub || "/news");
+    const active =
+      document.querySelector("#newsHubNav button.is-active") ||
+      document.querySelector("#newsHubNav button[data-mode='feed']");
+    setNewsMode(active);
   } else {
     document.getElementById("navSports").classList.add("is-active");
     document.querySelector('.mobile-nav button[data-mobile="home"]')?.classList.add("is-active");
   }
 
-  if (isNews) {
-    history.replaceState(null, "", "#news");
-  } else if (location.hash === "#news") {
-    history.replaceState(null, "", location.pathname + location.search);
-  }
+  if (isNews) history.replaceState(null, "", "#news");
+  else if (location.hash === "#news") history.replaceState(null, "", location.pathname + location.search);
 }
 
 function bindUI() {
@@ -476,9 +656,17 @@ function bindUI() {
   });
 
   document.getElementById("newsHubNav").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-hub]");
+    const btn = e.target.closest("button[data-mode]");
     if (!btn) return;
-    setHubPath(btn.dataset.hub);
+    setNewsMode(btn);
+  });
+
+  document.getElementById("mybetNewsChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("button[data-topic]");
+    if (!chip) return;
+    document.querySelectorAll("#newsHubNav button").forEach((b) => b.classList.remove("is-active"));
+    document.querySelector("#newsHubNav button[data-mode='feed']")?.classList.add("is-active");
+    loadMyBetNews(chip.dataset.topic, false);
   });
 
   document.getElementById("leagueList").addEventListener("click", (e) => {
