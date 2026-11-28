@@ -412,36 +412,214 @@ function soccerHubBase() {
     : "https://soccer.co.ke";
 }
 
-function soccerHubUrl(path = "/news") {
-  // Never load the soccer homepage hero ("EUROPE & BEYOND") inside MyBet News.
+/** News + thumbnails always from live soccer API (inbuilt MyBet feed). */
+function newsApiBase() {
+  return "https://soccer.co.ke";
+}
+
+function soccerHubUrl(path = "/fixtures") {
   const raw = path.startsWith("/") ? path : `/${path}`;
-  const clean = raw === "/" ? "/news" : raw;
+  const clean = raw === "/" ? "/fixtures" : raw;
   const url = new URL(clean, soccerHubBase());
   url.searchParams.set("embed", "mybet");
-  url.searchParams.set("v", "9");
+  url.searchParams.set("v", "10");
   return url.toString();
 }
 
-function setHubPath(path) {
-  const iframe = document.getElementById("soccerHub");
-  const frame = document.querySelector(".soccer-hub-frame");
-  const hub = soccerHubUrl(path);
-  if (!iframe) return;
-  iframe.setAttribute("src", hub);
+const newsState = {
+  topic: "european-leagues",
+  videoOnly: false,
+  articles: [],
+  imageCache: new Map(),
+  loading: false,
+};
 
-  const clean = path.startsWith("/") ? path : `/${path}`;
-  const isFeed = clean === "/" || clean === "/news" || clean.startsWith("/news");
-  frame?.classList.toggle("is-feed", isFeed);
+function isFragileNewsImage(url) {
+  if (!url) return true;
+  return /news\.google\.com|encrypted-tbn|gstatic\.com\/images|googleusercontent\.com\/news|lh3\.googleusercontent/i.test(
+    url
+  );
+}
 
-  document.querySelectorAll("#newsHubNav button").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.hub === path);
+function proxyNewsImage(url) {
+  if (!url) return "";
+  if (url.startsWith("/")) return `${newsApiBase()}${url}`;
+  return `${newsApiBase()}/api/image?url=${encodeURIComponent(url)}`;
+}
+
+function formatNewsWhen(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const diff = Date.now() - d.getTime();
+  const mins = Math.round(diff / 60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  return d.toLocaleDateString([], { month: "short", day: "numeric" });
+}
+
+async function resolveArticleImage(article) {
+  const cached = newsState.imageCache.get(article.id);
+  if (cached !== undefined) return cached;
+
+  let url = article.image && !isFragileNewsImage(article.image) ? article.image : null;
+  if (!url && article.link) {
+    try {
+      const q = new URLSearchParams({
+        link: article.link,
+        id: article.id || "",
+        title: (article.title || "").slice(0, 180),
+      });
+      if (article.image) q.set("image", article.image);
+      const res = await fetch(`${newsApiBase()}/api/news-image?${q}`);
+      const data = await res.json();
+      url = data.image || null;
+      if (url && isFragileNewsImage(url)) url = null;
+    } catch {
+      url = null;
+    }
+  }
+
+  newsState.imageCache.set(article.id, url);
+  return url;
+}
+
+function renderNewsCards(articles) {
+  const grid = document.getElementById("mybetNewsGrid");
+  if (!grid) return;
+
+  if (!articles.length) {
+    grid.innerHTML = "";
+    return;
+  }
+
+  grid.innerHTML = articles
+    .map((a, i) => {
+      const featured = i === 0 ? " is-featured" : "";
+      const video = a.videoUrl ? " is-video" : "";
+      return `
+      <article class="mybet-news-card${featured}${video}" data-id="${a.id}">
+        <a class="mybet-news-media" href="${a.link}" target="_blank" rel="noopener noreferrer">
+          <img
+            class="mybet-news-thumb"
+            alt=""
+            loading="${i < 4 ? "eager" : "lazy"}"
+            referrerpolicy="no-referrer"
+            data-fallback="1"
+          />
+          ${a.videoUrl ? '<span class="mybet-news-play" aria-hidden="true"></span>' : ""}
+        </a>
+        <div class="mybet-news-body">
+          <p class="mybet-news-meta"><span>${a.source || "Football"}</span><span>${formatNewsWhen(a.pubDate)}</span></p>
+          <h3 class="mybet-news-title">
+            <a href="${a.link}" target="_blank" rel="noopener noreferrer">${a.title}</a>
+          </h3>
+          <p class="mybet-news-desc">${a.description || ""}</p>
+          <a class="mybet-news-open" href="${a.link}" target="_blank" rel="noopener noreferrer">Open &amp; read →</a>
+        </div>
+      </article>`;
+    })
+    .join("");
+
+  articles.forEach(async (article) => {
+    const card = grid.querySelector(`[data-id="${CSS.escape(article.id)}"]`);
+    const img = card?.querySelector(".mybet-news-thumb");
+    if (!img) return;
+    const resolved = await resolveArticleImage(article);
+    if (!resolved) {
+      img.classList.add("is-empty");
+      return;
+    }
+    const proxied = proxyNewsImage(resolved);
+    img.onerror = () => {
+      if (img.dataset.triedDirect) {
+        img.classList.add("is-empty");
+        return;
+      }
+      img.dataset.triedDirect = "1";
+      img.src = resolved;
+    };
+    img.src = proxied;
   });
+}
+
+async function loadMyBetNews(topic = newsState.topic, videoOnly = newsState.videoOnly) {
+  const status = document.getElementById("mybetNewsStatus");
+  const grid = document.getElementById("mybetNewsGrid");
+  newsState.topic = topic;
+  newsState.videoOnly = videoOnly;
+  newsState.loading = true;
+  if (status) status.textContent = "Loading stories…";
+  if (grid) grid.setAttribute("aria-busy", "true");
+
+  try {
+    const res = await fetch(
+      `${newsApiBase()}/api/news?limit=18&topic=${encodeURIComponent(topic)}`
+    );
+    if (!res.ok) throw new Error(`News ${res.status}`);
+    const data = await res.json();
+    let articles = Array.isArray(data.articles) ? data.articles : [];
+    if (videoOnly) {
+      articles = articles.filter((a) => a.videoUrl);
+      if (!articles.length) articles = (data.articles || []).slice(0, 8);
+    }
+
+    // Keep previously good thumbs when a refresh drops images.
+    articles = articles.map((a) => {
+      const prev = newsState.imageCache.get(a.id);
+      if ((!a.image || isFragileNewsImage(a.image)) && prev) {
+        return { ...a, image: prev };
+      }
+      return a;
+    });
+
+    newsState.articles = articles;
+    renderNewsCards(articles);
+    if (status) {
+      status.textContent = articles.length
+        ? `${articles.length} stories · ${data.topic || topic}`
+        : "No stories right now — try another section.";
+    }
+  } catch (err) {
+    console.warn(err);
+    if (status) {
+      status.textContent = "Could not load news. Check connection and try again.";
+    }
+    if (grid) grid.innerHTML = "";
+  } finally {
+    newsState.loading = false;
+    grid?.removeAttribute("aria-busy");
+  }
+}
+
+function setNewsMode(btn) {
+  const feed = document.getElementById("mybetNews");
+  const frame = document.getElementById("soccerHubFrame");
+  const iframe = document.getElementById("soccerHub");
+  const mode = btn?.dataset.mode || "feed";
+
+  document.querySelectorAll("#newsHubNav button").forEach((b) => b.classList.remove("is-active"));
+  btn?.classList.add("is-active");
+
+  if (mode === "frame") {
+    feed.hidden = true;
+    frame.hidden = false;
+    const path = btn.dataset.hub || "/fixtures";
+    if (iframe) iframe.setAttribute("src", soccerHubUrl(path));
+    return;
+  }
+
+  feed.hidden = false;
+  frame.hidden = true;
+  if (iframe) iframe.removeAttribute("src");
+  loadMyBetNews(btn.dataset.topic || "european-leagues", btn.dataset.video === "1");
 }
 
 function setView(view) {
   const app = document.querySelector(".app");
   const newsView = document.getElementById("newsView");
-  const iframe = document.getElementById("soccerHub");
   const isNews = view === "news";
 
   app.classList.toggle("is-news", isNews);
@@ -452,15 +630,13 @@ function setView(view) {
   if (isNews) {
     document.getElementById("navNews").classList.add("is-active");
     document.querySelector('.mobile-nav button[data-mobile="news"]')?.classList.add("is-active");
+    const active =
+      document.querySelector("#newsHubNav button.is-active") ||
+      document.querySelector("#newsHubNav button[data-mode='feed']");
+    setNewsMode(active);
   } else {
     document.getElementById("navSports").classList.add("is-active");
     document.querySelector('.mobile-nav button[data-mobile="home"]')?.classList.add("is-active");
-  }
-
-  if (isNews && iframe) {
-    const active = document.querySelector("#newsHubNav button.is-active");
-    const path = active?.dataset.hub || "/news";
-    setHubPath(path);
   }
 
   if (isNews) {
@@ -479,9 +655,9 @@ function bindUI() {
   });
 
   document.getElementById("newsHubNav").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-hub]");
+    const btn = e.target.closest("button[data-mode]");
     if (!btn) return;
-    setHubPath(btn.dataset.hub);
+    setNewsMode(btn);
   });
 
   document.getElementById("leagueList").addEventListener("click", (e) => {
