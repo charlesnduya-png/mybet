@@ -100,13 +100,6 @@ a {
   opacity: 0.9;
 }
 
-.logo-img {
-  display: block;
-  height: 44px;
-  width: auto;
-  max-width: 180px;
-  object-fit: contain;
-}
 
 .logo-mark {
   display: grid;
@@ -2339,9 +2332,82 @@ a {
   box-shadow: none;
 }
 
-.logo-img {
+/* Logo art: base wordmark + animated crown layer */
+.logo-art {
+  position: relative;
+  display: inline-block;
   height: 40px;
-  max-width: 150px;
+  aspect-ratio: 965 / 328;
+}
+
+.logo-base,
+.logo-crown {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.logo-crown {
+  transform-origin: 27% 30%;
+  animation: crownBob 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(255, 200, 40, 0.35));
+}
+
+.logo-crown img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.crown-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.9) 50%,
+    transparent 62%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 120% 0;
+  -webkit-mask-image: url(logo-crown.png);
+  mask-image: url(logo-crown.png);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  animation: crownShine 3.2s ease-in-out 0.6s infinite;
+  pointer-events: none;
+}
+
+@keyframes crownBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6%) rotate(-4deg);
+  }
+}
+
+@keyframes crownShine {
+  0% {
+    background-position: 120% 0;
+  }
+  55%,
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-crown,
+  .crown-shine {
+    animation: none !important;
+  }
 }
 
 .header-search {
