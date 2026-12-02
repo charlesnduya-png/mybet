@@ -4054,3 +4054,21 @@ html {
     display: contents;
   }
 }
+
+/* Explicit 3-column placement so left sidebar = col 1, matches = col 2 (centre), bet slip = col 3 */
+@media (min-width: 1101px) {
+  .layout > .rail--left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .layout > .main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .layout > .rail--right {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
