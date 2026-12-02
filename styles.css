@@ -3060,3 +3060,153 @@ a {
 .btn-place:hover {
   background: #1a8cd8;
 }
+
+/* ===== Interactive polish pass ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid #1da1f2;
+  outline-offset: 2px;
+}
+
+.header {
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.header.is-scrolled {
+  background: rgba(13, 7, 23, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn,
+.tab,
+.odd-btn,
+.promo-cta,
+.quick-stakes button,
+.slip-tabs button,
+.link-btn,
+.mobile-nav button,
+.btn-login,
+.btn-register {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: ripple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.tab:hover:not(.is-active) {
+  background: rgba(29, 161, 242, 0.08);
+  color: #1a8cd8;
+}
+
+.league-board {
+  transition: box-shadow 0.25s ease;
+}
+
+.league-board:hover {
+  box-shadow: 0 14px 34px rgba(29, 161, 242, 0.18);
+}
+
+.app:not(.is-ready) .league-board {
+  animation: boardIn 0.5s ease both;
+}
+
+.app:not(.is-ready) .league-board:nth-child(2) { animation-delay: 0.08s; }
+.app:not(.is-ready) .league-board:nth-child(3) { animation-delay: 0.16s; }
+.app:not(.is-ready) .league-board:nth-child(4) { animation-delay: 0.24s; }
+.app:not(.is-ready) .league-board:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes boardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.odd-btn.is-selected {
+  animation: oddPop 0.35s ease;
+}
+
+@keyframes oddPop {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: translateY(-1px);
+  }
+}
+
+#totalOdds,
+#potentialWin {
+  display: inline-block;
+}
+
+.is-bump {
+  animation: bump 0.35s ease;
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.toast:not([hidden]) {
+  animation: toastIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

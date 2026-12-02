@@ -919,3 +919,63 @@ function bindPromo() {
 
 renderPromo();
 bindPromo();
+
+/* Interactive polish: header state, ripples, pulse on totals, promo swipe */
+(function initPolish() {
+  const header = document.querySelector(".header");
+  const onScroll = () => {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Entrance animation runs only on first load
+  setTimeout(() => document.querySelector(".app")?.classList.add("is-ready"), 1500);
+
+  // Ripple feedback on press
+  document.addEventListener("pointerdown", (e) => {
+    const target = e.target.closest(
+      ".btn, .promo-cta, .quick-stakes button, .slip-tabs button, .tab, .odd-btn, .mobile-nav button, .link-btn"
+    );
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.1;
+    const span = document.createElement("span");
+    span.className = "ripple";
+    span.style.width = span.style.height = `${size}px`;
+    span.style.left = `${e.clientX - rect.left - size / 2}px`;
+    span.style.top = `${e.clientY - rect.top - size / 2}px`;
+    target.appendChild(span);
+    span.addEventListener("animationend", () => span.remove());
+  });
+
+  // Pulse totals whenever they change
+  const pulse = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    new MutationObserver(() => {
+      el.classList.remove("is-bump");
+      void el.offsetWidth;
+      el.classList.add("is-bump");
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  };
+  pulse("totalOdds");
+  pulse("potentialWin");
+
+  // Swipe between adverts on touch screens
+  const promo = document.getElementById("promo");
+  if (promo) {
+    let startX = null;
+    promo.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+    promo.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 40) return;
+      showPromo(promoState.index + (dx < 0 ? 1 : -1));
+      startPromoTimer();
+    });
+  }
+})();
