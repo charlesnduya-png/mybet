@@ -979,3 +979,31 @@ bindPromo();
     });
   }
 })();
+
+/* Footer link interactions */
+document.querySelector(".footer")?.addEventListener("click", (e) => {
+  const nav = e.target.closest("[data-footer-nav]");
+  if (nav) {
+    e.preventDefault();
+    const dest = nav.dataset.footerNav;
+    if (dest === "news") {
+      setView("news");
+    } else {
+      setView("sports");
+      if (dest === "live") {
+        state.filter = "live";
+        document.querySelectorAll(".tab").forEach((t) => {
+          t.classList.toggle("is-active", t.dataset.filter === "live");
+        });
+        renderMatches();
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const link = e.target.closest("[data-footer-link]");
+  if (link) {
+    e.preventDefault();
+    showToast(`${link.textContent.trim()} · coming soon`);
+  }
+});
