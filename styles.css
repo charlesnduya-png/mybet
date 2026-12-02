@@ -1,12 +1,12 @@
 ﻿:root {
   /* 1xBet-inspired palette */
   --green: #1f72b8;
-  --green-dark: #0d4f8a;
+  --green-dark: #0d508a;
   --green-deep: #002b72;
   --lime: #0bbbef;
   --lime-dark: #0999c4;
   --yellow: #7fd9f5;
-  --bg: #eef3f9;
+  --bg: #a7cbf7;
   --panel: #ffffff;
   --ink: #0b1c33;
   --muted: #5a6f86;
@@ -2329,4 +2329,69 @@ a {
   .odds-row {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* Dark header — keeps the white-lettered MyBet logo readable */
+.header {
+  background: #0d0717;
+  color: #fff;
+  border-bottom: 1px solid rgba(0, 255, 135, 0.18);
+  box-shadow: none;
+}
+
+.logo-img {
+  height: 40px;
+  max-width: 150px;
+}
+
+.header-search {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.header-search-ico {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.header-search input {
+  color: #fff;
+}
+
+.header-search input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.header-search:focus-within {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 2px #00ff87;
+}
+
+.product-nav a {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.product-nav a:hover,
+.product-nav a.is-active,
+.product-nav a.nav-news.is-active,
+.app.is-news .product-nav a.is-active:not(.nav-news),
+.app.is-news .nav-news {
+  color: #fff;
+}
+
+.product-nav a.is-active::after,
+.product-nav a.nav-news.is-active::after,
+.app.is-news .nav-news.is-active::after {
+  background: #00ff87;
+}
+
+.header-divider {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn-login {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-login:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
 }
