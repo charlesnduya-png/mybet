@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1xb1" />
+  <link rel="stylesheet" href="styles.css?v=1xb2" />
 </head>
 <body>
   <div class="app">
@@ -259,77 +259,6 @@
         </div>
 
         <section class="matches" id="matches" aria-live="polite"></section>
-      </main>
-
-      <aside class="betslip" aria-label="Bet slip">
-        <div class="betslip-shell">
-          <div class="betslip-head">
-            <div class="betslip-title">
-              <span class="betslip-mark" aria-hidden="true"></span>
-              <div>
-                <p class="betslip-kicker">Booking</p>
-                <h2>Bet Slip <span id="slipCount">0</span></h2>
-              </div>
-            </div>
-            <button class="link-btn" id="clearSlip" type="button">Clear</button>
-          </div>
-
-          <div class="slip-tabs" role="tablist" aria-label="Bet type">
-            <button class="is-active" data-slip="multi" type="button">Multi</button>
-            <button data-slip="single" type="button">Singles</button>
-          </div>
-
-          <div class="slip-empty" id="slipEmpty">
-            <div class="slip-empty__icon" aria-hidden="true">+</div>
-            <p>Your bet slip is empty</p>
-            <span>Tap odds to add selections</span>
-          </div>
-
-          <ul class="slip-list" id="slipList"></ul>
-
-          <div class="slip-footer" id="slipFooter" hidden>
-            <div class="stake-row">
-              <label for="stakeInput">Stake (KSh)</label>
-              <div class="stake-field">
-                <span>KSh</span>
-                <input id="stakeInput" type="number" min="10" step="10" value="50" />
-              </div>
-            </div>
-            <div class="quick-stakes">
-              <button type="button" data-stake="50">50</button>
-              <button type="button" data-stake="100">100</button>
-              <button type="button" data-stake="200">200</button>
-              <button type="button" data-stake="500">500</button>
-            </div>
-            <div class="summary">
-              <div><span>Total odds</span><strong id="totalOdds">0.00</strong></div>
-              <div class="summary-win"><span>Potential win</span><strong id="potentialWin">KSh 0.00</strong></div>
-            </div>
-            <button class="btn btn-place" id="placeBet" type="button">Place Bet</button>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <nav class="mobile-nav" aria-label="Mobile">
-      <button class="is-active" data-mobile="home" type="button">
-        <span>🏠</span> Home
-      </button>
-      <button data-mobile="live" type="button">
-        <span>🔴</span> Live
-      </button>
-      <button class="slip-fab" data-mobile="slip" type="button">
-        <span class="fab-count" id="fabCount">0</span>
-        Slip
-      </button>
-      <button class="mobile-news" data-mobile="news" type="button">
-        <span class="mobile-news-icon" aria-hidden="true">📰</span> News
-      </button>
-      <button data-mobile="account" type="button">
-        <span>👤</span> Account
-      </button>
-    </nav>
-
     <footer class="footer" aria-label="Site footer">
       <div class="footer-grid">
         <div class="footer-col">
@@ -402,6 +331,76 @@
         </div>
       </div>
     </footer>
+      </main>
+
+      <aside class="betslip" aria-label="Bet slip">
+        <div class="betslip-shell">
+          <div class="betslip-head">
+            <div class="betslip-title">
+              <span class="betslip-mark" aria-hidden="true"></span>
+              <div>
+                <p class="betslip-kicker">Booking</p>
+                <h2>Bet Slip <span id="slipCount">0</span></h2>
+              </div>
+            </div>
+            <button class="link-btn" id="clearSlip" type="button">Clear</button>
+          </div>
+
+          <div class="slip-tabs" role="tablist" aria-label="Bet type">
+            <button class="is-active" data-slip="multi" type="button">Multi</button>
+            <button data-slip="single" type="button">Singles</button>
+          </div>
+
+          <div class="slip-empty" id="slipEmpty">
+            <div class="slip-empty__icon" aria-hidden="true">+</div>
+            <p>Your bet slip is empty</p>
+            <span>Tap odds to add selections</span>
+          </div>
+
+          <ul class="slip-list" id="slipList"></ul>
+
+          <div class="slip-footer" id="slipFooter" hidden>
+            <div class="stake-row">
+              <label for="stakeInput">Stake (KSh)</label>
+              <div class="stake-field">
+                <span>KSh</span>
+                <input id="stakeInput" type="number" min="10" step="10" value="50" />
+              </div>
+            </div>
+            <div class="quick-stakes">
+              <button type="button" data-stake="50">50</button>
+              <button type="button" data-stake="100">100</button>
+              <button type="button" data-stake="200">200</button>
+              <button type="button" data-stake="500">500</button>
+            </div>
+            <div class="summary">
+              <div><span>Total odds</span><strong id="totalOdds">0.00</strong></div>
+              <div class="summary-win"><span>Potential win</span><strong id="potentialWin">KSh 0.00</strong></div>
+            </div>
+            <button class="btn btn-place" id="placeBet" type="button">Place Bet</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile">
+      <button class="is-active" data-mobile="home" type="button">
+        <span>🏠</span> Home
+      </button>
+      <button data-mobile="live" type="button">
+        <span>🔴</span> Live
+      </button>
+      <button class="slip-fab" data-mobile="slip" type="button">
+        <span class="fab-count" id="fabCount">0</span>
+        Slip
+      </button>
+      <button class="mobile-news" data-mobile="news" type="button">
+        <span class="mobile-news-icon" aria-hidden="true">📰</span> News
+      </button>
+      <button data-mobile="account" type="button">
+        <span>👤</span> Account
+      </button>
+    </nav>
   </div>
 
   <div class="toast" id="toast" hidden></div>
