@@ -2542,3 +2542,73 @@ a {
 .btn-place:hover {
   background: linear-gradient(180deg, #7dffb8 0%, #3dff9c 100%);
 }
+
+/* Matches section — Twitter blue theme */
+.tab.is-active {
+  background: #1da1f2;
+  color: #fff;
+}
+
+.league-board {
+  background: #fff;
+  border: 1px solid rgba(29, 161, 242, 0.25);
+  box-shadow: 0 10px 28px rgba(29, 161, 242, 0.12);
+}
+
+.league-board__head {
+  background: linear-gradient(90deg, #1da1f2 0%, #1a8cd8 100%);
+}
+
+.league-board__mark {
+  background: #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.league-board__market {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.match-row {
+  background: #fff;
+  border-top-color: rgba(29, 161, 242, 0.14);
+}
+
+.match-row:hover {
+  background: #f3f9fe;
+}
+
+.match-row:not(.is-live)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #1da1f2;
+}
+
+.match-time {
+  background: #e8f5fe;
+  color: #1a8cd8;
+}
+
+.odd-btn {
+  border-color: #bfe4fb;
+  background: linear-gradient(180deg, #ffffff 0%, #eaf7fe 100%);
+}
+
+.odd-value {
+  color: #1a8cd8;
+}
+
+.odd-btn:hover {
+  border-color: #1da1f2;
+  background: linear-gradient(180deg, #ffffff 0%, #d4edfc 100%);
+  box-shadow: 0 6px 14px rgba(29, 161, 242, 0.2);
+}
+
+.odd-btn.is-selected {
+  background: linear-gradient(180deg, #1da1f2 0%, #1a8cd8 100%);
+  border-color: #1a8cd8;
+  box-shadow: 0 8px 16px rgba(29, 161, 242, 0.3);
+}
