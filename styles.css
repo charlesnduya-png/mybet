@@ -4028,3 +4028,29 @@ html {
     min-height: auto;
   }
 }
+
+/* Sticky side columns live in stretch-height rails so they can never slide past the matches row into the footer */
+@media (min-width: 1101px) {
+  .layout > .rail {
+    grid-row: 1;
+    align-self: stretch;
+    min-width: 0;
+    display: block;
+  }
+
+  .rail > .sidebar,
+  .rail > .betslip {
+    position: sticky;
+    top: 12px;
+    height: auto;
+    max-height: calc(100vh - var(--header-h) - 36px);
+    overflow-y: auto;
+    align-self: start;
+  }
+}
+
+@media (max-width: 1100px) {
+  .layout > .rail {
+    display: contents;
+  }
+}
