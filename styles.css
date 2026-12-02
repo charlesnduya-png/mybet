@@ -3751,3 +3751,174 @@ html {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ===== 1xBet white theme for matches & teams ===== */
+.league-board {
+  background: #ffffff;
+  border: 1px solid #d7e3ee;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 52, 96, 0.06);
+}
+
+.league-board:hover {
+  box-shadow: 0 4px 14px rgba(29, 155, 240, 0.12);
+}
+
+.league-board__head {
+  background: linear-gradient(90deg, #1b6ca8 0%, #2484c6 100%);
+  color: #ffffff;
+  border-bottom: 1px solid #165a8e;
+  padding: 8px 12px;
+}
+
+.league-board__title h3 {
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.league-board__mark {
+  background: #ffffff;
+}
+
+.league-board__market {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.league-board__live {
+  background: #e11d48;
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.match-row,
+.match-row:hover,
+.match-row:nth-child(even) {
+  background: #ffffff;
+  border-top: 1px solid #e6eef5;
+  color: #142233;
+  padding: 9px 10px 9px 12px;
+}
+
+.match-row:nth-child(even) {
+  background: #f8fbfe;
+}
+
+.match-row:hover {
+  background: #eef6fc;
+}
+
+.match-row.is-live {
+  background: #fff7f8;
+}
+
+.match-row.is-live:hover {
+  background: #ffeff1;
+}
+
+.match-time {
+  color: #5a6d82;
+  font-weight: 700;
+}
+
+.match-time em {
+  color: #1b6ca8;
+}
+
+.match-time--live {
+  color: #e11d48;
+}
+
+.match-fixture {
+  gap: 4px;
+}
+
+.match-side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.match-side .crest {
+  width: 22px;
+  height: 22px;
+  background: #ffffff;
+  border: 1px solid #e2ebf3;
+  flex-shrink: 0;
+}
+
+.match-team {
+  color: #142233;
+  font-size: 0.86rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+.match-score,
+.match-side--away .match-score {
+  margin-left: auto;
+  min-width: 20px;
+  text-align: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e8f3fc;
+  color: #145ea8;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.match-row.is-live .match-score {
+  background: #ffe4e8;
+  color: #d91c43;
+}
+
+.odd-btn,
+.odd-btn:hover,
+.odd-btn.is-selected {
+  background: #f2f7fb;
+  border: 1px solid #d5e4f0;
+  border-radius: 6px;
+}
+
+.odd-label {
+  color: #6b7f94;
+}
+
+.odd-value {
+  color: #142233;
+}
+
+.odd-btn:hover {
+  background: #e1f1fd;
+  border-color: #1d9bf0;
+}
+
+.odd-btn:hover .odd-value {
+  color: #0e6bb5;
+}
+
+.odd-btn.is-selected {
+  background: #1d9bf0;
+  border-color: #1a8cd8;
+}
+
+.odd-btn.is-selected .odd-label,
+.odd-btn.is-selected .odd-value {
+  color: #ffffff;
+}
+
+.more-markets {
+  background: #ffffff;
+  border: 1px solid #d5e4f0;
+  border-radius: 6px;
+  color: #1b6ca8;
+}
+
+.more-markets:hover {
+  background: #e8f4fd;
+  border-color: #1d9bf0;
+  color: #0e6bb5;
+}
