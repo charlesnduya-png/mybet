@@ -3468,3 +3468,254 @@ html {
     font-size: 0.68rem;
   }
 }
+
+/* ===== 1xBet-style match list (dark rows, stacked teams, 1 / X / 2 odds cells, +N markets) ===== */
+.league-board {
+  background: #000;
+  border: 1px solid #2f3336;
+  border-radius: 12px;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.league-board:hover {
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.league-board__head {
+  background: #16181c;
+  color: #e7e9ea;
+  padding: 9px 12px;
+  border-bottom: 1px solid #2f3336;
+}
+
+.league-board__title h3 {
+  color: #e7e9ea;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.league-board__mark {
+  background: #1d9bf0;
+  box-shadow: none;
+}
+
+.league-board__market {
+  color: #71767b;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.league-board__live {
+  background: rgba(244, 33, 46, 0.18);
+  border-color: rgba(244, 33, 46, 0.4);
+  color: #ff7b85;
+}
+
+.match-row,
+.match-row:hover,
+.match-row:nth-child(even) {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) repeat(3, 92px) 62px;
+  gap: 0 6px;
+  align-items: center;
+  padding: 8px 10px 8px 12px;
+  background: #000;
+  border-top: 1px solid #2f3336;
+  color: #e7e9ea;
+}
+
+.match-row:hover {
+  background: #0a0c0f;
+}
+
+.match-row.is-live {
+  background: #0a0606;
+}
+
+.match-row:not(.is-live)::before {
+  background: transparent;
+}
+
+.match-row.is-live::before {
+  width: 3px;
+  background: #f4212e;
+}
+
+.odds-row {
+  display: contents;
+}
+
+.match-meta {
+  align-self: center;
+}
+
+.match-time {
+  background: transparent;
+  color: #71767b;
+  min-width: 0;
+  padding: 0;
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  align-items: flex-start;
+}
+
+.match-time em {
+  color: #1d9bf0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.match-time--live {
+  color: #f4212e;
+}
+
+.match-fixture {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.match-mid {
+  display: none;
+}
+
+.match-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.match-side--away {
+  justify-content: flex-start;
+}
+
+.match-team {
+  color: #e7e9ea;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.match-score {
+  margin-left: auto;
+  font-family: var(--font);
+  font-weight: 800;
+  color: #1d9bf0;
+}
+
+.match-side--away .match-score {
+  margin-left: 0;
+}
+
+.match-side .crest {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.match-side .crest img {
+  padding: 1px;
+}
+
+.odd-btn,
+.odd-btn:hover,
+.odd-btn.is-selected {
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 1px solid #2f3336;
+  border-radius: 8px;
+  background: #16181c;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
+
+.odd-btn:hover {
+  border-color: #1d9bf0;
+  background: #1d2630;
+}
+
+.odd-btn.is-selected {
+  background: #1d9bf0;
+  border-color: #1d9bf0;
+  transform: none;
+}
+
+.odd-label {
+  color: #71767b;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.odd-value {
+  color: #e7e9ea;
+  font-family: var(--font);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #e7e9ea;
+}
+
+.odd-btn.is-selected .odd-label,
+.odd-btn.is-selected .odd-value {
+  color: #fff;
+}
+
+.more-markets {
+  height: 44px;
+  border: 1px solid #2f3336;
+  border-radius: 8px;
+  background: transparent;
+  color: #1d9bf0;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.more-markets:hover {
+  background: rgba(29, 155, 240, 0.12);
+  border-color: #1d9bf0;
+}
+
+/* Mobile: stack the fixture above a 3-odds + more row */
+@media (max-width: 780px) {
+  .match-row,
+  .match-row:hover,
+  .match-row:nth-child(even) {
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .match-meta {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .match-fixture {
+    grid-column: 1 / -1;
+  }
+
+  .odd-btn {
+    min-height: 40px;
+  }
+
+  .more-markets {
+    height: 40px;
+  }
+}

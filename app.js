@@ -208,6 +208,11 @@ function teamCrest(team) {
     </span>`;
 }
 
+function moreMarketsCount(id) {
+  const hash = [...String(id)].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  return 40 + (hash % 120);
+}
+
 function renderMatchRow(m) {
   const picks = [
     ["home", m.odds.home],
@@ -258,6 +263,7 @@ function renderMatchRow(m) {
               </button>`;
           })
           .join("")}
+        <button class="more-markets" type="button" data-more="${m.id}" aria-label="More markets for this match">+${moreMarketsCount(m.id)}</button>
       </div>
     </article>`;
 }
@@ -1006,4 +1012,11 @@ document.querySelector(".footer")?.addEventListener("click", (e) => {
     e.preventDefault();
     showToast(`${link.textContent.trim()} · coming soon`);
   }
+});
+
+/* More-markets button wiring */
+document.addEventListener("click", (e) => {
+  const more = e.target.closest(".more-markets");
+  if (!more) return;
+  showToast(`All markets for this match · coming soon`);
 });
