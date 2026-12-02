@@ -3210,3 +3210,41 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Full-width layout — fill the whole screen like 1xBet */
+.header-inner {
+  max-width: none;
+  padding: 0 20px;
+}
+
+.layout {
+  max-width: none;
+  width: 100%;
+  padding: 14px 20px 24px;
+  box-sizing: border-box;
+}
+
+.footer {
+  max-width: none;
+}
+
+.promo {
+  height: 190px;
+}
+
+@media (min-width: 1500px) {
+  .layout {
+    grid-template-columns: 250px minmax(0, 1fr) 330px;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1900px) {
+  .layout {
+    grid-template-columns: 290px minmax(0, 1fr) 360px;
+  }
+
+  .promo {
+    height: 230px;
+  }
+}
