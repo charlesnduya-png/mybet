@@ -797,3 +797,125 @@ renderMatches();
 renderSlip();
 els.balanceLabel.textContent = money(state.balance);
 if (location.hash === "#news") setView("news");
+
+/* Advert / promo carousel (Betika-style banner). Edit PROMO_SLIDES to change adverts.
+   Optional per slide: image (URL), href (link), theme ("a" | "b" | "c"). */
+const PROMO_SLIDES = [
+  {
+    kicker: "Today’s special",
+    title: "Boosted odds on EPL",
+    text: "Pick 3+ legs and unlock up to 50% odds boost.",
+    cta: "Bet now",
+    theme: "a",
+  },
+  {
+    kicker: "Jackpot",
+    title: "13-game jackpot",
+    text: "Pool standing at KSh 15,240,000",
+    cta: "Play jackpot",
+    theme: "b",
+  },
+  {
+    kicker: "Advert",
+    title: "Advertise with MyBet",
+    text: "Put your brand in front of football fans every day.",
+    cta: "Contact us",
+    theme: "c",
+  },
+];
+
+const promoState = { index: 0, timer: null, paused: false };
+
+function renderPromo() {
+  const track = document.getElementById("promoTrack");
+  const dots = document.getElementById("promoDots");
+  if (!track || !dots) return;
+
+  track.innerHTML = PROMO_SLIDES.map((s, i) => {
+    const bg = s.image
+      ? `background-image: linear-gradient(90deg, rgba(7,6,15,0.85) 0%, rgba(7,6,15,0.2) 70%), url('${escapeHtml(s.image)}');`
+      : "";
+    return `
+      <article class="promo-slide promo-slide--${s.theme || "a"}${i === 0 ? " is-active" : ""}" style="${bg}" aria-hidden="${i === 0 ? "false" : "true"}">
+        <span class="promo-ad-tag">Ad</span>
+        <div class="promo-copy">
+          <p class="promo-kicker">${escapeHtml(s.kicker || "")}</p>
+          <h2>${escapeHtml(s.title || "")}</h2>
+          <p class="promo-text">${escapeHtml(s.text || "")}</p>
+        </div>
+        <button class="btn btn-dark promo-cta" type="button" data-promo-cta="${i}">${escapeHtml(s.cta || "Learn more")}</button>
+      </article>`;
+  }).join("");
+
+  dots.innerHTML = PROMO_SLIDES.map(
+    (_, i) =>
+      `<button type="button" role="tab" class="promo-dot${i === 0 ? " is-active" : ""}" data-promo-dot="${i}" aria-label="Advert ${i + 1}" aria-selected="${i === 0}"></button>`
+  ).join("");
+}
+
+function showPromo(next) {
+  const slides = document.querySelectorAll(".promo-slide");
+  const dots = document.querySelectorAll(".promo-dot");
+  if (!slides.length) return;
+  const count = slides.length;
+  promoState.index = ((next % count) + count) % count;
+  slides.forEach((el, i) => {
+    const active = i === promoState.index;
+    el.classList.toggle("is-active", active);
+    el.setAttribute("aria-hidden", String(!active));
+  });
+  dots.forEach((d, i) => {
+    const active = i === promoState.index;
+    d.classList.toggle("is-active", active);
+    d.setAttribute("aria-selected", String(active));
+  });
+}
+
+function startPromoTimer() {
+  stopPromoTimer();
+  promoState.timer = setInterval(() => {
+    if (!promoState.paused) showPromo(promoState.index + 1);
+  }, 5000);
+}
+
+function stopPromoTimer() {
+  if (promoState.timer) clearInterval(promoState.timer);
+  promoState.timer = null;
+}
+
+function bindPromo() {
+  const root = document.getElementById("promo");
+  if (!root) return;
+
+  document.getElementById("promoPrev").addEventListener("click", () => {
+    showPromo(promoState.index - 1);
+    startPromoTimer();
+  });
+  document.getElementById("promoNext").addEventListener("click", () => {
+    showPromo(promoState.index + 1);
+    startPromoTimer();
+  });
+  document.getElementById("promoDots").addEventListener("click", (e) => {
+    const dot = e.target.closest("[data-promo-dot]");
+    if (!dot) return;
+    showPromo(Number(dot.dataset.promoDot));
+    startPromoTimer();
+  });
+  document.getElementById("promoTrack").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-promo-cta]");
+    if (!btn) return;
+    const slide = PROMO_SLIDES[Number(btn.dataset.promoCta)];
+    if (slide?.href) window.open(slide.href, "_blank", "noopener");
+    else showToast(`${slide?.cta || "Advert"} · demo`);
+  });
+
+  root.addEventListener("mouseenter", () => (promoState.paused = true));
+  root.addEventListener("mouseleave", () => (promoState.paused = false));
+  root.addEventListener("focusin", () => (promoState.paused = true));
+  root.addEventListener("focusout", () => (promoState.paused = false));
+
+  startPromoTimer();
+}
+
+renderPromo();
+bindPromo();

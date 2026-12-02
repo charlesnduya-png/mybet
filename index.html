@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=tw1" />
+  <link rel="stylesheet" href="styles.css?v=promo1" />
 </head>
 <body>
   <div class="app">
@@ -241,23 +241,11 @@
       </aside>
 
       <main class="main">
-        <section class="hero-banners" aria-label="Promotions">
-          <article class="banner banner-1">
-            <div>
-              <p class="banner-kicker">Today’s special</p>
-              <h2>Boosted odds on EPL</h2>
-              <p>Pick 3+ legs and unlock up to 50% odds boost.</p>
-            </div>
-            <button class="btn btn-dark" type="button">Bet now</button>
-          </article>
-          <article class="banner banner-2">
-            <div>
-              <p class="banner-kicker">Jackpot</p>
-              <h2>13-game jackpot</h2>
-              <p>Pool standing at <strong>KSh 15,240,000</strong></p>
-            </div>
-            <button class="btn btn-dark" type="button">Play jackpot</button>
-          </article>
+        <section class="promo" id="promo" aria-roledescription="carousel" aria-label="Promotions and adverts">
+          <div class="promo-track" id="promoTrack" aria-live="off"></div>
+          <button class="promo-arrow promo-prev" id="promoPrev" type="button" aria-label="Previous advert">&#8249;</button>
+          <button class="promo-arrow promo-next" id="promoNext" type="button" aria-label="Next advert">&#8250;</button>
+          <div class="promo-dots" id="promoDots" role="tablist" aria-label="Choose advert"></div>
         </section>
 
         <div class="filters">
@@ -348,6 +336,6 @@
   </div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="app.js?v=scnews2"></script>
+  <script src="app.js?v=promo1"></script>
 </body>
 </html>
