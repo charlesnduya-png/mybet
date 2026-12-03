@@ -4262,3 +4262,22 @@ html {
     gap: 8px;
   }
 }
+
+/* Balanced desktop header: center product nav & keep action buttons from hugging the far edge */
+@media (min-width: 781px) {
+  .header-inner {
+    padding: 0 32px;
+    gap: 20px;
+  }
+
+  .product-nav {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .header-actions {
+    margin-left: 0;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+}
