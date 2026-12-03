@@ -1138,6 +1138,7 @@ const PROMO_SLIDES = [
     title: "Boosted odds on EPL",
     text: "Pick 3+ legs and unlock up to 50% odds boost.",
     cta: "Bet now",
+    image: "assets/advert-test.svg",
     theme: "a",
   },
   {
@@ -1145,6 +1146,7 @@ const PROMO_SLIDES = [
     title: "13-game jackpot",
     text: "Pool standing at KSh 15,240,000",
     cta: "Play jackpot",
+    image: "assets/advert-jackpot.svg",
     theme: "b",
   },
   {
@@ -1152,6 +1154,7 @@ const PROMO_SLIDES = [
     title: "Advertise with MyBet",
     text: "Put your brand in front of football fans every day.",
     cta: "Contact us",
+    image: "assets/advert-brand.svg",
     theme: "c",
   },
 ];

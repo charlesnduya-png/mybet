@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#073b1c"/>
+      <stop offset="52%" stop-color="#0e6a32"/>
+      <stop offset="100%" stop-color="#082414"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="78%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#ffd400" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#22c55e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#073b1c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="92%" cy="15%" r="36%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="streak" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffd400" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#ffd400" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="ballShade" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Stadium pitch background -->
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#glow1)"/>
+  <rect width="1200" height="300" fill="url(#glow2)"/>
+
+  <!-- Subtle diagonal pitch stripes -->
+  <g opacity="0.08" fill="#ffffff">
+    <polygon points="520,0 620,0 500,300 400,300"/>
+    <polygon points="720,0 820,0 700,300 600,300"/>
+    <polygon points="920,0 1020,0 900,300 800,300"/>
+  </g>
+
+  <!-- Stadium pitch arc lines -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2">
+    <circle cx="930" cy="155" r="128"/>
+    <circle cx="930" cy="155" r="88" stroke-dasharray="6 8"/>
+    <line x1="650" y1="265" x2="1200" y2="265"/>
+  </g>
+
+  <!-- Golden speed streaks -->
+  <g>
+    <rect x="610" y="92" width="270" height="4" rx="2" fill="url(#streak)" transform="rotate(-8 610 92)"/>
+    <rect x="645" y="138" width="235" height="6" rx="3" fill="url(#streak)" transform="rotate(-6 645 138)"/>
+    <rect x="680" y="188" width="210" height="3" rx="1.5" fill="url(#streak)" transform="rotate(-4 680 188)"/>
+  </g>
+
+  <!-- Floating golden sparks -->
+  <g fill="#ffd400">
+    <circle cx="760" cy="70" r="4" opacity="0.85"/>
+    <circle cx="825" cy="48" r="2.5" opacity="0.7"/>
+    <circle cx="1065" cy="82" r="4.5" opacity="0.9"/>
+    <circle cx="1095" cy="205" r="3" opacity="0.75"/>
+    <circle cx="790" cy="235" r="3.5" opacity="0.75"/>
+    <circle cx="1020" cy="245" r="2.5" opacity="0.6"/>
+  </g>
+
+  <!-- Football graphic on the right -->
+  <g transform="translate(945, 150)">
+    <circle r="76" fill="#052e16" opacity="0.45" transform="translate(8, 12)"/>
+    <circle r="74" fill="url(#ballShade)" stroke="#0f172a" stroke-width="2.5"/>
+    <!-- Classic pentagon panels -->
+    <polygon points="0,-24 23,-7 14,19 -14,19 -23,-7" fill="#0f172a"/>
+    <polygon points="0,-74 20,-54 0,-40 -20,-54" fill="#0f172a"/>
+    <polygon points="71,-22 50,-26 42,-5 62,8" fill="#0f172a"/>
+    <polygon points="-71,-22 -50,-26 -42,-5 -62,8" fill="#0f172a"/>
+    <polygon points="44,60 22,42 35,20 60,30" fill="#0f172a"/>
+    <polygon points="-44,60 -22,42 -35,20 -60,30" fill="#0f172a"/>
+    <!-- Seam lines -->
+    <g stroke="#334155" stroke-width="2" fill="none">
+      <line x1="0" y1="-24" x2="0" y2="-40"/>
+      <line x1="23" y1="-7" x2="42" y2="-5"/>
+      <line x1="-23" y1="-7" x2="-42" y2="-5"/>
+      <line x1="14" y1="19" x2="22" y2="42"/>
+      <line x1="-14" y1="19" x2="-22" y2="42"/>
+    </g>
+    <!-- Gloss highlight -->
+    <ellipse cx="-24" cy="-28" rx="22" ry="12" fill="#ffffff" opacity="0.45" transform="rotate(-28 -24 -28)"/>
+  </g>
+</svg>

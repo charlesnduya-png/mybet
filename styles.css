@@ -4281,3 +4281,709 @@ html {
     flex-shrink: 0;
   }
 }
+
+/* Green header theme */
+.header {
+  background: linear-gradient(90deg, #0a5226 0%, #0e7034 55%, #0b5d2b 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.header.is-scrolled {
+  box-shadow: 0 6px 20px rgba(7, 56, 26, 0.35);
+}
+
+.header-search {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.header-search input {
+  color: #ffffff;
+}
+
+.header-search input::placeholder {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.product-nav a {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.product-nav a:hover,
+.product-nav a.is-active {
+  color: #ffffff;
+}
+
+.product-nav a.is-active::after {
+  background: #a3ff6e;
+}
+
+.header-actions .btn-login {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.header-actions .btn-login:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+}
+
+.header-actions .btn-join {
+  background: #ffd400;
+  color: #083418;
+  border-color: #ffd400;
+  font-weight: 700;
+}
+
+.header-actions .btn-join:hover {
+  background: #ffe03b;
+}
+
+/* Orange site background (matches the "Enter to win" artwork so it blends in) */
+:root {
+  --bg: #feb300;
+}
+
+body {
+  background: #feb300;
+}
+
+/* Enter-to-win banner under the bet slip: edges melt into the orange site background */
+.side-promo {
+  display: block;
+  margin-top: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #feb300;
+  line-height: 0;
+}
+
+.side-promo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #feb300;
+}
+
+/* Lively promo sticker animation for "Enter to win" */
+@keyframes promoFloatPop {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-6px) scale(1.035) rotate(-1.4deg);
+  }
+  50% {
+    transform: translateY(0) scale(1.01) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.035) rotate(1.4deg);
+  }
+}
+
+.side-promo {
+  overflow: visible;
+  cursor: pointer;
+}
+
+.side-promo img {
+  transform-origin: center center;
+  animation: promoFloatPop 3.2s ease-in-out infinite;
+  transition: transform 0.22s ease, filter 0.22s ease;
+  will-change: transform;
+}
+
+.side-promo:hover img {
+  animation-play-state: paused;
+  transform: scale(1.06) rotate(-1.5deg);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.16));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-promo img {
+    animation: none;
+  }
+}
+
+/* Keep bet slip (top) and Enter-to-win banner (bottom) in one sticky stack so they never collide */
+@media (min-width: 1101px) {
+  .rail--right > .rail-stack {
+    position: sticky;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: calc(100vh - var(--header-h) - 24px);
+    box-sizing: border-box;
+  }
+
+  .rail-stack > .betslip {
+    position: static;
+    top: auto;
+    height: auto;
+    max-height: calc(100vh - var(--header-h) - 340px);
+    overflow-y: auto;
+  }
+
+  .rail-stack > .side-promo {
+    margin-top: auto;
+    padding-bottom: 8px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .rail--right > .rail-stack {
+    display: contents;
+  }
+
+  .side-promo {
+    display: none;
+  }
+}
+
+/* Attach the orange "Enter to win" section directly under the bet slip (no gap, no bottom push) */
+@media (min-width: 1101px) {
+  .rail--right > .rail-stack {
+    gap: 0;
+    min-height: 0;
+  }
+
+  .rail-stack > .betslip {
+    margin-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    max-height: none;
+  }
+
+  .rail-stack > .side-promo {
+    margin-top: 0;
+    padding-bottom: 0;
+    border-radius: 0 0 14px 14px;
+  }
+}
+
+/* =========================================================
+   1xBet-style matches section (matches only)
+   ========================================================= */
+.matches .league-board {
+  background: #ffffff;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.matches .league-board__head {
+  background: #1e2a38;
+  border-bottom: 2px solid #ffd400;
+  padding: 9px 14px;
+  min-height: 38px;
+}
+
+.matches .league-board__head::before {
+  display: none;
+}
+
+.matches .league-board__head h3,
+.matches .league-board__head .league-name {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.matches .league-board__cols,
+.matches .league-board__head .league-cols {
+  color: #a9b4c2;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.matches .match-row {
+  background: #ffffff;
+  border-top: 1px solid #eef1f4;
+  transition: background 0.15s ease;
+}
+
+.matches .match-row:hover {
+  background: #f7fafc;
+}
+
+.matches .match-team {
+  color: #1d2733;
+  font-weight: 600;
+}
+
+.matches .match-meta {
+  color: #7a8694;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.matches .match-score {
+  color: #1d2733;
+  font-weight: 800;
+}
+
+.matches .odd-btn {
+  background: #f3f5f8;
+  border: 1px solid #e1e6ec;
+  border-radius: 4px;
+  color: #1d2733;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.matches .odd-btn:hover {
+  background: #e6edf5;
+  border-color: #c5d2df;
+}
+
+.matches .odd-btn .odd-label {
+  color: #7a8694;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.matches .odd-btn .odd-value {
+  color: #111827;
+  font-weight: 800;
+}
+
+.matches .odd-btn.is-selected {
+  background: #ffd400;
+  border-color: #e6bd00;
+}
+
+.matches .odd-btn.is-selected .odd-label,
+.matches .odd-btn.is-selected .odd-value {
+  color: #111827;
+}
+
+.matches .more-markets {
+  background: #f3f5f8;
+  border: 1px solid #e1e6ec;
+  border-radius: 4px;
+  color: #1e5ea8;
+  font-weight: 700;
+}
+
+.matches .more-markets:hover {
+  background: #e6edf5;
+  color: #15487f;
+}
+
+/* Attach Popular (left), Matches (center), and Bet Slip (right) with zero gap on desktop */
+@media (min-width: 1101px) {
+  .layout {
+    column-gap: 0;
+    padding: 0;
+  }
+
+  .rail > .sidebar,
+  .rail--right > .rail-stack {
+    top: 0;
+  }
+
+  .sidebar-panel {
+    border-radius: 0;
+    border-right: 1px solid #e2e8f0;
+  }
+
+  .main {
+    padding: 0;
+  }
+
+  .main .promo {
+    border-radius: 0;
+    margin-bottom: 0;
+  }
+
+  .main .tabs {
+    border-radius: 0;
+    margin-bottom: 0;
+  }
+
+  .matches .league-board {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .betslip-shell {
+    border-radius: 0;
+    border-left: 1px solid #2f3336;
+  }
+
+  .rail-stack > .side-promo {
+    border-radius: 0;
+  }
+
+  .layout > .footer {
+    margin: 24px 0 0;
+  }
+}
+
+/* Enter-to-win: smaller floating sticker, no box, no borders, sits directly on the orange background */
+@media (min-width: 1101px) {
+  .rail-stack > .side-promo,
+  .side-promo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+    overflow: visible;
+    padding: 10px 0 0;
+    margin: 0;
+  }
+
+  .side-promo img {
+    width: 64%;
+    max-width: 230px;
+    height: auto;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+  }
+}
+
+/* Place the smaller floating Enter-to-win sticker at the bottom of the right section */
+@media (min-width: 1101px) {
+  .rail--right > .rail-stack {
+    min-height: calc(100vh - var(--header-h));
+  }
+
+  .rail-stack > .side-promo {
+    margin-top: auto;
+    padding: 16px 0 14px;
+  }
+}
+
+/* Only Matches (.main) scrolls internally; Popular & Bet Slip connect flush to the footer with zero gap */
+@media (min-width: 1101px) {
+  .layout {
+    grid-template-rows: calc(100vh - var(--header-h)) auto;
+    row-gap: 0;
+  }
+
+  .layout > .rail--left,
+  .layout > .main,
+  .layout > .rail--right {
+    height: calc(100vh - var(--header-h));
+    min-height: 0;
+  }
+
+  .layout > .rail--left {
+    overflow-y: auto;
+    background: var(--surface, #ffffff);
+  }
+
+  .rail--left > .sidebar {
+    position: static;
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  .layout > .main {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 16px;
+  }
+
+  .layout > .rail--right {
+    overflow: hidden;
+  }
+
+  .rail--right > .rail-stack {
+    position: static;
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .layout > .footer {
+    margin-top: 0;
+  }
+}
+
+/* Football artwork in the space below Popular / More sports */
+.sidebar-ball {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .rail--left > .sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rail--left > .sidebar > .sidebar-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 100%;
+  }
+
+  .sidebar-ball {
+    margin-top: auto;
+    padding: 12px 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-ball img {
+    width: 124px;
+    height: 124px;
+    object-fit: contain;
+    display: block;
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.14));
+  }
+}
+
+/* Embed football cleanly into sidebar background — no square box shadow */
+@media (min-width: 1101px) {
+  .sidebar-ball {
+    position: relative;
+    background: transparent;
+    padding: 8px 16px 20px;
+  }
+
+  .sidebar-ball::after {
+    content: "";
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0) 72%);
+    pointer-events: none;
+  }
+
+  .sidebar-ball img {
+    position: relative;
+    z-index: 1;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    filter: contrast(1.04) brightness(1.02);
+  }
+}
+
+/* Fit advert images edge-to-edge inside the promo banner */
+.promo-slide {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Green Bet Slip matching the emerald green header */
+.betslip {
+  background: linear-gradient(165deg, #0a5226 0%, #0e7034 55%, #094a22 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.betslip-head,
+.betslip-tabs,
+.betslip-footer {
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.betslip-head h2,
+.betslip-head .betslip-title,
+.betslip .slip-count,
+.betslip .empty-state,
+.betslip .empty-state p,
+.betslip .stake-label,
+.betslip label,
+.betslip .summary-row,
+.betslip .summary-row strong {
+  color: #ffffff !important;
+}
+
+.betslip .empty-state small,
+.betslip .betslip-sub,
+.betslip .summary-row span {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.betslip .slip-clear,
+.betslip .betslip-clear,
+.betslip .betslip-head button {
+  color: rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.betslip .slip-tab,
+.betslip .betslip-tabs button {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: rgba(0, 0, 0, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.betslip .slip-tab.is-active,
+.betslip .betslip-tabs button.is-active {
+  background: #ffd400 !important;
+  color: #0b2414 !important;
+  border-color: #ffd400 !important;
+  font-weight: 700 !important;
+}
+
+.betslip input[type="number"],
+.betslip input[type="text"],
+.betslip .stake-input {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.betslip input::placeholder {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.betslip .quick-stake,
+.betslip .stake-chip,
+.betslip .stake-presets button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.betslip .quick-stake:hover,
+.betslip .stake-chip:hover,
+.betslip .stake-presets button:hover {
+  background: rgba(255, 212, 0, 0.25) !important;
+  border-color: #ffd400 !important;
+}
+
+.betslip .slip-item {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+
+.betslip .place-bet,
+.betslip #placeBetBtn,
+.betslip .btn-primary {
+  background: #ffd400 !important;
+  color: #0b2414 !important;
+  border-color: #ffd400 !important;
+  font-weight: 800 !important;
+}
+
+/* Green Bet Slip (.betslip-shell + inner controls) matching the emerald header */
+.betslip-shell {
+  background: linear-gradient(165deg, #0a5226 0%, #0e7034 55%, #094a22 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.betslip-kicker {
+  color: #a3ff6e !important;
+}
+
+.betslip-head h2,
+.betslip-head h2 span {
+  color: #ffffff !important;
+}
+
+.betslip-head .link-btn {
+  color: rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.slip-tabs {
+  background: rgba(0, 0, 0, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.slip-tabs button {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background: transparent !important;
+}
+
+.slip-tabs button.is-active {
+  background: #ffd400 !important;
+  color: #0b2414 !important;
+  font-weight: 800 !important;
+}
+
+.slip-empty {
+  background: rgba(0, 0, 0, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.slip-empty__icon {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffd400 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.slip-empty p {
+  color: #ffffff !important;
+}
+
+.slip-empty span {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.slip-footer {
+  background: transparent !important;
+  border-top-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.stake-row label,
+.summary div strong {
+  color: #ffffff !important;
+}
+
+.summary div span {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.stake-field {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
+}
+
+.stake-field span,
+.stake-field input {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+.quick-stakes button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.quick-stakes button:hover {
+  background: rgba(255, 212, 0, 0.28) !important;
+  border-color: #ffd400 !important;
+}
+
+.btn-place {
+  background: #ffd400 !important;
+  color: #0b2414 !important;
+  border-color: #ffd400 !important;
+  font-weight: 800 !important;
+}

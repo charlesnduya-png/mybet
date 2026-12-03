@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="jpBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#422006"/>
+    </linearGradient>
+    <radialGradient id="jpGlow" cx="80%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#ffd400" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#jpBg)"/>
+  <rect width="1200" height="300" fill="url(#jpGlow)"/>
+
+  <!-- Radiating light rays -->
+  <g fill="#ffd400" opacity="0.08">
+    <polygon points="940,150 740,0 820,0"/>
+    <polygon points="940,150 910,0 990,0"/>
+    <polygon points="940,150 1120,0 1200,0"/>
+    <polygon points="940,150 1200,110 1200,190"/>
+    <polygon points="940,150 1160,300 1070,300"/>
+    <polygon points="940,150 860,300 770,300"/>
+  </g>
+
+  <!-- Floating gold coins -->
+  <g>
+    <circle cx="775" cy="95" r="22" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
+    <circle cx="775" cy="95" r="14" fill="none" stroke="#92400e" stroke-width="1.5" opacity="0.5"/>
+    <circle cx="825" cy="215" r="18" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
+    <circle cx="1075" cy="92" r="20" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
+    <circle cx="1060" cy="218" r="16" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
+  </g>
+
+  <!-- Center Trophy -->
+  <g transform="translate(940, 152)">
+    <ellipse cx="0" cy="78" rx="68" ry="14" fill="#000000" opacity="0.38"/>
+    <!-- Cup handles -->
+    <path d="M-44,-54 C-78,-54 -78,6 -36,12" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M44,-54 C78,-54 78,6 36,12" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Cup body -->
+    <path d="M-48,-66 L48,-66 L40,2 C36,28 18,40 0,40 C-18,40 -36,28 -40,2 Z" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
+    <!-- Stem & base -->
+    <rect x="-12" y="38" width="24" height="22" rx="4" fill="url(#gold)"/>
+    <rect x="-40" y="58" width="80" height="16" rx="6" fill="url(#gold)" stroke="#fef9c3" stroke-width="1.5"/>
+    <!-- Star on cup -->
+    <polygon points="0,-42 6,-26 23,-26 9,-16 14,0 0,-10 -14,0 -9,-16 -23,-26 -6,-26" fill="#fffbeb" opacity="0.9"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#fef08a">
+    <circle cx="720" cy="145" r="3.5" opacity="0.8"/>
+    <circle cx="860" cy="52" r="4" opacity="0.9"/>
+    <circle cx="1030" cy="48" r="3" opacity="0.85"/>
+    <circle cx="1125" cy="155" r="4.5" opacity="0.85"/>
+  </g>
+</svg>
