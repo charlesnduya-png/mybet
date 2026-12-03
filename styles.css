@@ -4072,3 +4072,193 @@ html {
     grid-row: 1;
   }
 }
+
+/* =========================================================
+   MOBILE PHONE DISPLAY FIXES (<= 780px)
+   ========================================================= */
+@media (max-width: 780px) {
+  .header-inner {
+    padding: 0 12px;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  .logo-art {
+    height: 32px;
+  }
+
+  .product-nav {
+    display: none;
+  }
+
+  .header-search {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: 34px;
+  }
+
+  .header-search input {
+    width: 100%;
+    font-size: 0.82rem;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .layout {
+    padding: 10px 10px 0;
+    gap: 10px;
+  }
+
+  .promo {
+    height: 148px;
+    border-radius: 10px;
+  }
+
+  .promo-slide {
+    padding: 14px 36px 26px 16px;
+  }
+
+  .promo-title {
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .promo-sub {
+    font-size: 0.78rem;
+    margin-top: 4px;
+  }
+
+  .promo-cta {
+    margin-top: 8px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .tabs {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+  }
+
+  .league-board__head {
+    padding: 8px 12px;
+  }
+
+  .league-board__cols {
+    display: none;
+  }
+
+  .match-row {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 10px 12px;
+    align-items: center;
+  }
+
+  .match-meta {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: flex-start;
+  }
+
+  .match-fixture {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .match-team {
+    font-size: 0.84rem;
+  }
+
+  .odds-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 54px;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .odd-btn {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 4px 6px;
+  }
+
+  .more-markets {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    font-size: 0.74rem;
+  }
+
+  .layout > .footer {
+    margin: 16px -10px 0;
+    padding: 22px 14px 76px;
+    width: auto;
+    border-radius: 0;
+  }
+
+  .layout > .footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+
+  .layout > .footer .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* Prevent header search input from pushing mobile header wider than 390px */
+@media (max-width: 780px) {
+  .header-inner {
+    overflow: hidden;
+  }
+
+  .header-search {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .header-search input {
+    min-width: 0;
+    width: 100%;
+    padding-right: 8px;
+  }
+}
+
+/* Allow .header-left to shrink on mobile so Join now stays inside 390px */
+@media (max-width: 780px) {
+  .header-left {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 8px;
+  }
+}
