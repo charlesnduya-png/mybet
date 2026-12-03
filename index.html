@@ -401,20 +401,36 @@
 
     <nav class="mobile-nav" aria-label="Mobile">
       <button class="is-active" data-mobile="home" type="button">
-        <span>🏠</span> Home
+        <span class="mnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="mnav-txt">Home</span>
       </button>
       <button data-mobile="live" type="button">
-        <span>🔴</span> Live
+        <span class="mnav-ico mnav-ico--live" aria-hidden="true">
+          <span class="mnav-live-dot"></span>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10 8.5 16 12l-6 3.5V8.5Z" fill="currentColor"/></svg>
+        </span>
+        <span class="mnav-txt">Live</span>
       </button>
+      <a class="mnav-aviator" href="aviator.html">
+        <span class="mnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M21 5 3 12.2l6.6 2.1L12 21l2.8-5.2L21 5Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="mnav-txt">Aviator</span>
+      </a>
       <button class="slip-fab" data-mobile="slip" type="button">
-        <span class="fab-count" id="fabCount">0</span>
-        Slip
-      </button>
-      <button class="mobile-news" data-mobile="news" type="button">
-        <span class="mobile-news-icon" aria-hidden="true">📰</span> News
+        <span class="mnav-ico mnav-ico--slip" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 4h12a1 1 0 0 1 1 1v15l-3-2-2 2-2-2-2 2-2-2-3 2V5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 9h6M9 13h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="fab-count" id="fabCount">0</span>
+        </span>
+        <span class="mnav-txt">Slip</span>
       </button>
       <button data-mobile="account" type="button">
-        <span>👤</span> Account
+        <span class="mnav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5 19.5c1.5-3.4 4-5 7-5s5.5 1.6 7 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </span>
+        <span class="mnav-txt">Account</span>
       </button>
     </nav>
   </div>

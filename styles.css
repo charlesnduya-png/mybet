@@ -5099,6 +5099,361 @@ body {
   }
 }
 
+/* =========================================================
+   MOBILE APP REDESIGN (<= 780px)
+   ========================================================= */
+@media (max-width: 780px) {
+  /* 2-row sticky emerald header: Row 1 logo + auth, Row 2 scrollable product nav */
+  .header {
+    height: auto !important;
+    min-height: 0 !important;
+    background: linear-gradient(135deg, #094a22 0%, #0e7034 60%, #0a5226 100%) !important;
+    box-shadow: 0 4px 16px rgba(5, 38, 18, 0.32);
+  }
+
+  .header-inner {
+    height: auto !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 8px 12px 0 !important;
+    gap: 6px 8px !important;
+    overflow: visible !important;
+  }
+
+  .header-left {
+    order: 1;
+    flex: 0 1 auto !important;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .logo-art {
+    height: 30px !important;
+  }
+
+  .header-search {
+    display: none !important;
+  }
+
+  .header-actions {
+    order: 2;
+    margin-left: auto !important;
+    gap: 6px !important;
+    padding-left: 0 !important;
+  }
+
+  .header-actions .header-divider {
+    display: none !important;
+  }
+
+  .header-actions .btn-login {
+    display: inline-flex !important;
+    padding: 6px 11px !important;
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    border-radius: 999px !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  .header-actions .btn-register,
+  .header-actions .btn-join {
+    padding: 6px 13px !important;
+    font-size: 0.76rem !important;
+    font-weight: 800 !important;
+    border-radius: 999px !important;
+    background: #ffd400 !important;
+    color: #083418 !important;
+    border: 1px solid #ffd400 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Row 2: Scrollable product nav strip including animated AviatorPro button */
+  .product-nav {
+    order: 3;
+    display: flex !important;
+    flex: 0 0 calc(100% + 24px) !important;
+    width: calc(100% + 24px) !important;
+    margin: 4px -12px 0 !important;
+    padding: 2px 8px 0 !important;
+    justify-content: flex-start !important;
+    gap: 2px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(5, 42, 19, 0.34);
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .product-nav a {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    min-width: 64px !important;
+    height: 48px !important;
+    padding: 4px 8px 4px !important;
+    gap: 2px !important;
+  }
+
+  .product-nav a .nav-ico {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .product-nav a .nav-ico svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .product-nav a .nav-label {
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+  }
+
+  .product-nav a#navAviator {
+    min-width: 96px !important;
+    padding: 2px 8px 3px !important;
+  }
+
+  .product-nav a#navAviator .nav-aviator-scene {
+    width: 64px !important;
+    height: 37px !important;
+    top: 1px !important;
+  }
+
+  /* Clean mobile layout & spacing */
+  .layout {
+    padding: 10px 10px 0 !important;
+    gap: 10px !important;
+  }
+
+  .main {
+    padding-bottom: 12px !important;
+  }
+
+  /* Promo banner fitted cleanly on mobile */
+  .promo {
+    height: 136px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  }
+
+  .promo-slide {
+    padding: 14px 16px 24px !important;
+  }
+
+  .promo-title {
+    font-size: 1.02rem !important;
+    max-width: 72%;
+  }
+
+  .promo-sub {
+    font-size: 0.76rem !important;
+    max-width: 70%;
+  }
+
+  .promo-cta {
+    padding: 6px 14px !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    background: #ffd400 !important;
+    color: #083418 !important;
+    border-color: #ffd400 !important;
+  }
+
+  /* Filter tabs matching MyBet emerald green */
+  .feed-bar,
+  .tabs-bar {
+    border-radius: 12px !important;
+    padding: 6px 8px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+
+  .tab {
+    border-radius: 999px !important;
+    padding: 7px 14px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+  }
+
+  .tab.is-active {
+    background: #0e7034 !important;
+    color: #ffffff !important;
+    border-color: #0e7034 !important;
+  }
+
+  /* League boards & clean left-aligned mobile match cards */
+  .league-board {
+    border-radius: 14px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  .league-board__head {
+    background: linear-gradient(90deg, #0a3c20 0%, #0e582c 100%) !important;
+    padding: 9px 12px !important;
+  }
+
+  .match-row {
+    display: grid !important;
+    grid-template-columns: 52px minmax(0, 1fr) !important;
+    gap: 8px 10px !important;
+    padding: 11px 12px !important;
+    align-items: center !important;
+  }
+
+  .match-fixture {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 5px !important;
+    width: 100% !important;
+  }
+
+  .match-team {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: 100% !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+  }
+
+  .match-team .team-score,
+  .match-team .score-badge,
+  .match-team strong {
+    margin-left: auto !important;
+  }
+
+  .odds-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 52px !important;
+    gap: 6px !important;
+  }
+
+  .odd-btn {
+    height: 42px !important;
+    border-radius: 10px !important;
+    background: #f3f6f4 !important;
+    border: 1px solid #e1e8e4 !important;
+  }
+
+  .odd-btn.is-selected {
+    background: #0e7034 !important;
+    border-color: #0e7034 !important;
+    color: #ffffff !important;
+  }
+
+  .odd-btn.is-selected span,
+  .odd-btn.is-selected strong {
+    color: #ffffff !important;
+  }
+
+  .more-markets {
+    height: 42px !important;
+    border-radius: 10px !important;
+    background: #eef4f0 !important;
+    color: #0a5226 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Modern emerald mobile bottom app bar */
+  .mobile-nav {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    height: 62px !important;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)) !important;
+    background: linear-gradient(180deg, #0a4f25 0%, #07391a 100%) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 -6px 20px rgba(4, 30, 14, 0.35) !important;
+    z-index: 90 !important;
+  }
+
+  .mobile-nav button,
+  .mobile-nav a {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    height: 100% !important;
+    padding: 4px 2px !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: rgba(255, 255, 255, 0.78) !important;
+    text-decoration: none !important;
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+  }
+
+  .mobile-nav button.is-active,
+  .mobile-nav a.is-active {
+    color: #ffd400 !important;
+  }
+
+  .mobile-nav .mnav-ico {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+  }
+
+  .mobile-nav .mnav-ico svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .mobile-nav .mnav-live-dot {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff3b4e;
+    box-shadow: 0 0 0 2px #094520;
+  }
+
+  .mobile-nav .mnav-aviator {
+    color: #a3ff6e !important;
+  }
+
+  .mobile-nav .slip-fab {
+    position: relative !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .mobile-nav .fab-count {
+    position: absolute !important;
+    top: -4px !important;
+    right: -9px !important;
+    min-width: 17px !important;
+    height: 17px !important;
+    padding: 0 4px !important;
+    border-radius: 999px !important;
+    background: #ffd400 !important;
+    color: #083418 !important;
+    font-size: 0.64rem !important;
+    font-weight: 800 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  .mobile-nav .mnav-txt {
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+}
+
 .aviator-view iframe {
   width: 100%;
   height: 100%;
