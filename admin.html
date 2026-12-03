@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyBet Admin — Control Panel</title>
+    <link rel="stylesheet" href="admin.css?v=9" />
+  </head>
+  <body>
+    <!-- Login Gate -->
+    <div class="login-gate" id="loginGate">
+      <div class="login-card">
+        <div class="login-brand">
+          <span class="brand-badge">MB</span>
+          <div>
+            <h1>MyBet Admin</h1>
+            <p>Sportsbook Control Panel</p>
+          </div>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label>
+            <span>Username</span>
+            <input type="text" id="loginUser" value="admin" autocomplete="username" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" id="loginPass" value="babyblaq555@" autocomplete="current-password" required />
+          </label>
+          <p class="login-err" id="loginErr" hidden>Invalid credentials. Use admin / babyblaq555@.</p>
+          <button type="submit" class="btn btn-gold btn-full">Sign in to Admin</button>
+        </form>
+        <p class="login-hint">MyBet Admin password: <code>babyblaq555@</code></p>
+      </div>
+    </div>
+
+    <!-- Admin App Shell -->
+    <div class="admin-shell" id="adminShell" hidden>
+      <aside class="admin-nav">
+        <div class="nav-brand">
+          <span class="brand-badge">MB</span>
+          <div>
+            <strong>MyBet</strong>
+            <small>Admin Panel</small>
+          </div>
+        </div>
+
+        <nav class="nav-links" aria-label="Admin sections">
+          <button type="button" class="nav-item is-active" data-section="overview">Overview</button>
+          <button type="button" class="nav-item" data-section="analytics">Site Analytics</button>
+          <button type="button" class="nav-item" data-section="livebets">Live Bets</button>
+          <button type="button" class="nav-item" data-section="crash">Crash Control</button>
+          <button type="button" class="nav-item" data-section="customers">Customer Accounts</button>
+          <button type="button" class="nav-item" data-section="matches">Matches &amp; Odds</button>
+          <button type="button" class="nav-item" data-section="adverts">Adverts &amp; Promos</button>
+          <button type="button" class="nav-item" data-section="bets">All Bets</button>
+          <button type="button" class="nav-item" data-section="settings">Settings</button>
+        </nav>
+
+        <div class="nav-footer">
+          <a href="index.html" target="_blank" class="btn btn-outline btn-full">Open Sportsbook ↗</a>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-full">Log out</button>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <h2 id="sectionTitle">Overview</h2>
+            <p id="sectionSub">Live summary of matches, adverts, and bets</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="sync-pill" id="syncStatus">Synced with Sportsbook</span>
+            <a href="index.html" target="_blank" class="btn btn-gold btn-sm">Preview Site</a>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <!-- OVERVIEW -->
+          <section class="panel-section is-active" id="sec-overview">
+            <div class="kpi-grid" id="kpiGrid"></div>
+
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Recent Bets</h3>
+                  <button type="button" class="link-action" data-jump="bets">View all</button>
+                </div>
+                <div id="overviewBets" class="mini-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>Quick Actions</h3>
+                </div>
+                <div class="quick-actions">
+                  <button type="button" class="qa-btn" data-jump="matches">+ Add / Edit Match Odds</button>
+                  <button type="button" class="qa-btn" data-jump="adverts">Manage Advert Carousel</button>
+                  <button type="button" class="qa-btn" data-jump="bets">Settle Pending Bets</button>
+                  <button type="button" class="qa-btn qa-btn--danger" id="resetAllBtn">Reset Demo Data</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SITE ANALYTICS -->
+          <section class="panel-section" id="sec-analytics">
+            <div class="kpi-grid" id="analyticsKpis"></div>
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">
+                  <h3>7-Day Betting Volume (KSh)</h3>
+                </div>
+                <div id="volumeChart" class="bar-chart"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3>Traffic &amp; Top Leagues</h3>
+                </div>
+                <div id="leagueBreakdown" class="progress-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- LIVE BETS -->
+          <section class="panel-section" id="sec-livebets">
+            <div class="card">
+              <div class="card-head">
+                <h3><span class="live-dot-sm"></span> Live In-Play Bets (<span id="liveBetsCount">0</span>)</h3>
+                <button type="button" id="simLiveBetBtn" class="btn btn-gold btn-sm">+ Simulate Live Bet</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ticket</th>
+                      <th>Customer</th>
+                      <th>Live Match</th>
+                      <th>Pick</th>
+                      <th>Odds</th>
+                      <th>Stake (KSh)</th>
+                      <th>Potential Win</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="liveBetsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- CRASH CONTROL (DUPLICATED AVIATORPRO ADMIN) -->
+          <section class="panel-section" id="sec-crash">
+            <div class="card">
+              <div class="card-head">
+                <h3>AviatorPro Control (MyBet Duplicate)</h3>
+                <div class="table-tools">
+                  <button type="button" id="reloadAviatorBtn" class="btn btn-sm" style="border:1px solid var(--border)">Reload</button>
+                  <a href="aviatorpro/index.html?admin=1&direct=1" target="_blank" class="btn btn-gold btn-sm">Open Fullscreen ↗</a>
+                </div>
+              </div>
+              <div class="aviator-frame-wrap" style="height: calc(100vh - 210px); min-height: 620px;">
+                <iframe
+                  id="aviatorProFrame"
+                  src="aviatorpro/index.html?admin=1&direct=1"
+                  title="AviatorPro Control"
+                ></iframe>
+              </div>
+            </div>
+          </section>
+
+          <!-- CUSTOMER ACCOUNTS -->
+          <section class="panel-section" id="sec-customers">
+            <div class="card">
+              <div class="card-head">
+                <h3>Add Customer Account</h3>
+              </div>
+              <form id="addCustomerForm" class="form-grid">
+                <label><span>Full Name</span><input type="text" id="cName" placeholder="e.g. Brian Otieno" required /></label>
+                <label><span>Phone (M-Pesa)</span><input type="text" id="cPhone" placeholder="+254 712 345 678" required /></label>
+                <label><span>Opening Balance (KSh)</span><input type="number" id="cBalance" min="0" step="50" value="500" required /></label>
+                <label>
+                  <span>Tier</span>
+                  <select id="cTier">
+                    <option value="Active">Active</option>
+                    <option value="VIP">VIP</option>
+                  </select>
+                </label>
+                <div class="form-submit">
+                  <button type="submit" class="btn btn-gold">Create Account</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>All Customer Accounts (<span id="customerCount">0</span>)</h3>
+                <div class="table-tools">
+                  <input type="search" id="customerSearch" placeholder="Search name, phone, ID..." />
+                  <select id="customerStatusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Suspended">Suspended</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Account ID</th>
+                      <th>Customer</th>
+                      <th>Phone</th>
+                      <th>Balance (KSh)</th>
+                      <th>Bets</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customersTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- MATCHES -->
+          <section class="panel-section" id="sec-matches">
+            <div class="card">
+              <div class="card-head">
+                <h3>Add New Match</h3>
+              </div>
+              <form id="addMatchForm" class="form-grid">
+                <label>
+                  <span>League</span>
+                  <select id="mLeague" required>
+                    <option value="epl">Premier League</option>
+                    <option value="laliga">La Liga</option>
+                    <option value="seriea">Serie A</option>
+                    <option value="bundesliga">Bundesliga</option>
+                    <option value="ucl">Champions League</option>
+                    <option value="afcon">AFCON Qualifiers</option>
+                    <option value="kpl">Kenya Premier League</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Home Team</span>
+                  <input type="text" id="mHome" placeholder="e.g. Arsenal" required />
+                </label>
+                <label>
+                  <span>Away Team</span>
+                  <input type="text" id="mAway" placeholder="e.g. Chelsea" required />
+                </label>
+                <label>
+                  <span>Kickoff / Minute</span>
+                  <input type="text" id="mTime" placeholder="e.g. 20:00 or 62'" required />
+                </label>
+                <label>
+                  <span>Day</span>
+                  <select id="mDay">
+                    <option value="today">Today</option>
+                    <option value="tomorrow">Tomorrow</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Live?</span>
+                  <select id="mLive">
+                    <option value="false">Upcoming</option>
+                    <option value="true">Live Now</option>
+                  </select>
+                </label>
+                <label>
+                  <span>1 (Home)</span>
+                  <input type="number" step="0.01" min="1.01" id="mOdd1" value="2.10" required />
+                </label>
+                <label>
+                  <span>X (Draw)</span>
+                  <input type="number" step="0.01" min="1.01" id="mOddX" value="3.30" required />
+                </label>
+                <label>
+                  <span>2 (Away)</span>
+                  <input type="number" step="0.01" min="1.01" id="mOdd2" value="3.40" required />
+                </label>
+                <div class="form-submit">
+                  <button type="submit" class="btn btn-gold">Add Match</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>All Matches (<span id="matchCount">0</span>)</h3>
+                <div class="table-tools">
+                  <input type="search" id="matchSearch" placeholder="Search team or league..." />
+                  <select id="matchLeagueFilter">
+                    <option value="all">All Leagues</option>
+                    <option value="epl">Premier League</option>
+                    <option value="laliga">La Liga</option>
+                    <option value="seriea">Serie A</option>
+                    <option value="bundesliga">Bundesliga</option>
+                    <option value="ucl">Champions League</option>
+                    <option value="afcon">AFCON Qualifiers</option>
+                    <option value="kpl">Kenya Premier League</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>League</th>
+                      <th>Match</th>
+                      <th>Status</th>
+                      <th>1</th>
+                      <th>X</th>
+                      <th>2</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="matchesTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ADVERTS -->
+          <section class="panel-section" id="sec-adverts">
+            <div class="card">
+              <div class="card-head">
+                <h3>Promo Carousel Slides</h3>
+                <button type="button" id="addPromoBtn" class="btn btn-gold btn-sm">+ Add Slide</button>
+              </div>
+              <div id="promosList" class="promos-editor"></div>
+            </div>
+          </section>
+
+          <!-- BETS -->
+          <section class="panel-section" id="sec-bets">
+            <div class="card">
+              <div class="card-head">
+                <h3>Placed Bets (<span id="betsCount">0</span>)</h3>
+                <select id="betStatusFilter">
+                  <option value="all">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Won">Won</option>
+                  <option value="Lost">Lost</option>
+                  <option value="Void">Void</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ticket ID</th>
+                      <th>Type</th>
+                      <th>Selections</th>
+                      <th>Stake (KSh)</th>
+                      <th>Total Odds</th>
+                      <th>Potential Win</th>
+                      <th>Status</th>
+                      <th>Settle</th>
+                    </tr>
+                  </thead>
+                  <tbody id="betsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SETTINGS -->
+          <section class="panel-section" id="sec-settings">
+            <div class="card">
+              <div class="card-head">
+                <h3>Sportsbook Settings</h3>
+              </div>
+              <form id="settingsForm" class="settings-form">
+                <label>
+                  <span>Default Stake (KSh)</span>
+                  <input type="number" id="setDefaultStake" min="10" step="10" value="50" />
+                </label>
+                <label>
+                  <span>Promo Autoplay Interval (ms)</span>
+                  <input type="number" id="setPromoMs" min="2000" step="500" value="5500" />
+                </label>
+                <div class="settings-actions">
+                  <button type="submit" class="btn btn-gold">Save Settings</button>
+                  <button type="button" id="resetSettingsBtn" class="btn btn-danger">Reset All Admin Overrides</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="adminToast" role="status" aria-live="polite" hidden></div>
+
+    <script src="admin.js?v=10"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "crashMode": "claim",
+    "forceCrashAt": 1,
+    "claimPercent": 50,
+    "profitTarget": 500,
+    "dailyProfitTarget": 500,
+    "targetEnabled": true,
+    "siteEnabled": true,
+    "houseEdge": 0.02,
+    "currency": "KES",
+    "stats": {
+      "wagered": 1000000349083.9,
+      "paidOut": 350199.98573679663,
+      "rounds": 2018,
+      "daily": {
+        "key": "2026-12-03",
+        "wagered": 0,
+        "paidOut": 0
+      },
+      "weekly": {
+        "key": "2026-W49",
+        "wagered": 110,
+        "paidOut": 45.06112335828573
+      },
+      "monthly": {
+        "key": "2026-12",
+        "wagered": 0,
+        "paidOut": 0
+      },
+      "yearly": {
+        "key": "2026",
+        "wagered": 1000000349083.9,
+        "paidOut": 350199.98573679663
+      }
+    }
+  }
+}

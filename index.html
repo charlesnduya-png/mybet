@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=slip2" />
+  <link rel="stylesheet" href="styles.css?v=avi1" />
 </head>
 <body>
   <div class="app">
@@ -55,11 +55,13 @@
             </span>
             <span class="nav-label">Virtuals</span>
           </a>
-          <a href="#">
-            <span class="nav-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4.5" y="13" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <a href="aviator.html" id="navAviator" title="Play AviatorPro Crash Game">
+            <span class="nav-aviator-scene" aria-hidden="true">
+              <img class="nav-aviator-plane" src="assets/nav-aviator-body.png?v=3" alt="" />
+              <img class="nav-aviator-prop-img" src="assets/nav-aviator-prop.png?v=3" alt="" />
+              <img class="nav-aviator-cone" src="assets/nav-aviator-cone.png?v=3" alt="" />
             </span>
-            <span class="nav-label">Casino</span>
+            <span class="nav-label">AviatorPro</span>
           </a>
           <a href="#">
             <span class="nav-ico" aria-hidden="true">
@@ -348,7 +350,7 @@
         <div class="footer-col">
           <h4>Games</h4>
           <ul>
-            <li><a href="#casino" data-footer-link>Casino</a></li>
+            <li><a href="aviator.html">AviatorPro</a></li>
             <li><a href="#mybet-games" data-footer-link>MyBet Games</a></li>
             <li><a href="#live-casino" data-footer-link>Live Casino</a></li>
           </ul>
@@ -419,5 +421,12 @@
 
   <div class="toast" id="toast" hidden></div>
   <script src="app.js?v=ad3"></script>
+<script>
+  // MyBet player bridge: AviatorPro reads this key for direct (no-login) entry.
+  // Set to the account phone that should open the game automatically.
+  if (!localStorage.getItem("mybet_player")) {
+    localStorage.setItem("mybet_player", JSON.stringify({ phone: "0712345678", name: "DemoPlayer" }));
+  }
+</script>
 </body>
 </html>
