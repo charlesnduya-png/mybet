@@ -2630,13 +2630,21 @@ a {
 
 .promo-slide--image {
   padding: 0;
-  align-items: stretch;
-  justify-content: stretch;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  background-color: #b40d14;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
+  background: #0a5226;
+  overflow: hidden;
+}
+
+.promo-slide__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  pointer-events: none;
+  user-select: none;
 }
 
 .promo-slide--image .promo-ad-tag {
@@ -5288,11 +5296,17 @@ body {
     padding-bottom: 12px !important;
   }
 
-  /* Promo banner fitted cleanly on mobile */
+  /* Promo banner fitted cleanly on mobile — keep full advert visible */
   .promo {
-    height: 136px !important;
+    height: auto !important;
+    aspect-ratio: 694 / 183 !important;
+    max-height: 150px !important;
     border-radius: 14px !important;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  }
+
+  .promo-slide--image .promo-slide__img {
+    object-fit: contain !important;
   }
 
   .promo-slide {
@@ -5659,13 +5673,22 @@ body {
   }
 
   .promo {
-    height: 96px !important;
+    height: auto !important;
+    aspect-ratio: 694 / 183 !important;
+    max-height: 120px !important;
     margin-bottom: 6px !important;
+    background: #0a5226 !important;
   }
 
   .promo-slide--image {
-    background-size: cover !important;
-    background-position: center center !important;
+    background: #0a5226 !important;
+  }
+
+  .promo-slide__img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
   }
 
   .filters,
@@ -5729,8 +5752,8 @@ body {
 
   .league-board__market {
     display: grid !important;
-    grid-template-columns: repeat(3, 48px) 34px !important;
-    gap: 4px !important;
+    grid-template-columns: repeat(3, minmax(0, 46px)) 32px !important;
+    gap: 3px !important;
     width: auto !important;
     color: #a9b4c2 !important;
     font-size: 0.64rem !important;
@@ -5751,15 +5774,18 @@ body {
   .match-row:nth-child(even),
   .match-row.is-live {
     display: grid !important;
-    grid-template-columns: 46px minmax(0, 1fr) repeat(3, 48px) 34px !important;
+    grid-template-columns: 42px minmax(0, 1fr) repeat(3, minmax(0, 46px)) 32px !important;
     align-items: center !important;
-    column-gap: 4px !important;
+    column-gap: 3px !important;
     row-gap: 0 !important;
-    padding: 7px 8px !important;
+    padding: 7px 6px !important;
     min-height: 52px !important;
     background: #ffffff !important;
     border-top: 1px solid #eef1f4 !important;
     color: #1d2733 !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
   .match-row:nth-child(even) {
