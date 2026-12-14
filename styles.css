@@ -5588,11 +5588,19 @@ body {
     max-width: 100% !important;
   }
 
-  /* Hide desktop rails completely */
-  .rail,
-  .rail--right,
+  /* Hide desktop left rail / promo — keep right rail as contents so mobile slip can open */
+  .rail--left,
   .sidebar,
   .side-promo {
+    display: none !important;
+  }
+
+  .layout > .rail--right,
+  .rail--right > .rail-stack {
+    display: contents !important;
+  }
+
+  .betslip:not(.is-open-mobile) {
     display: none !important;
   }
 
@@ -5857,20 +5865,27 @@ body {
     position: fixed !important;
     left: 0 !important;
     right: 0 !important;
+    width: 100% !important;
     bottom: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
     top: auto !important;
+    height: auto !important;
     max-height: min(68vh, 560px) !important;
-    z-index: 80 !important;
+    z-index: 95 !important;
     padding: 0 8px !important;
     background: transparent !important;
+    overflow: visible !important;
   }
 
   .betslip.is-open-mobile .betslip-shell {
-    width: 100%;
-    max-height: min(68vh, 560px);
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-height: 220px !important;
+    max-height: min(68vh, 560px) !important;
     border-radius: 16px 16px 12px 12px !important;
     box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28) !important;
-    overflow: auto;
+    overflow: auto !important;
   }
 
   /* Bottom app bar */
