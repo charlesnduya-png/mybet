@@ -5467,6 +5467,60 @@ body {
 
   .mobile-nav .mnav-aviator {
     color: #a3ff6e !important;
+    overflow: visible !important;
+  }
+
+  .mobile-nav .mnav-aviator-scene {
+    position: relative;
+    display: block;
+    width: 42px;
+    height: 24px;
+    flex-shrink: 0;
+    pointer-events: none;
+    animation: mnavAviatorFly 2.8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .mobile-nav .mnav-aviator-plane,
+  .mobile-nav .mnav-aviator-prop,
+  .mobile-nav .mnav-aviator-cone {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .mobile-nav .mnav-aviator-plane {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+  }
+
+  .mobile-nav .mnav-aviator-prop,
+  .mobile-nav .mnav-aviator-cone {
+    position: absolute;
+    inset: 0;
+  }
+
+  .mobile-nav .mnav-aviator-prop {
+    transform-origin: 69.22% 54.7%;
+    animation: navPropSpin 0.26s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes mnavAviatorFly {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(-2deg);
+    }
+    25% {
+      transform: translate(2px, -2px) rotate(2deg);
+    }
+    50% {
+      transform: translate(0, 1px) rotate(-1deg);
+    }
+    75% {
+      transform: translate(-2px, -1px) rotate(1deg);
+    }
   }
 
   .mobile-nav .slip-fab {
