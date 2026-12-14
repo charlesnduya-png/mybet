@@ -448,35 +448,33 @@ const DEMO_MATCHES = [
   },
 ];
 
-function demoFillers() {
-  // Keep local-only leagues (no Odds API coverage) on the board
-  return DEMO_MATCHES.filter((m) => m.league === "afcon" || m.league === "kepl");
-}
-
 function mergeBoard(apiMatches) {
-  const api = Array.isArray(apiMatches) ? apiMatches : [];
-  const apiLeagues = new Set(api.map((m) => m.league));
-  const extras = demoFillers().filter((m) => !apiLeagues.has(m.league));
-  const board = api.length ? api.concat(extras) : structuredClone(DEMO_MATCHES);
+  const api = (Array.isArray(apiMatches) ? apiMatches : []).filter((m) =>
+    String(m.id || "").startsWith("odds_")
+  );
+  if (!api.length) return [];
   return window.MyBetLogos?.applyLogosToSportsbook
-    ? window.MyBetLogos.applyLogosToSportsbook(board)
-    : board;
+    ? window.MyBetLogos.applyLogosToSportsbook(api)
+    : api;
 }
 
 function loadMatchBoard() {
   try {
     if (window.MyBetOdds?.loadSportsbookMatches) {
       const live = window.MyBetOdds.loadSportsbookMatches([]);
-      if (Array.isArray(live) && live.length) return mergeBoard(live);
+      const merged = mergeBoard(live);
+      if (merged.length) return merged;
     }
     const raw = localStorage.getItem("mybet_sportsbook_matches");
     if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length) return mergeBoard(parsed);
+      const merged = mergeBoard(JSON.parse(raw));
+      if (merged.length) return merged;
     }
   } catch {
-    /* use demo board */
+    /* fetch real odds below */
   }
+  // Prefer empty over fake demo fixtures when API key is present
+  if (window.MyBetOdds?.getApiKey?.()) return [];
   return structuredClone(DEMO_MATCHES);
 }
 
@@ -488,11 +486,13 @@ async function refreshOddsIfNeeded() {
   if (!window.MyBetOdds?.syncLiveOdds || oddsFetchBusy) return;
   const key = window.MyBetOdds.getApiKey?.();
   if (!key) return;
+  const hasApi = MATCHES.some((m) => String(m.id || "").startsWith("odds_"));
   oddsFetchBusy = true;
   try {
-    // Full board: every API league (cache TTL → usually 0 credits)
+    if (!hasApi) {
+      els.matches.innerHTML = `<div class="match-empty">Loading live fixtures…</div>`;
+    }
     const result = await window.MyBetOdds.syncLiveOdds({ apiKey: key, bootstrap: true });
-    if (!result?.sportsbook?.length && result?.skipped) return;
     if (result?.sportsbook?.length) {
       MATCHES = mergeBoard(result.sportsbook);
       state.league = "all";
@@ -505,11 +505,15 @@ async function refreshOddsIfNeeded() {
       });
       renderMatches();
       if (result.creditsUsed > 0) {
-        showToast(`All matches · ${MATCHES.length} fixtures · ${result.creditsUsed} credit(s)`);
+        showToast(`Live fixtures · ${MATCHES.length} matches`);
       }
+    } else if (!MATCHES.length) {
+      els.matches.innerHTML = `<div class="match-empty">No live fixtures right now. Try again shortly.</div>`;
     }
-  } catch {
-    /* keep current board */
+  } catch (err) {
+    if (!MATCHES.length) {
+      els.matches.innerHTML = `<div class="match-empty">Could not load live fixtures.</div>`;
+    }
   } finally {
     oddsFetchBusy = false;
   }

@@ -335,11 +335,10 @@
 
     let sports = [];
     if (options.bootstrap) {
-      // Homepage: never burn credits if we already have API fixtures.
-      // Stale refresh is admin / Smart Sync only.
       const board = loadJSON(SPORTSBOOK_MATCHES_KEY, []);
       const hasApi = board.some((m) => String(m.id || "").startsWith("odds_"));
-      if (hasApi || !options.allowSpend) {
+      // Already have real fixtures → use cache (0 credits)
+      if (hasApi) {
         return {
           count: board.length,
           fetched: 0,
@@ -347,13 +346,13 @@
           remaining: getSettings().lastOddsRemaining ?? null,
           errors: [],
           skipped: true,
-          reason: hasApi ? "use-cache" : "bootstrap-no-spend",
+          reason: "use-cache",
           adminMatches: loadJSON(ADMIN_MATCHES_KEY, []),
           sportsbook: board,
         };
       }
-      // First-time empty board only: pull EPL (1 credit), not all leagues
-      sports = [SPORTS[0]];
+      // No real fixtures yet → one-time load of all leagues so the board is real
+      sports = [...SPORTS];
     } else if (options.league) {
       const sport = sportForLeague(options.league);
       if (!sport) {

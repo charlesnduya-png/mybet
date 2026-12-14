@@ -2239,24 +2239,7 @@ a {
   }
 
   .product-nav {
-    display: flex;
-    flex: 1;
-    justify-content: flex-end;
-    min-width: 0;
-    overflow: visible;
-  }
-
-  .product-nav a {
-    min-width: 52px;
-    padding: 6px 6px 4px;
-  }
-
-  .product-nav a:not(.nav-news):not(#navSports) {
-    display: none;
-  }
-
-  .product-nav a .nav-label {
-    font-size: 0.68rem;
+    display: none !important;
   }
 
   .header-divider {
@@ -5206,33 +5189,38 @@ body {
    MOBILE APP REDESIGN (<= 780px)
    ========================================================= */
 @media (max-width: 780px) {
-  /* 2-row sticky emerald header: Row 1 logo + auth, Row 2 scrollable product nav */
+  /* Slim single-row header — product nav hidden (duplicates bottom mobile bar) */
+  :root {
+    --header-h: 48px;
+  }
+
   .header {
-    height: auto !important;
-    min-height: 0 !important;
+    height: 48px !important;
+    min-height: 48px !important;
     background: linear-gradient(135deg, #094a22 0%, #0e7034 60%, #0a5226 100%) !important;
-    box-shadow: 0 4px 16px rgba(5, 38, 18, 0.32);
+    box-shadow: 0 2px 10px rgba(5, 38, 18, 0.28);
   }
 
   .header-inner {
-    height: auto !important;
-    flex-wrap: wrap !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    padding: 8px 12px 0 !important;
-    gap: 6px 8px !important;
-    overflow: visible !important;
+    padding: 0 10px !important;
+    gap: 8px !important;
+    overflow: hidden !important;
   }
 
   .header-left {
     order: 1;
     flex: 0 1 auto !important;
     min-width: 0;
-    gap: 8px;
+    gap: 6px;
   }
 
   .logo-art {
-    height: 30px !important;
+    height: 26px !important;
   }
 
   .header-search {
@@ -5246,14 +5234,15 @@ body {
     padding-left: 0 !important;
   }
 
-  .header-actions .header-divider {
+  .header-actions .header-divider,
+  .header-actions .balance-chip {
     display: none !important;
   }
 
   .header-actions .btn-login {
     display: inline-flex !important;
-    padding: 6px 11px !important;
-    font-size: 0.76rem !important;
+    padding: 5px 10px !important;
+    font-size: 0.72rem !important;
     font-weight: 600 !important;
     border-radius: 999px !important;
     color: #ffffff !important;
@@ -5263,65 +5252,19 @@ body {
 
   .header-actions .btn-register,
   .header-actions .btn-join {
-    padding: 6px 13px !important;
-    font-size: 0.76rem !important;
+    padding: 5px 11px !important;
+    font-size: 0.72rem !important;
     font-weight: 800 !important;
     border-radius: 999px !important;
     background: #ffd400 !important;
     color: #083418 !important;
     border: 1px solid #ffd400 !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
   }
 
-  /* Row 2: Scrollable product nav strip including animated AviatorPro button */
+  /* Bottom floating nav already covers Sports / Live / Aviator */
   .product-nav {
-    order: 3;
-    display: flex !important;
-    flex: 0 0 calc(100% + 24px) !important;
-    width: calc(100% + 24px) !important;
-    margin: 4px -12px 0 !important;
-    padding: 2px 8px 0 !important;
-    justify-content: flex-start !important;
-    gap: 2px !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(5, 42, 19, 0.34);
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .product-nav a {
-    display: flex !important;
-    flex: 0 0 auto !important;
-    min-width: 64px !important;
-    height: 48px !important;
-    padding: 4px 8px 4px !important;
-    gap: 2px !important;
-  }
-
-  .product-nav a .nav-ico {
-    width: 20px !important;
-    height: 20px !important;
-  }
-
-  .product-nav a .nav-ico svg {
-    width: 18px !important;
-    height: 18px !important;
-  }
-
-  .product-nav a .nav-label {
-    font-size: 0.7rem !important;
-    font-weight: 600 !important;
-  }
-
-  .product-nav a#navAviator {
-    min-width: 96px !important;
-    padding: 2px 8px 3px !important;
-  }
-
-  .product-nav a#navAviator .nav-aviator-scene {
-    width: 64px !important;
-    height: 37px !important;
-    top: 1px !important;
+    display: none !important;
   }
 
   /* Clean mobile layout & spacing */
@@ -5614,11 +5557,7 @@ body {
   }
 
   .product-nav {
-    scrollbar-width: none;
-  }
-
-  .product-nav::-webkit-scrollbar {
-    display: none;
+    display: none !important;
   }
 
   /* Filters: swipeable chips */
