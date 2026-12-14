@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /aviatorpro/
+Disallow: /data/
+Disallow: /scripts/
+
+Sitemap: https://mybet.co.ke/sitemap.xml
