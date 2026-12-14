@@ -2628,6 +2628,23 @@ a {
   visibility: visible;
 }
 
+.promo-slide--image {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+  cursor: pointer;
+  background-color: #b40d14;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+.promo-slide--image .promo-ad-tag {
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+}
+
 .promo-slide--a {
   background:
     radial-gradient(circle at 90% 10%, rgba(0, 255, 135, 0.35), transparent 42%),
@@ -5642,8 +5659,13 @@ body {
   }
 
   .promo {
-    height: 88px !important;
+    height: 96px !important;
     margin-bottom: 6px !important;
+  }
+
+  .promo-slide--image {
+    background-size: cover !important;
+    background-position: center center !important;
   }
 
   .filters,

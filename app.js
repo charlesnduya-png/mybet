@@ -1443,12 +1443,13 @@ refreshOddsIfNeeded();
    Optional per slide: image (URL), href (link), theme ("a" | "b" | "c"). */
 const PROMO_SLIDES = [
   {
-    kicker: "Today’s special",
-    title: "Boosted odds on EPL",
-    text: "Pick 3+ legs and unlock up to 50% odds boost.",
+    kicker: "Odds Boost",
+    title: "Boost your odds every day",
+    text: "Get boosted prices on selected football markets.",
     cta: "Bet now",
-    image: "assets/advert-test.svg",
+    image: "assets/odds-boost.jpg?v=1",
     theme: "a",
+    fullBleed: true,
   },
   {
     kicker: "Jackpot",
@@ -1476,9 +1477,18 @@ function renderPromo() {
   if (!track || !dots) return;
 
   track.innerHTML = PROMO_SLIDES.map((s, i) => {
+    const fullBleed = !!s.fullBleed && !!s.image;
     const bg = s.image
-      ? `background-image: linear-gradient(90deg, rgba(7,6,15,0.85) 0%, rgba(7,6,15,0.2) 70%), url('${escapeHtml(s.image)}');`
+      ? fullBleed
+        ? `background-image: url('${escapeHtml(s.image)}');`
+        : `background-image: linear-gradient(90deg, rgba(7,6,15,0.85) 0%, rgba(7,6,15,0.2) 70%), url('${escapeHtml(s.image)}');`
       : "";
+    if (fullBleed) {
+      return `
+      <article class="promo-slide promo-slide--image${i === 0 ? " is-active" : ""}" style="${bg}" aria-hidden="${i === 0 ? "false" : "true"}" role="button" tabindex="0" data-promo-cta="${i}" aria-label="${escapeHtml(s.title || s.kicker || "Advert")}">
+        <span class="promo-ad-tag">Ad</span>
+      </article>`;
+    }
     return `
       <article class="promo-slide promo-slide--${s.theme || "a"}${i === 0 ? " is-active" : ""}" style="${bg}" aria-hidden="${i === 0 ? "false" : "true"}">
         <span class="promo-ad-tag">Ad</span>
