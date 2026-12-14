@@ -1435,10 +1435,17 @@ a {
 }
 
 .league-board__market {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.league-board__market span:last-child {
+  opacity: 0.55;
 }
 
 .league-board__list {
@@ -2269,10 +2276,11 @@ a {
     grid-template-columns: 1fr;
   }
 
+  /* Dense 1xBet row kept for tablet; phone (<=780) refines further below */
   .match-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 12px;
+    grid-template-columns: 56px minmax(0, 1fr) repeat(3, minmax(56px, 0.7fr)) 40px;
+    gap: 0 4px;
+    padding: 6px 8px;
   }
 
   .match-meta {
@@ -2280,30 +2288,16 @@ a {
   }
 
   .match-fixture {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    flex-direction: column;
+    gap: 2px;
   }
 
   .match-mid {
-    justify-self: start;
-  }
-
-  .match-side--away {
-    flex-direction: row;
-    text-align: left;
-  }
-
-  .match-side--away .match-score {
-    order: 0;
-    margin-left: auto;
-  }
-
-  .match-side--home .match-score {
-    margin-left: auto;
+    display: none;
   }
 
   .odds-row {
-    grid-template-columns: repeat(3, 1fr);
+    display: contents;
   }
 }
 
@@ -5648,20 +5642,86 @@ body {
   }
 
   .promo {
-    height: 108px !important;
-    margin-bottom: 8px !important;
+    height: 88px !important;
+    margin-bottom: 6px !important;
   }
 
-  /* Match cards: time → teams → odds stacked cleanly */
+  .filters,
+  .tabs {
+    padding: 4px 2px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .tab {
+    padding: 6px 10px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .market-label {
+    display: none !important;
+  }
+
+  /* 1xBet-dense mobile match list — many fixtures per screen */
+  .matches {
+    gap: 6px !important;
+  }
+
   .league-board {
-    margin-bottom: 10px !important;
-    border-radius: 12px !important;
+    margin-bottom: 8px !important;
+    border-radius: 0 !important;
     overflow: hidden !important;
-    background: #fff !important;
+    background: #0b0e12 !important;
+    border: 1px solid #222830 !important;
+    box-shadow: none !important;
+  }
+
+  .league-board__head {
+    min-height: 30px !important;
+    padding: 6px 8px !important;
+    background: #151a21 !important;
+    border-bottom: 2px solid #ffd400 !important;
+  }
+
+  .league-board__title h3 {
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+  }
+
+  .league-board__mark {
+    width: 3px !important;
+    height: 12px !important;
+    background: #ffd400 !important;
+  }
+
+  .league-board__meta {
+    gap: 8px !important;
+  }
+
+  .league-board__live {
+    font-size: 0.62rem !important;
+    padding: 1px 6px !important;
+  }
+
+  .league-board__market {
+    display: grid !important;
+    grid-template-columns: repeat(3, 42px) 30px !important;
+    gap: 2px !important;
+    width: auto !important;
+    color: #8b97a6 !important;
+    font-size: 0.6rem !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+  }
+
+  .league-board__market span {
+    display: block;
   }
 
   .league-board__list {
-    background: #fff;
+    background: #0b0e12;
   }
 
   .match-row,
@@ -5669,42 +5729,74 @@ body {
   .match-row:nth-child(even),
   .match-row.is-live {
     display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 6px !important;
-    padding: 10px 12px !important;
-    background: #fff !important;
-    border-top: 1px solid #e8eef2 !important;
-    color: #142233 !important;
+    grid-template-columns: 40px minmax(0, 1fr) repeat(3, 42px) 30px !important;
+    align-items: center !important;
+    column-gap: 2px !important;
+    row-gap: 0 !important;
+    padding: 3px 5px !important;
+    min-height: 40px !important;
+    background: #0b0e12 !important;
+    border-top: 1px solid #1c222b !important;
+    color: #e8edf2 !important;
+  }
+
+  .match-row:nth-child(even) {
+    background: #0e1218 !important;
+  }
+
+  .match-row.is-live {
+    background: #140e10 !important;
+  }
+
+  .match-row.is-live::before {
+    width: 2px !important;
+    background: #ff3b4e !important;
   }
 
   .match-meta {
-    grid-column: 1 / -1 !important;
+    grid-column: 1 !important;
     grid-row: 1 !important;
-    order: 1 !important;
+    align-self: center !important;
+    justify-content: flex-start !important;
   }
 
   .match-time {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.72rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1px !important;
+    font-size: 0.62rem !important;
     font-weight: 700 !important;
-    color: #5a6d82 !important;
+    line-height: 1.15 !important;
+    color: #8b97a6 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    white-space: normal !important;
+  }
+
+  .match-time em {
+    font-size: 0.58rem !important;
+    color: #ffd400 !important;
   }
 
   .match-time--live,
   .match-time.match-time--live {
-    color: #e11d48 !important;
+    color: #ff3b4e !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 4px !important;
   }
 
   .match-fixture {
-    grid-column: 1 / -1 !important;
-    grid-row: 2 !important;
-    order: 2 !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 6px !important;
-    width: 100% !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+    width: auto !important;
+    padding-right: 4px !important;
   }
 
   .match-mid {
@@ -5713,43 +5805,46 @@ body {
 
   .match-side {
     display: grid !important;
-    grid-template-columns: 26px minmax(0, 1fr) auto !important;
+    grid-template-columns: 14px minmax(0, 1fr) auto !important;
     align-items: center !important;
-    gap: 8px !important;
+    gap: 4px !important;
     width: 100% !important;
+    min-height: 0 !important;
   }
 
   .match-side .crest {
-    width: 26px !important;
-    height: 26px !important;
-    border-radius: 50% !important;
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .match-side .crest img {
+    padding: 0 !important;
   }
 
   .match-team {
-    font-size: 0.88rem !important;
-    font-weight: 700 !important;
-    color: #142233 !important;
-    line-height: 1.2 !important;
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    color: #e8edf2 !important;
+    line-height: 1.1 !important;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .match-score {
-    font-size: 0.9rem !important;
+    font-size: 0.74rem !important;
     font-weight: 800 !important;
-    min-width: 18px;
+    min-width: 12px;
     text-align: right;
+    color: #ffd400 !important;
+    margin-left: 0 !important;
   }
 
   .odds-row {
-    display: grid !important;
-    grid-column: 1 / -1 !important;
-    grid-row: 3 !important;
-    order: 3 !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 48px !important;
-    gap: 6px !important;
-    width: 100% !important;
+    display: contents !important;
   }
 
   .odd-btn {
@@ -5757,66 +5852,71 @@ body {
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    min-height: 42px !important;
-    height: auto !important;
-    padding: 5px 4px !important;
-    border-radius: 10px !important;
-    background: #f3f6f4 !important;
-    border: 1px solid #dde5e0 !important;
-    color: #142233 !important;
+    align-self: stretch !important;
+    min-height: 32px !important;
+    height: 100% !important;
+    padding: 1px !important;
+    border-radius: 2px !important;
+    background: #171c24 !important;
+    border: 1px solid #2a313c !important;
+    color: #e8edf2 !important;
     box-shadow: none !important;
   }
 
   .odd-btn .odd-label {
-    font-size: 0.68rem !important;
-    font-weight: 700 !important;
-    color: #6b7c8d !important;
+    display: none !important;
   }
 
   .odd-btn .odd-value {
-    font-size: 0.92rem !important;
+    font-size: 0.74rem !important;
     font-weight: 800 !important;
-    color: #0a5226 !important;
+    color: #e8edf2 !important;
+    line-height: 1 !important;
   }
 
   .odd-btn.is-selected {
-    background: #0e7034 !important;
-    border-color: #0e7034 !important;
+    background: #ffd400 !important;
+    border-color: #ffd400 !important;
   }
 
-  .odd-btn.is-selected .odd-label,
   .odd-btn.is-selected .odd-value {
-    color: #fff !important;
+    color: #111 !important;
   }
 
   .more-markets {
-    min-height: 42px !important;
-    height: 42px !important;
-    border-radius: 10px !important;
-    background: #e8f3ec !important;
-    border: 1px solid #cfe3d6 !important;
-    color: #0a5226 !important;
-    font-size: 0.78rem !important;
+    align-self: stretch !important;
+    min-height: 32px !important;
+    height: 100% !important;
+    border-radius: 2px !important;
+    padding: 0 1px !important;
+    background: #171c24 !important;
+    border: 1px solid #2a313c !important;
+    color: #4da3ff !important;
+    font-size: 0.62rem !important;
     font-weight: 800 !important;
   }
 
   .more-markets.is-open {
-    background: #0e7034 !important;
-    border-color: #0e7034 !important;
+    background: #0d4f8a !important;
+    border-color: #0d4f8a !important;
     color: #fff !important;
   }
 
   /* All-markets panel */
   .markets-panel {
     grid-column: 1 / -1 !important;
-    grid-row: 4 !important;
-    order: 4 !important;
+    grid-row: 2 !important;
     width: 100% !important;
-    margin: 2px 0 0 !important;
-    padding: 12px !important;
-    border-radius: 12px !important;
-    border: 1px solid #d5e7dd !important;
-    background: #f8fbf9 !important;
+    margin: 4px 0 2px !important;
+    padding: 10px !important;
+    border-radius: 4px !important;
+    border: 1px solid #2a313c !important;
+    background: #12171e !important;
+    color: #e8edf2 !important;
+  }
+
+  .match-row.is-markets-open {
+    background: #12171e !important;
   }
 
   .markets-panel__head {

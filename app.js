@@ -851,7 +851,9 @@ function renderMatches() {
             </div>
             <div class="league-board__meta">
               ${liveCount ? `<span class="league-board__live">${liveCount} live</span>` : ""}
-              <span class="league-board__market">1X2</span>
+              <span class="league-board__market" aria-hidden="true">
+                <span>1</span><span>X</span><span>2</span><span>+</span>
+              </span>
             </div>
           </header>
           <div class="league-board__list">
