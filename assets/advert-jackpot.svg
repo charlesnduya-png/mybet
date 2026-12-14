@@ -1,64 +1,96 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="jpBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="55%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#422006"/>
+      <stop offset="0%" stop-color="#062816"/>
+      <stop offset="42%" stop-color="#0a5226"/>
+      <stop offset="100%" stop-color="#083418"/>
     </linearGradient>
-    <radialGradient id="jpGlow" cx="80%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#ffd400" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    <radialGradient id="jpGlow" cx="78%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffd400" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#062816" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="45%" stop-color="#facc15"/>
-      <stop offset="100%" stop-color="#b45309"/>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff6b0"/>
+      <stop offset="40%" stop-color="#ffd400"/>
+      <stop offset="100%" stop-color="#c48a00"/>
     </linearGradient>
+    <linearGradient id="goldShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fffbeb" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fffbeb" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
   </defs>
 
   <rect width="1200" height="300" fill="url(#jpBg)"/>
   <rect width="1200" height="300" fill="url(#jpGlow)"/>
 
-  <!-- Radiating light rays -->
-  <g fill="#ffd400" opacity="0.08">
-    <polygon points="940,150 740,0 820,0"/>
-    <polygon points="940,150 910,0 990,0"/>
-    <polygon points="940,150 1120,0 1200,0"/>
-    <polygon points="940,150 1200,110 1200,190"/>
-    <polygon points="940,150 1160,300 1070,300"/>
-    <polygon points="940,150 860,300 770,300"/>
+  <!-- Diagonal accent stripe -->
+  <path d="M0 0 L420 0 L280 300 L0 300 Z" fill="#041c10" opacity="0.35"/>
+  <path d="M680 0 L1200 0 L1200 300 L540 300 Z" fill="#041c10" opacity="0.18"/>
+
+  <!-- Soft rays behind trophy -->
+  <g fill="#ffd400" opacity="0.1">
+    <polygon points="920,150 760,0 840,0"/>
+    <polygon points="920,150 900,0 980,0"/>
+    <polygon points="920,150 1080,0 1160,0"/>
+    <polygon points="920,150 1200,80 1200,160"/>
+    <polygon points="920,150 1140,300 1040,300"/>
+    <polygon points="920,150 860,300 760,300"/>
   </g>
 
-  <!-- Floating gold coins -->
-  <g>
-    <circle cx="775" cy="95" r="22" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
-    <circle cx="775" cy="95" r="14" fill="none" stroke="#92400e" stroke-width="1.5" opacity="0.5"/>
-    <circle cx="825" cy="215" r="18" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
-    <circle cx="1075" cy="92" r="20" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
-    <circle cx="1060" cy="218" r="16" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
+  <!-- Copy block -->
+  <g font-family="Arial Black, Arial, Helvetica, sans-serif" fill="#ffffff">
+    <text x="48" y="78" font-size="28" letter-spacing="4" fill="#ffd400" font-weight="800">MYBET JACKPOT</text>
+    <text x="48" y="148" font-size="72" font-style="italic" font-weight="900" letter-spacing="1">
+      13-GAME
+      <tspan fill="#ffd400"> JACKPOT</tspan>
+    </text>
+    <text x="48" y="198" font-size="26" fill="#d7ffe6" font-family="Arial, Helvetica, sans-serif" font-weight="700">
+      Pool standing
+    </text>
+    <text x="48" y="248" font-size="46" fill="#ffd400" font-weight="900" letter-spacing="1">KSh 15,240,000</text>
   </g>
 
-  <!-- Center Trophy -->
-  <g transform="translate(940, 152)">
-    <ellipse cx="0" cy="78" rx="68" ry="14" fill="#000000" opacity="0.38"/>
-    <!-- Cup handles -->
-    <path d="M-44,-54 C-78,-54 -78,6 -36,12" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
-    <path d="M44,-54 C78,-54 78,6 36,12" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
-    <!-- Cup body -->
-    <path d="M-48,-66 L48,-66 L40,2 C36,28 18,40 0,40 C-18,40 -36,28 -40,2 Z" fill="url(#gold)" stroke="#fef9c3" stroke-width="2"/>
-    <!-- Stem & base -->
-    <rect x="-12" y="38" width="24" height="22" rx="4" fill="url(#gold)"/>
-    <rect x="-40" y="58" width="80" height="16" rx="6" fill="url(#gold)" stroke="#fef9c3" stroke-width="1.5"/>
-    <!-- Star on cup -->
-    <polygon points="0,-42 6,-26 23,-26 9,-16 14,0 0,-10 -14,0 -9,-16 -23,-26 -6,-26" fill="#fffbeb" opacity="0.9"/>
+  <!-- CTA chip -->
+  <g filter="url(#softShadow)">
+    <rect x="430" y="214" width="168" height="44" rx="22" fill="#ffd400"/>
+    <text x="514" y="243" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#083418">PLAY NOW</text>
+  </g>
+
+  <!-- Floating coins -->
+  <g filter="url(#softShadow)">
+    <circle cx="760" cy="78" r="26" fill="url(#gold)" stroke="#fff6b0" stroke-width="2"/>
+    <text x="760" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="#7a4a00">$</text>
+    <circle cx="820" cy="230" r="20" fill="url(#gold)" stroke="#fff6b0" stroke-width="2"/>
+    <text x="820" y="237" text-anchor="middle" font-size="16" font-weight="800" fill="#7a4a00">$</text>
+    <circle cx="1095" cy="70" r="22" fill="url(#gold)" stroke="#fff6b0" stroke-width="2"/>
+    <text x="1095" y="78" text-anchor="middle" font-size="18" font-weight="800" fill="#7a4a00">$</text>
+    <circle cx="1075" cy="235" r="18" fill="url(#gold)" stroke="#fff6b0" stroke-width="2"/>
+    <text x="1075" y="241" text-anchor="middle" font-size="14" font-weight="800" fill="#7a4a00">$</text>
+  </g>
+
+  <!-- Trophy -->
+  <g transform="translate(920, 145)" filter="url(#softShadow)">
+    <ellipse cx="0" cy="88" rx="78" ry="16" fill="#000" opacity="0.28"/>
+    <path d="M-48,-62 C-86,-62 -88,8 -40,18" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M48,-62 C86,-62 88,8 40,18" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M-54,-78 L54,-78 L44,8 C40,38 20,52 0,52 C-20,52 -40,38 -44,8 Z" fill="url(#gold)" stroke="#fff6b0" stroke-width="2"/>
+    <rect x="-14" y="50" width="28" height="26" rx="5" fill="url(#gold)"/>
+    <rect x="-46" y="74" width="92" height="18" rx="7" fill="url(#gold)" stroke="#fff6b0" stroke-width="1.5"/>
+    <polygon points="0,-48 7,-30 26,-30 11,-18 16,0 0,-11 -16,0 -11,-18 -26,-30 -7,-30" fill="#fffbeb"/>
+    <rect x="-40" y="-70" width="80" height="18" fill="url(#goldShine)" opacity="0.55"/>
   </g>
 
   <!-- Sparkles -->
-  <g fill="#fef08a">
-    <circle cx="720" cy="145" r="3.5" opacity="0.8"/>
-    <circle cx="860" cy="52" r="4" opacity="0.9"/>
-    <circle cx="1030" cy="48" r="3" opacity="0.85"/>
-    <circle cx="1125" cy="155" r="4.5" opacity="0.85"/>
+  <g fill="#fff6b0">
+    <circle cx="700" cy="140" r="3.5" opacity="0.85"/>
+    <circle cx="860" cy="42" r="4" opacity="0.9"/>
+    <circle cx="1020" cy="48" r="3" opacity="0.85"/>
+    <circle cx="1140" cy="160" r="4.5" opacity="0.8"/>
+    <circle cx="740" cy="250" r="3" opacity="0.75"/>
   </g>
 </svg>

@@ -1456,8 +1456,9 @@ const PROMO_SLIDES = [
     title: "13-game jackpot",
     text: "Pool standing at KSh 15,240,000",
     cta: "Play jackpot",
-    image: "assets/advert-jackpot.svg",
+    image: "assets/advert-jackpot.svg?v=2",
     theme: "b",
+    fullBleed: true,
   },
   {
     kicker: "Advert",
