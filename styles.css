@@ -2593,8 +2593,9 @@ a {
 /* Advert / promo carousel */
 .promo {
   position: relative;
-  height: auto;
-  aspect-ratio: 694 / 183;
+  height: 148px;
+  max-height: 148px;
+  aspect-ratio: auto;
   margin-bottom: 12px;
   border-radius: var(--radius);
   overflow: hidden;
@@ -2635,7 +2636,7 @@ a {
   justify-content: stretch;
   cursor: pointer;
   background-color: #b40d14;
-  background-size: 100% 100% !important;
+  background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
 }
@@ -3394,14 +3395,19 @@ html {
 }
 
 .promo {
-  height: auto;
-  aspect-ratio: 694 / 183;
+  height: 148px;
+  max-height: 148px;
 }
 
 @media (min-width: 1500px) {
   .layout {
     grid-template-columns: 250px minmax(0, 1fr) 330px;
     gap: 16px;
+  }
+
+  .promo {
+    height: 160px;
+    max-height: 160px;
   }
 }
 
@@ -3411,8 +3417,8 @@ html {
   }
 
   .promo {
-    height: auto;
-    aspect-ratio: 694 / 183;
+    height: 168px;
+    max-height: 168px;
   }
 }
 
@@ -4292,8 +4298,8 @@ html {
   }
 
   .promo {
-    height: auto;
-    aspect-ratio: 694 / 183;
+    height: 140px;
+    max-height: 140px;
     border-radius: 10px;
   }
 
