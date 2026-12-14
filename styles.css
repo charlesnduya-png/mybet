@@ -2646,6 +2646,183 @@ a {
   z-index: 2;
 }
 
+/* Animated Advertise with MyBet banner */
+.promo-slide--brand {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+  background:
+    radial-gradient(circle at 88% 40%, rgba(255, 212, 0, 0.28), transparent 42%),
+    radial-gradient(circle at 12% 80%, rgba(0, 255, 135, 0.16), transparent 40%),
+    linear-gradient(120deg, #04180c 0%, #0a5226 48%, #083418 100%);
+}
+
+.brand-ad {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 18px 22px;
+  box-sizing: border-box;
+}
+
+.brand-ad__copy {
+  min-width: 0;
+}
+
+.brand-ad__kicker {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.brand-ad__logo {
+  margin: 0 0 6px;
+  font-family: "Montserrat", var(--font);
+  font-size: clamp(1.55rem, 4.2vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brand-ad__my {
+  display: inline-block;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  animation: brandMyPulse 2.4s ease-in-out infinite;
+}
+
+.brand-ad__bet {
+  display: inline-block;
+  margin-left: 0.06em;
+  background: linear-gradient(90deg, #ffe566, #ffd400, #fff1a0, #ffd400, #ffe566);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: brandBetShine 2.2s linear infinite, brandBetBob 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 2px 8px rgba(255, 212, 0, 0.35));
+}
+
+.brand-ad__text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgba(215, 255, 230, 0.92);
+}
+
+.brand-ad__cta {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd400;
+  color: #083418;
+  font-family: "Montserrat", var(--font);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  animation: brandCtaBounce 1.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.brand-ad__cta-label {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-ad__cta-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55), transparent 65%);
+  opacity: 0;
+  animation: brandCtaGlow 1.5s ease-out infinite;
+}
+
+@keyframes brandMyPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.92;
+  }
+}
+
+@keyframes brandBetShine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes brandBetBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes brandCtaBounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes brandCtaGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  40% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-ad__my,
+  .brand-ad__bet,
+  .brand-ad__cta,
+  .brand-ad__cta-pulse {
+    animation: none !important;
+  }
+}
+
 .promo-slide--a {
   background:
     radial-gradient(circle at 90% 10%, rgba(0, 255, 135, 0.35), transparent 42%),
@@ -5681,6 +5858,33 @@ body {
     background-size: 100% 100% !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
+  }
+
+  .brand-ad {
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+
+  .brand-ad__kicker {
+    font-size: 0.62rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .brand-ad__logo {
+    font-size: 1.45rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .brand-ad__text {
+    font-size: 0.72rem !important;
+    max-width: 22ch !important;
+  }
+
+  .brand-ad__cta {
+    min-width: 104px !important;
+    height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 0.82rem !important;
   }
 
   .filters,

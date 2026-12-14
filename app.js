@@ -1461,12 +1461,12 @@ const PROMO_SLIDES = [
     fullBleed: true,
   },
   {
-    kicker: "Advert",
+    kicker: "Advertise",
     title: "Advertise with MyBet",
     text: "Put your brand in front of football fans every day.",
-    cta: "Contact us",
-    image: "assets/advert-brand.svg",
-    theme: "c",
+    cta: "Bet now",
+    theme: "brand",
+    animatedBrand: true,
   },
 ];
 
@@ -1488,6 +1488,25 @@ function renderPromo() {
       return `
       <article class="promo-slide promo-slide--image${i === 0 ? " is-active" : ""}" style="${bg}" aria-hidden="${i === 0 ? "false" : "true"}" role="button" tabindex="0" data-promo-cta="${i}" aria-label="${escapeHtml(s.title || s.kicker || "Advert")}">
         <span class="promo-ad-tag">Ad</span>
+      </article>`;
+    }
+    if (s.animatedBrand) {
+      return `
+      <article class="promo-slide promo-slide--brand${i === 0 ? " is-active" : ""}" aria-hidden="${i === 0 ? "false" : "true"}" data-promo-cta="${i}">
+        <span class="promo-ad-tag">Ad</span>
+        <div class="brand-ad">
+          <div class="brand-ad__copy">
+            <p class="brand-ad__kicker">Advertise with</p>
+            <h2 class="brand-ad__logo" aria-label="MyBet">
+              <span class="brand-ad__my">My</span><span class="brand-ad__bet">Bet</span>
+            </h2>
+            <p class="brand-ad__text">Put your brand in front of football fans every day.</p>
+          </div>
+          <button class="brand-ad__cta" type="button" data-promo-cta="${i}">
+            <span class="brand-ad__cta-pulse" aria-hidden="true"></span>
+            <span class="brand-ad__cta-label">Bet now</span>
+          </button>
+        </div>
       </article>`;
     }
     return `
