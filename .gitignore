@@ -3,6 +3,7 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+config.local.js
 node_modules/
 .vercel/
 *.log

@@ -1,6 +1,6 @@
 const crest = (id) => `https://crests.football-data.org/${id}.png`;
 
-const MATCHES = [
+const DEMO_MATCHES = [
   {
     id: "m1",
     league: "epl",
@@ -448,6 +448,167 @@ const MATCHES = [
   },
 ];
 
+function demoFillers() {
+  // Keep local-only leagues (no Odds API coverage) on the board
+  return DEMO_MATCHES.filter((m) => m.league === "afcon" || m.league === "kepl");
+}
+
+function mergeBoard(apiMatches) {
+  const api = Array.isArray(apiMatches) ? apiMatches : [];
+  const apiLeagues = new Set(api.map((m) => m.league));
+  const extras = demoFillers().filter((m) => !apiLeagues.has(m.league));
+  const board = api.length ? api.concat(extras) : structuredClone(DEMO_MATCHES);
+  return window.MyBetLogos?.applyLogosToSportsbook
+    ? window.MyBetLogos.applyLogosToSportsbook(board)
+    : board;
+}
+
+function loadMatchBoard() {
+  try {
+    if (window.MyBetOdds?.loadSportsbookMatches) {
+      const live = window.MyBetOdds.loadSportsbookMatches([]);
+      if (Array.isArray(live) && live.length) return mergeBoard(live);
+    }
+    const raw = localStorage.getItem("mybet_sportsbook_matches");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) return mergeBoard(parsed);
+    }
+  } catch {
+    /* use demo board */
+  }
+  return structuredClone(DEMO_MATCHES);
+}
+
+let MATCHES = loadMatchBoard();
+
+let oddsFetchBusy = false;
+
+async function refreshOddsIfNeeded() {
+  if (!window.MyBetOdds?.syncLiveOdds || oddsFetchBusy) return;
+  const key = window.MyBetOdds.getApiKey?.();
+  if (!key) return;
+  oddsFetchBusy = true;
+  try {
+    // Full board: every API league (cache TTL → usually 0 credits)
+    const result = await window.MyBetOdds.syncLiveOdds({ apiKey: key, bootstrap: true });
+    if (!result?.sportsbook?.length && result?.skipped) return;
+    if (result?.sportsbook?.length) {
+      MATCHES = mergeBoard(result.sportsbook);
+      state.league = "all";
+      state.filter = "all";
+      document.querySelectorAll(".league").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.league === "all");
+      });
+      document.querySelectorAll(".tab").forEach((t) => {
+        t.classList.toggle("is-active", t.dataset.filter === "all");
+      });
+      renderMatches();
+      if (result.creditsUsed > 0) {
+        showToast(`All matches · ${MATCHES.length} fixtures · ${result.creditsUsed} credit(s)`);
+      }
+    }
+  } catch {
+    /* keep current board */
+  } finally {
+    oddsFetchBusy = false;
+  }
+}
+
+async function ensureLeagueOdds(league) {
+  if (!window.MyBetOdds?.syncLiveOdds || !league || league === "all" || league === "live") return;
+  if (!window.MyBetOdds.sportForLeague?.(league)) return;
+  if (oddsFetchBusy) return;
+  const key = window.MyBetOdds.getApiKey?.();
+  if (!key) return;
+  if (window.MyBetOdds.isLeagueFresh?.(league)) return;
+
+  oddsFetchBusy = true;
+  try {
+    const result = await window.MyBetOdds.syncLiveOdds({ apiKey: key, league });
+    if (result?.skipped || !result?.sportsbook) return;
+    MATCHES = mergeBoard(result.sportsbook);
+    renderMatches();
+    if (result.creditsUsed > 0) {
+      const left = result.remaining != null ? ` · ${result.remaining} left` : "";
+      showToast(`Updated ${league.toUpperCase()} · 1 credit${left}`);
+    }
+  } catch (err) {
+    showToast(err.message || "Odds refresh failed");
+  } finally {
+    oddsFetchBusy = false;
+  }
+}
+
+let livePollTimer = null;
+
+function stopLivePolling() {
+  if (livePollTimer) {
+    clearInterval(livePollTimer);
+    livePollTimer = null;
+  }
+}
+
+function startLivePolling() {
+  stopLivePolling();
+  // Sparse polling — live scores cost 1 credit per league
+  livePollTimer = setInterval(() => {
+    if (state.filter === "live" || state.league === "live") {
+      syncLiveNow({ quiet: true });
+    } else {
+      stopLivePolling();
+    }
+  }, 10 * 60 * 1000);
+}
+
+async function syncLiveNow(options = {}) {
+  if (!window.MyBetOdds?.syncLiveScores || oddsFetchBusy) return;
+  const key = window.MyBetOdds.getApiKey?.();
+  if (!key) return;
+  oddsFetchBusy = true;
+  try {
+    const result = await window.MyBetOdds.syncLiveScores({
+      apiKey: key,
+      force: !!options.force,
+    });
+    if (result?.sportsbook) {
+      MATCHES = mergeBoard(result.sportsbook);
+      renderMatches();
+    }
+    if (!options.quiet) {
+      if (result?.skipped) {
+        showToast("Live scores still fresh");
+      } else {
+        const left = result.remaining != null ? ` · ${result.remaining} left` : "";
+        showToast(
+          result.liveCount
+            ? `Live synced · ${result.liveCount} in-play · ${result.creditsUsed} credit(s)${left}`
+            : `Live synced · no in-play games now · ${result.creditsUsed} credit(s)${left}`
+        );
+      }
+    }
+  } catch (err) {
+    if (!options.quiet) showToast(err.message || "Live sync failed");
+  } finally {
+    oddsFetchBusy = false;
+  }
+}
+
+function showLiveBoard() {
+  state.league = "live";
+  state.filter = "live";
+  document.querySelectorAll(".league").forEach((b) => {
+    b.classList.toggle("is-active", b.dataset.league === "live");
+  });
+  document.querySelectorAll(".tab").forEach((t) => {
+    t.classList.toggle("is-active", t.dataset.filter === "live");
+  });
+  renderMatches();
+  // Only hit scores API if something may be in-play (cooldown inside sync)
+  syncLiveNow({ quiet: true });
+  startLivePolling();
+}
+
 const PICK_LABELS = { home: "1", draw: "X", away: "2" };
 
 const state = {
@@ -534,9 +695,72 @@ function teamCrest(team) {
     </span>`;
 }
 
+const openMarketPanels = new Set();
+const marketCacheMem = new Map();
+
 function moreMarketsCount(id) {
+  const cached = marketCacheMem.get(id);
+  if (cached?.groups) {
+    return window.MyBetOdds?.outcomeCount?.(cached) || cached.groups.reduce((n, g) => n + g.outcomes.length, 0);
+  }
   const hash = [...String(id)].reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  return 40 + (hash % 120);
+  return 12 + (hash % 20);
+}
+
+function renderMarketsPanel(matchId, payload, loading = false, error = "") {
+  if (loading) {
+    return `<div class="markets-panel is-loading" data-markets-for="${matchId}"><p>Loading all markets…</p></div>`;
+  }
+  if (error && !payload?.groups?.length) {
+    return `<div class="markets-panel" data-markets-for="${matchId}"><p class="markets-error">${error}</p></div>`;
+  }
+  if (!payload?.groups?.length) {
+    return `<div class="markets-panel" data-markets-for="${matchId}"><p class="markets-error">No extra markets available.</p></div>`;
+  }
+  const isApi = payload.source === "the-odds-api";
+  const creditNote = payload.cached
+    ? `<span class="markets-meta">Cached · 0 credits</span>`
+    : isApi && payload.creditsUsed
+      ? `<span class="markets-meta">${payload.creditsUsed} credit(s)${payload.remaining != null ? ` · ${payload.remaining} left` : ""}</span>`
+      : `<span class="markets-meta">Free markets · 0 credits</span>`;
+  const apiBtn =
+    isApi && !payload.forceNeeded
+      ? ""
+      : `<button type="button" class="btn-markets-api" data-api-markets="${matchId}" title="Uses ~2 credits, then cached 12h">Refresh bookmaker BTTS/Totals (~2 credits)</button>`;
+
+  return `
+    <div class="markets-panel" data-markets-for="${matchId}">
+      <div class="markets-panel__head">
+        <strong>All markets</strong>
+        ${creditNote}
+        ${apiBtn}
+        <button type="button" class="markets-close" data-close-markets="${matchId}" aria-label="Close markets">×</button>
+      </div>
+      ${payload.groups
+        .map(
+          (g) => `
+        <div class="market-group" data-market="${g.key}">
+          <h4 class="market-group__title">${g.title}</h4>
+          <div class="market-group__odds">
+            ${g.outcomes
+              .map((o) => {
+                const key = selectionKey(matchId, o.id);
+                const selected = state.selections.has(key) ? "is-selected" : "";
+                return `
+                  <button type="button" class="odd-btn market-odd ${selected}"
+                    data-match="${matchId}" data-pick="${o.id}" data-odd="${o.price}"
+                    data-pick-label="${String(o.label).replace(/"/g, "&quot;")}"
+                    data-market="${g.key}">
+                    <span class="odd-label">${o.label}</span>
+                    <span class="odd-value">${Number(o.price).toFixed(2)}</span>
+                  </button>`;
+              })
+              .join("")}
+          </div>
+        </div>`
+        )
+        .join("")}
+    </div>`;
 }
 
 function renderMatchRow(m) {
@@ -549,9 +773,13 @@ function renderMatchRow(m) {
   const timeLabel = isLive ? m.kickoff : m.kickoff.replace(/^Today\s+/i, "").replace(/^Tomorrow\s+/i, "");
   const dayTag =
     m.when === "today" ? "Today" : m.when === "tomorrow" ? "Tomorrow" : "";
+  const open = openMarketPanels.has(m.id);
+  const panel = open
+    ? renderMarketsPanel(m.id, marketCacheMem.get(m.id), !marketCacheMem.has(m.id))
+    : "";
 
   return `
-    <article class="match-row ${isLive ? "is-live" : ""}" data-id="${m.id}">
+    <article class="match-row ${isLive ? "is-live" : ""} ${open ? "is-markets-open" : ""}" data-id="${m.id}">
       <div class="match-meta">
         ${
           isLive
@@ -583,14 +811,16 @@ function renderMatchRow(m) {
             const selected = state.selections.has(key) ? "is-selected" : "";
             return `
               <button class="odd-btn ${selected}" type="button"
-                data-match="${m.id}" data-pick="${pick}" data-odd="${odd}">
+                data-match="${m.id}" data-pick="${pick}" data-odd="${odd}"
+                data-pick-label="${pick === "home" ? m.home.name : pick === "away" ? m.away.name : "Draw"}">
                 <span class="odd-label">${PICK_LABELS[pick]}</span>
                 <span class="odd-value">${odd.toFixed(2)}</span>
               </button>`;
           })
           .join("")}
-        <button class="more-markets" type="button" data-more="${m.id}" aria-label="More markets for this match">+${moreMarketsCount(m.id)}</button>
+        <button class="more-markets ${open ? "is-open" : ""}" type="button" data-more="${m.id}" aria-expanded="${open}" aria-label="All markets for this match">+${moreMarketsCount(m.id)}</button>
       </div>
+      ${panel}
     </article>`;
 }
 
@@ -651,7 +881,7 @@ function renderSlip() {
           </div>
           <div class="slip-meta">${s.kickoff}</div>
           <div class="slip-pick">
-            <span class="slip-pick-label"><em>${PICK_LABELS[s.pick]}</em> ${s.pickLabel}</span>
+            <span class="slip-pick-label">${PICK_LABELS[s.pick] ? `<em>${PICK_LABELS[s.pick]}</em> ` : ""}${s.pickLabel}</span>
             <span class="slip-odd">${s.odd.toFixed(2)}</span>
           </div>
         </li>`;
@@ -681,7 +911,7 @@ function updateTotals() {
   els.potentialWin.textContent = money(win || 0);
 }
 
-function toggleSelection(matchId, pick, odd) {
+function toggleSelection(matchId, pick, odd, pickLabel) {
   const match = MATCHES.find((m) => m.id === matchId);
   if (!match) return;
 
@@ -695,6 +925,8 @@ function toggleSelection(matchId, pick, odd) {
   if (state.selections.has(key)) {
     state.selections.delete(key);
   } else {
+    const fallbackLabel =
+      pick === "home" ? match.home.name : pick === "away" ? match.away.name : pick === "draw" ? "Draw" : String(pick);
     state.selections.set(key, {
       key,
       matchId,
@@ -704,13 +936,50 @@ function toggleSelection(matchId, pick, odd) {
       away: match.away.name,
       leagueName: match.leagueName,
       kickoff: match.kickoff,
-      pickLabel:
-        pick === "home" ? match.home.name : pick === "away" ? match.away.name : "Draw",
+      pickLabel: pickLabel || fallbackLabel,
     });
   }
 
   renderMatches();
   renderSlip();
+}
+
+async function openMatchMarkets(matchId, fromApi = false) {
+  if (!fromApi && openMarketPanels.has(matchId)) {
+    openMarketPanels.delete(matchId);
+    renderMatches();
+    return;
+  }
+  openMarketPanels.add(matchId);
+  if (fromApi) marketCacheMem.delete(matchId);
+  renderMatches();
+
+  const match = MATCHES.find((m) => m.id === matchId);
+  if (!match || !window.MyBetOdds?.fetchEventMarkets) return;
+
+  try {
+    if (fromApi) {
+      const ok = confirm("Load bookmaker BTTS & Totals? Uses about 2 credits (cached 12 hours).");
+      if (!ok) {
+        renderMatches();
+        return;
+      }
+    }
+    const payload = await window.MyBetOdds.fetchEventMarkets(match, { fromApi });
+    marketCacheMem.set(matchId, payload);
+    if (payload.creditsUsed > 0) {
+      showToast(`Bookmaker markets · ${payload.creditsUsed} credit(s)`);
+    }
+  } catch (err) {
+    marketCacheMem.set(matchId, {
+      groups: window.MyBetOdds.syntheticEventMarkets?.(match)?.groups || [],
+      source: "synthetic",
+      creditsUsed: 0,
+      error: err.message,
+    });
+    showToast(err.message || "Using free markets");
+  }
+  if (openMarketPanels.has(matchId)) renderMatches();
 }
 
 function placeBet() {
@@ -1002,6 +1271,8 @@ function bindUI() {
     if (!link) return;
     e.preventDefault();
     setView(link.dataset.view);
+    if (link.dataset.live === "1") showLiveBoard();
+    else stopLivePolling();
   });
 
   document.getElementById("newsHubNav").addEventListener("click", (e) => {
@@ -1024,8 +1295,17 @@ function bindUI() {
     document.querySelectorAll(".league").forEach((b) => b.classList.remove("is-active"));
     btn.classList.add("is-active");
     state.league = btn.dataset.league;
-    if (btn.dataset.league === "live") state.filter = "live";
+    if (btn.dataset.league === "live") {
+      showLiveBoard();
+      return;
+    }
+    stopLivePolling();
+    if (btn.dataset.league === "all") state.filter = "all";
     renderMatches();
+    // League clicks use cache only — Smart Sync in admin spends credits on purpose
+    if (btn.dataset.league === "all") {
+      refreshOddsIfNeeded();
+    }
   });
 
   document.querySelector(".tabs").addEventListener("click", (e) => {
@@ -1035,12 +1315,38 @@ function bindUI() {
     tab.classList.add("is-active");
     state.filter = tab.dataset.filter;
     renderMatches();
+    if (tab.dataset.filter === "live") {
+      state.league = "live";
+      document.querySelectorAll(".league").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.league === "live");
+      });
+      syncLiveNow();
+      startLivePolling();
+    } else {
+      stopLivePolling();
+    }
   });
 
   els.matches.addEventListener("click", (e) => {
+    const closeBtn = e.target.closest("[data-close-markets]");
+    if (closeBtn) {
+      openMarketPanels.delete(closeBtn.dataset.closeMarkets);
+      renderMatches();
+      return;
+    }
+    const apiBtn = e.target.closest("[data-api-markets]");
+    if (apiBtn) {
+      openMatchMarkets(apiBtn.dataset.apiMarkets, true);
+      return;
+    }
+    const more = e.target.closest(".more-markets");
+    if (more) {
+      openMatchMarkets(more.dataset.more, false);
+      return;
+    }
     const btn = e.target.closest(".odd-btn");
     if (!btn) return;
-    toggleSelection(btn.dataset.match, btn.dataset.pick, btn.dataset.odd);
+    toggleSelection(btn.dataset.match, btn.dataset.pick, btn.dataset.odd, btn.dataset.pickLabel);
   });
 
   els.slipList.addEventListener("click", (e) => {
@@ -1115,11 +1421,9 @@ function bindUI() {
       els.betslip.classList.remove("is-open-mobile");
     }
     if (view === "live") {
-      state.filter = "live";
-      document.querySelectorAll(".tab").forEach((t) => {
-        t.classList.toggle("is-active", t.dataset.filter === "live");
-      });
-      renderMatches();
+      showLiveBoard();
+    } else {
+      stopLivePolling();
     }
   });
 }
@@ -1129,6 +1433,7 @@ renderMatches();
 renderSlip();
 els.balanceLabel.textContent = money(state.balance);
 if (location.hash === "#news") setView("news");
+refreshOddsIfNeeded();
 
 /* Advert / promo carousel (Betika-style banner). Edit PROMO_SLIDES to change adverts.
    Optional per slide: image (URL), href (link), theme ("a" | "b" | "c"). */
@@ -1325,13 +1630,7 @@ document.querySelector(".footer")?.addEventListener("click", (e) => {
       setView("news");
     } else {
       setView("sports");
-      if (dest === "live") {
-        state.filter = "live";
-        document.querySelectorAll(".tab").forEach((t) => {
-          t.classList.toggle("is-active", t.dataset.filter === "live");
-        });
-        renderMatches();
-      }
+      if (dest === "live") showLiveBoard();
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
@@ -1341,11 +1640,4 @@ document.querySelector(".footer")?.addEventListener("click", (e) => {
     e.preventDefault();
     showToast(`${link.textContent.trim()} · coming soon`);
   }
-});
-
-/* More-markets button wiring */
-document.addEventListener("click", (e) => {
-  const more = e.target.closest(".more-markets");
-  if (!more) return;
-  showToast(`All markets for this match · coming soon`);
 });

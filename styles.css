@@ -3620,14 +3620,19 @@ html {
 }
 
 .match-side .crest {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  box-shadow: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 1px rgba(13, 79, 138, 0.1),
+    0 2px 6px rgba(0, 43, 114, 0.1);
 }
 
 .match-side .crest img {
-  padding: 1px;
+  padding: 2px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .odd-btn,
@@ -3843,8 +3848,8 @@ html {
 }
 
 .match-side .crest {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   background: #ffffff;
   border: 1px solid #e2ebf3;
   flex-shrink: 0;
@@ -4570,9 +4575,107 @@ body {
   font-weight: 700;
 }
 
-.matches .more-markets:hover {
-  background: #e6edf5;
-  color: #15487f;
+.matches .more-markets:hover,
+.matches .more-markets.is-open {
+  background: #0d4f8a;
+  border-color: #0d4f8a;
+  color: #fff;
+}
+
+.match-row.is-markets-open {
+  background: #f7fbff;
+}
+
+.markets-panel {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 6px 0 4px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #d7e6f3;
+}
+
+.markets-panel.is-loading p,
+.markets-error {
+  margin: 0;
+  color: #5b6b7c;
+  font-size: 0.85rem;
+}
+
+.markets-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.markets-panel__head strong {
+  font-size: 0.9rem;
+  color: #142233;
+}
+
+.markets-meta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6b7c8d;
+}
+
+.btn-markets-api {
+  border: 1px solid #c5dcf0;
+  background: #eef6fc;
+  color: #0d4f8a;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-markets-api:hover {
+  background: #0d4f8a;
+  color: #fff;
+}
+
+.markets-close {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: #eef3f8;
+  color: #334155;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.market-group + .market-group {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e8eef5;
+}
+
+.market-group__title {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5b6b7c;
+}
+
+.market-group__odds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 6px;
+}
+
+.market-odd .odd-label {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: left;
 }
 
 /* Attach Popular (left), Matches (center), and Bet Slip (right) with zero gap on desktop */
@@ -5459,4 +5562,358 @@ body {
   height: 100%;
   border: 0;
   display: block;
+}
+
+/* =========================================================
+   MOBILE PERFECT PASS (<= 780px)
+   Clean cards, full-width odds, markets, safe-area nav
+   ========================================================= */
+@media (max-width: 780px) {
+  html,
+  body {
+    background: #f3f6f4 !important;
+    overflow-x: hidden;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100dvh;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #f3f6f4;
+  }
+
+  .header {
+    width: 100%;
+  }
+
+  .header-inner {
+    max-width: 100% !important;
+  }
+
+  /* Hide desktop rails completely */
+  .rail,
+  .rail--right,
+  .sidebar,
+  .side-promo {
+    display: none !important;
+  }
+
+  .layout {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 8px 10px 0 !important;
+  }
+
+  .main {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0 8px !important;
+  }
+
+  .product-nav {
+    scrollbar-width: none;
+  }
+
+  .product-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Filters: swipeable chips */
+  .filters,
+  .feed-bar,
+  .tabs-bar,
+  .tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .filters::-webkit-scrollbar,
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  .promo {
+    height: 108px !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Match cards: time → teams → odds stacked cleanly */
+  .league-board {
+    margin-bottom: 10px !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  .league-board__list {
+    background: #fff;
+  }
+
+  .match-row,
+  .match-row:hover,
+  .match-row:nth-child(even),
+  .match-row.is-live {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+    padding: 10px 12px !important;
+    background: #fff !important;
+    border-top: 1px solid #e8eef2 !important;
+    color: #142233 !important;
+  }
+
+  .match-meta {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    order: 1 !important;
+  }
+
+  .match-time {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    color: #5a6d82 !important;
+  }
+
+  .match-time--live,
+  .match-time.match-time--live {
+    color: #e11d48 !important;
+  }
+
+  .match-fixture {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .match-mid {
+    display: none !important;
+  }
+
+  .match-side {
+    display: grid !important;
+    grid-template-columns: 26px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .match-side .crest {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+  }
+
+  .match-team {
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    color: #142233 !important;
+    line-height: 1.2 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .match-score {
+    font-size: 0.9rem !important;
+    font-weight: 800 !important;
+    min-width: 18px;
+    text-align: right;
+  }
+
+  .odds-row {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    order: 3 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 48px !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .odd-btn {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 42px !important;
+    height: auto !important;
+    padding: 5px 4px !important;
+    border-radius: 10px !important;
+    background: #f3f6f4 !important;
+    border: 1px solid #dde5e0 !important;
+    color: #142233 !important;
+    box-shadow: none !important;
+  }
+
+  .odd-btn .odd-label {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    color: #6b7c8d !important;
+  }
+
+  .odd-btn .odd-value {
+    font-size: 0.92rem !important;
+    font-weight: 800 !important;
+    color: #0a5226 !important;
+  }
+
+  .odd-btn.is-selected {
+    background: #0e7034 !important;
+    border-color: #0e7034 !important;
+  }
+
+  .odd-btn.is-selected .odd-label,
+  .odd-btn.is-selected .odd-value {
+    color: #fff !important;
+  }
+
+  .more-markets {
+    min-height: 42px !important;
+    height: 42px !important;
+    border-radius: 10px !important;
+    background: #e8f3ec !important;
+    border: 1px solid #cfe3d6 !important;
+    color: #0a5226 !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+  }
+
+  .more-markets.is-open {
+    background: #0e7034 !important;
+    border-color: #0e7034 !important;
+    color: #fff !important;
+  }
+
+  /* All-markets panel */
+  .markets-panel {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+    order: 4 !important;
+    width: 100% !important;
+    margin: 2px 0 0 !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    border: 1px solid #d5e7dd !important;
+    background: #f8fbf9 !important;
+  }
+
+  .markets-panel__head {
+    flex-wrap: wrap;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .markets-panel__head strong {
+    font-size: 0.95rem !important;
+  }
+
+  .btn-markets-api {
+    order: 3;
+    width: 100%;
+    padding: 8px 10px !important;
+    font-size: 0.74rem !important;
+  }
+
+  .markets-close {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .market-group__odds {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .market-odd {
+    min-height: 48px !important;
+    padding: 8px !important;
+  }
+
+  .market-odd .odd-label {
+    font-size: 0.7rem !important;
+  }
+
+  .market-odd .odd-value {
+    font-size: 0.95rem !important;
+  }
+
+  /* Bet slip bottom sheet */
+  .betslip.is-open-mobile {
+    display: flex !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    max-height: min(68vh, 560px) !important;
+    z-index: 80 !important;
+    padding: 0 8px !important;
+    background: transparent !important;
+  }
+
+  .betslip.is-open-mobile .betslip-shell {
+    width: 100%;
+    max-height: min(68vh, 560px);
+    border-radius: 16px 16px 12px 12px !important;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28) !important;
+    overflow: auto;
+  }
+
+  /* Bottom app bar */
+  .mobile-nav {
+    display: grid !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 90 !important;
+  }
+
+  .toast {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+  }
+
+  .footer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .match-team {
+    font-size: 0.84rem !important;
+  }
+
+  .odd-btn .odd-value {
+    font-size: 0.86rem !important;
+  }
+
+  .market-group__odds {
+    grid-template-columns: 1fr !important;
+  }
 }

@@ -160,6 +160,9 @@ select:focus {
 }
 
 .nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
   text-align: left;
   padding: 11px 14px;
   border: 0;
@@ -529,9 +532,20 @@ select:focus {
 }
 
 .settings-form {
-  max-width: 440px;
+  max-width: 520px;
   display: grid;
   gap: 14px;
+}
+
+.settings-form .settings-span {
+  grid-column: 1 / -1;
+}
+
+.settings-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(15, 23, 42, 0.62);
 }
 
 .settings-actions {
@@ -655,6 +669,131 @@ select:focus {
 .badge--suspended {
   background: #fee2e2;
   color: #991b1b;
+}
+
+.badge--paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge--rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: auto;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.section-hint {
+  margin: 12px 16px 16px;
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.muted {
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.session-chip {
+  margin: 0 12px 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.session-chip span {
+  display: block;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.session-chip small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.job-checks {
+  grid-column: 1 / -1;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.job-checks legend {
+  padding: 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.check-pill input {
+  accent-color: #0e7034;
+}
+
+.job-tag {
+  display: inline-flex;
+  align-items: center;
+  margin: 2px 4px 2px 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #166534;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.job-tag--withdrawals { background: #fef3c7; color: #92400e; }
+.job-tag--customercare { background: #dbeafe; color: #1e40af; }
+.job-tag--crash { background: #fee2e2; color: #991b1b; }
+
+.nav-item[hidden],
+[data-access][hidden] {
+  display: none !important;
+}
+
+.prog-list {
+  display: grid;
+  gap: 12px;
+  padding: 4px 2px 8px;
 }
 
 /* Crash Control (Aviator) */

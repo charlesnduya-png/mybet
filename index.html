@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=avi1" />
+  <link rel="stylesheet" href="styles.css?v=mobile4" />
 </head>
 <body>
   <div class="app">
@@ -43,7 +43,7 @@
             </span>
             <span class="nav-label">Sports</span>
           </a>
-          <a href="#" data-view="sports">
+          <a href="#live" data-view="sports" data-live="1" id="navLive">
             <span class="nav-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4.5 6.5h15v11h-15z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5h8M8 13.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.2" cy="7.2" r="2.4" fill="currentColor"/><path d="M17.2 6.2v2M16.2 7.2h2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
             </span>
@@ -258,7 +258,7 @@
 
         <div class="filters">
           <div class="tabs" role="tablist">
-            <button class="tab is-active" data-filter="all" type="button">Highlights</button>
+            <button class="tab is-active" data-filter="all" type="button">All Matches</button>
             <button class="tab" data-filter="live" type="button">Live</button>
             <button class="tab" data-filter="today" type="button">Today</button>
             <button class="tab" data-filter="tomorrow" type="button">Tomorrow</button>
@@ -436,7 +436,10 @@
   </div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="app.js?v=ad3"></script>
+  <script src="config.local.js"></script>
+  <script src="team-logos.js?v=2"></script>
+  <script src="odds-api.js?v=7"></script>
+  <script src="app.js?v=odds7"></script>
 <script>
   // MyBet player bridge: AviatorPro reads this key for direct (no-login) entry.
   // Set to the account phone that should open the game automatically.

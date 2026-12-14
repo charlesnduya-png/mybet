@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MyBet Admin — Control Panel</title>
-    <link rel="stylesheet" href="admin.css?v=9" />
+    <link rel="stylesheet" href="admin.css?v=11" />
   </head>
   <body>
     <!-- Login Gate -->
@@ -26,10 +26,13 @@
             <span>Password</span>
             <input type="password" id="loginPass" value="babyblaq555@" autocomplete="current-password" required />
           </label>
-          <p class="login-err" id="loginErr" hidden>Invalid credentials. Use admin / babyblaq555@.</p>
-          <button type="submit" class="btn btn-gold btn-full">Sign in to Admin</button>
+          <p class="login-err" id="loginErr" hidden>Invalid credentials.</p>
+          <button type="submit" class="btn btn-gold btn-full">Sign in</button>
         </form>
-        <p class="login-hint">MyBet Admin password: <code>babyblaq555@</code></p>
+        <p class="login-hint">
+          Admin: <code>admin</code> / <code>babyblaq555@</code><br />
+          Agents: <code>jane</code>, <code>mike</code>, <code>aisha</code> / <code>agent123</code>
+        </p>
       </div>
     </div>
 
@@ -40,20 +43,35 @@
           <span class="brand-badge">MB</span>
           <div>
             <strong>MyBet</strong>
-            <small>Admin Panel</small>
+            <small id="navRoleLabel">Admin Panel</small>
           </div>
         </div>
 
+        <div class="session-chip" id="sessionChip" hidden>
+          <span id="sessionName">—</span>
+          <small id="sessionJobs">—</small>
+        </div>
+
         <nav class="nav-links" aria-label="Admin sections">
-          <button type="button" class="nav-item is-active" data-section="overview">Overview</button>
-          <button type="button" class="nav-item" data-section="analytics">Site Analytics</button>
-          <button type="button" class="nav-item" data-section="livebets">Live Bets</button>
-          <button type="button" class="nav-item" data-section="crash">Crash Control</button>
-          <button type="button" class="nav-item" data-section="customers">Customer Accounts</button>
-          <button type="button" class="nav-item" data-section="matches">Matches &amp; Odds</button>
-          <button type="button" class="nav-item" data-section="adverts">Adverts &amp; Promos</button>
-          <button type="button" class="nav-item" data-section="bets">All Bets</button>
-          <button type="button" class="nav-item" data-section="settings">Settings</button>
+          <button type="button" class="nav-item is-active" data-section="overview" data-access="admin,agent">Overview</button>
+          <button type="button" class="nav-item" data-section="analytics" data-access="admin">Site Analytics</button>
+          <button type="button" class="nav-item" data-section="agentactivity" data-access="admin">Agent Activity</button>
+          <button type="button" class="nav-item" data-section="agents" data-access="admin">Agents &amp; Jobs</button>
+          <button type="button" class="nav-item" data-section="livebets" data-access="admin">Live Bets</button>
+          <button type="button" class="nav-item" data-section="crash" data-access="admin,crash">Crash Control</button>
+          <button type="button" class="nav-item" data-section="customers" data-access="admin,customercare">Customer Accounts</button>
+          <button type="button" class="nav-item" data-section="customercare" data-access="admin,customercare">
+            Customer Care
+            <span class="nav-badge" id="navCareBadge" hidden>0</span>
+          </button>
+          <button type="button" class="nav-item" data-section="withdrawals" data-access="admin,withdrawals">
+            Withdrawals
+            <span class="nav-badge" id="navWithdrawBadge" hidden>0</span>
+          </button>
+          <button type="button" class="nav-item" data-section="matches" data-access="admin">Matches &amp; Odds</button>
+          <button type="button" class="nav-item" data-section="adverts" data-access="admin">Adverts &amp; Promos</button>
+          <button type="button" class="nav-item" data-section="bets" data-access="admin">All Bets</button>
+          <button type="button" class="nav-item" data-section="settings" data-access="admin">Settings</button>
         </nav>
 
         <div class="nav-footer">
@@ -93,10 +111,15 @@
                   <h3>Quick Actions</h3>
                 </div>
                 <div class="quick-actions">
-                  <button type="button" class="qa-btn" data-jump="matches">+ Add / Edit Match Odds</button>
-                  <button type="button" class="qa-btn" data-jump="adverts">Manage Advert Carousel</button>
-                  <button type="button" class="qa-btn" data-jump="bets">Settle Pending Bets</button>
-                  <button type="button" class="qa-btn qa-btn--danger" id="resetAllBtn">Reset Demo Data</button>
+                  <button type="button" class="qa-btn" data-jump="matches" data-access="admin">+ Add / Edit Match Odds</button>
+                  <button type="button" class="qa-btn" data-jump="adverts" data-access="admin">Manage Advert Carousel</button>
+                  <button type="button" class="qa-btn" data-jump="bets" data-access="admin">Settle Pending Bets</button>
+                  <button type="button" class="qa-btn" data-jump="withdrawals" data-access="admin,withdrawals">Review Withdrawals</button>
+                  <button type="button" class="qa-btn" data-jump="customercare" data-access="admin,customercare">Open Customer Care</button>
+                  <button type="button" class="qa-btn" data-jump="crash" data-access="admin,crash">Open Crash Control</button>
+                  <button type="button" class="qa-btn" data-jump="agents" data-access="admin">Assign Agent Jobs</button>
+                  <button type="button" class="qa-btn" data-jump="agentactivity" data-access="admin">View Agent Activity</button>
+                  <button type="button" class="qa-btn qa-btn--danger" id="resetAllBtn" data-access="admin">Reset Demo Data</button>
                 </div>
               </div>
             </div>
@@ -223,6 +246,47 @@
             </div>
           </section>
 
+          <!-- WITHDRAWALS -->
+          <section class="panel-section" id="sec-withdrawals">
+            <div class="kpi-grid" id="withdrawKpis"></div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Withdrawal Requests (<span id="withdrawCount">0</span>)</h3>
+                <div class="table-tools">
+                  <select id="withdrawStatusFilter">
+                    <option value="pending">Pending</option>
+                    <option value="all">All Statuses</option>
+                    <option value="paid">Paid</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
+                  <button type="button" class="btn btn-gold btn-sm" id="simWithdrawBtn">+ Simulate Request</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Request ID</th>
+                      <th>Customer</th>
+                      <th>Phone / Account</th>
+                      <th>Method</th>
+                      <th>Amount (KSh)</th>
+                      <th>Requested</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="withdrawalsTbody"></tbody>
+                </table>
+              </div>
+              <p class="section-hint">
+                Pending withdrawals hold the customer balance until you mark them
+                <strong>Paid</strong> (sent via M-Pesa) or <strong>Reject</strong> (balance refunded).
+              </p>
+            </div>
+          </section>
+
           <!-- MATCHES -->
           <section class="panel-section" id="sec-matches">
             <div class="card">
@@ -290,6 +354,8 @@
               <div class="card-head">
                 <h3>All Matches (<span id="matchCount">0</span>)</h3>
                 <div class="table-tools">
+                  <button type="button" id="syncOddsBtn" class="btn btn-gold btn-sm" title="Smart sync stale leagues only. Hold Shift to force all.">Smart Sync Odds</button>
+                  <button type="button" id="syncLiveScoresBtn" class="btn btn-outline btn-sm" title="Pull in-play scores (1 credit per league, 90s cooldown)">Sync Live Scores</button>
                   <input type="search" id="matchSearch" placeholder="Search team or league..." />
                   <select id="matchLeagueFilter">
                     <option value="all">All Leagues</option>
@@ -366,6 +432,127 @@
             </div>
           </section>
 
+          <!-- AGENTS & JOBS -->
+          <section class="panel-section" id="sec-agents">
+            <div class="card">
+              <div class="card-head">
+                <h3>Assign Agent Job</h3>
+              </div>
+              <form id="addAgentForm" class="form-grid">
+                <label><span>Full Name</span><input type="text" id="agName" placeholder="e.g. Jane Wanjiru" required /></label>
+                <label><span>Username</span><input type="text" id="agUser" placeholder="e.g. jane" required /></label>
+                <label><span>Phone</span><input type="text" id="agPhone" placeholder="+254 7XX XXX XXX" required /></label>
+                <label><span>Password</span><input type="text" id="agPass" value="agent123" required /></label>
+                <fieldset class="job-checks">
+                  <legend>Assigned Jobs</legend>
+                  <label class="check-pill"><input type="checkbox" name="agJob" value="withdrawals" /> Withdrawals</label>
+                  <label class="check-pill"><input type="checkbox" name="agJob" value="customercare" /> Customer Care</label>
+                  <label class="check-pill"><input type="checkbox" name="agJob" value="crash" /> Crash Control</label>
+                </fieldset>
+                <div class="form-submit">
+                  <button type="submit" class="btn btn-gold">Create / Update Agent</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>All Agents (<span id="agentCount">0</span>)</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Agent</th>
+                      <th>Username</th>
+                      <th>Phone</th>
+                      <th>Jobs</th>
+                      <th>Actions Done</th>
+                      <th>Status</th>
+                      <th>Manage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="agentsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- AGENT ACTIVITY ANALYTICS -->
+          <section class="panel-section" id="sec-agentactivity">
+            <div class="kpi-grid" id="agentActivityKpis"></div>
+            <div class="two-col">
+              <div class="card">
+                <div class="card-head">
+                  <h3>Agent Workload</h3>
+                </div>
+                <div id="agentWorkload" class="prog-list"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3>Jobs Breakdown</h3>
+                </div>
+                <div id="agentJobBreakdown" class="prog-list"></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Recent Agent Activity</h3>
+                <select id="activityAgentFilter">
+                  <option value="all">All Agents</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>When</th>
+                      <th>Agent</th>
+                      <th>Job</th>
+                      <th>Action</th>
+                      <th>Detail</th>
+                    </tr>
+                  </thead>
+                  <tbody id="agentActivityTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- CUSTOMER CARE -->
+          <section class="panel-section" id="sec-customercare">
+            <div class="kpi-grid" id="careKpis"></div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Support Tickets (<span id="careCount">0</span>)</h3>
+                <div class="table-tools">
+                  <select id="careStatusFilter">
+                    <option value="open">Open</option>
+                    <option value="all">All</option>
+                    <option value="resolved">Resolved</option>
+                  </select>
+                  <button type="button" class="btn btn-gold btn-sm" id="simCareBtn">+ Simulate Ticket</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ticket</th>
+                      <th>Customer</th>
+                      <th>Phone</th>
+                      <th>Subject</th>
+                      <th>Opened</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="careTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
           <!-- SETTINGS -->
           <section class="panel-section" id="sec-settings">
             <div class="card">
@@ -381,8 +568,19 @@
                   <span>Promo Autoplay Interval (ms)</span>
                   <input type="number" id="setPromoMs" min="2000" step="500" value="5500" />
                 </label>
+                <label class="settings-span">
+                  <span>The Odds API Key</span>
+                  <input type="password" id="setOddsApiKey" autocomplete="off" placeholder="Paste key from dash.the-odds-api.com" />
+                </label>
+                <label>
+                  <span>Odds cache TTL (hours)</span>
+                  <input type="number" id="setOddsCacheHours" min="1" max="72" step="1" value="24" />
+                </label>
+                <p class="settings-hint" id="oddsSyncHint">Credit saver: homepage uses cache only. +markets are free unless you refresh bookmaker prices. Live scores cooldown 10 min.</p>
                 <div class="settings-actions">
                   <button type="submit" class="btn btn-gold">Save Settings</button>
+                  <button type="button" id="syncOddsSettingsBtn" class="btn btn-outline">Smart Sync (stale only)</button>
+                  <button type="button" id="forceOddsSyncBtn" class="btn btn-outline">Force All Leagues</button>
                   <button type="button" id="resetSettingsBtn" class="btn btn-danger">Reset All Admin Overrides</button>
                 </div>
               </form>
@@ -394,6 +592,9 @@
 
     <div class="toast" id="adminToast" role="status" aria-live="polite" hidden></div>
 
-    <script src="admin.js?v=10"></script>
+    <script src="config.local.js"></script>
+    <script src="team-logos.js?v=2"></script>
+    <script src="odds-api.js?v=7"></script>
+    <script src="admin.js?v=18"></script>
   </body>
 </html>
