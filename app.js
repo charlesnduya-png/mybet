@@ -1439,9 +1439,34 @@ els.balanceLabel.textContent = money(state.balance);
 if (location.hash === "#news") setView("news");
 refreshOddsIfNeeded();
 
-/* Advert / promo carousel (Betika-style banner). Edit PROMO_SLIDES to change adverts.
-   Optional per slide: image (URL), href (link), theme ("a" | "b" | "c"). */
-const PROMO_SLIDES = [
+/* Advert / promo carousel.
+   Desktop: classic text/gradient slides (pre image-banner).
+   Mobile: full-bleed image ads + animated brand (unchanged). */
+const PROMO_SLIDES_DESKTOP = [
+  {
+    kicker: "Today’s special",
+    title: "Boosted odds on EPL",
+    text: "Pick 3+ legs and unlock up to 50% odds boost.",
+    cta: "Bet now",
+    theme: "a",
+  },
+  {
+    kicker: "Jackpot",
+    title: "13-game jackpot",
+    text: "Pool standing at KSh 15,240,000",
+    cta: "Play jackpot",
+    theme: "b",
+  },
+  {
+    kicker: "Advert",
+    title: "Advertise with MyBet",
+    text: "Put your brand in front of football fans every day.",
+    cta: "Contact us",
+    theme: "c",
+  },
+];
+
+const PROMO_SLIDES_MOBILE = [
   {
     kicker: "Odds Boost",
     title: "Boost your odds every day",
@@ -1470,14 +1495,25 @@ const PROMO_SLIDES = [
   },
 ];
 
-const promoState = { index: 0, timer: null, paused: false };
+const promoState = { index: 0, timer: null, paused: false, mobile: null };
+
+function isPromoMobile() {
+  return window.matchMedia("(max-width: 780px)").matches;
+}
+
+function getPromoSlides() {
+  return isPromoMobile() ? PROMO_SLIDES_MOBILE : PROMO_SLIDES_DESKTOP;
+}
 
 function renderPromo() {
   const track = document.getElementById("promoTrack");
   const dots = document.getElementById("promoDots");
   if (!track) return;
 
-  track.innerHTML = PROMO_SLIDES.map((s, i) => {
+  promoState.mobile = isPromoMobile();
+  const slides = getPromoSlides();
+
+  track.innerHTML = slides.map((s, i) => {
     const fullBleed = !!s.fullBleed && !!s.image;
     const bg = s.image
       ? fullBleed
@@ -1519,6 +1555,7 @@ function renderPromo() {
   }).join("");
 
   if (dots) dots.innerHTML = "";
+  promoState.index = 0;
 }
 
 function showPromo(next) {
@@ -1560,7 +1597,7 @@ function bindPromo() {
   document.getElementById("promoTrack").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-promo-cta]");
     if (!btn) return;
-    const slide = PROMO_SLIDES[Number(btn.dataset.promoCta)];
+    const slide = getPromoSlides()[Number(btn.dataset.promoCta)];
     if (slide?.href) window.open(slide.href, "_blank", "noopener");
     else showToast(`${slide?.cta || "Advert"} · demo`);
   });
@@ -1569,6 +1606,12 @@ function bindPromo() {
   root.addEventListener("mouseleave", () => (promoState.paused = false));
   root.addEventListener("focusin", () => (promoState.paused = true));
   root.addEventListener("focusout", () => (promoState.paused = false));
+
+  window.matchMedia("(max-width: 780px)").addEventListener("change", () => {
+    if (promoState.mobile === isPromoMobile()) return;
+    renderPromo();
+    startPromoTimer();
+  });
 
   startPromoTimer();
 }
