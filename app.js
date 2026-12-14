@@ -1475,7 +1475,7 @@ const promoState = { index: 0, timer: null, paused: false };
 function renderPromo() {
   const track = document.getElementById("promoTrack");
   const dots = document.getElementById("promoDots");
-  if (!track || !dots) return;
+  if (!track) return;
 
   track.innerHTML = PROMO_SLIDES.map((s, i) => {
     const fullBleed = !!s.fullBleed && !!s.image;
@@ -1487,13 +1487,11 @@ function renderPromo() {
     if (fullBleed) {
       return `
       <article class="promo-slide promo-slide--image${i === 0 ? " is-active" : ""}" style="${bg}" aria-hidden="${i === 0 ? "false" : "true"}" role="button" tabindex="0" data-promo-cta="${i}" aria-label="${escapeHtml(s.title || s.kicker || "Advert")}">
-        <span class="promo-ad-tag">Ad</span>
       </article>`;
     }
     if (s.animatedBrand) {
       return `
       <article class="promo-slide promo-slide--brand${i === 0 ? " is-active" : ""}" aria-hidden="${i === 0 ? "false" : "true"}" data-promo-cta="${i}">
-        <span class="promo-ad-tag">Ad</span>
         <div class="brand-ad">
           <div class="brand-ad__copy">
             <p class="brand-ad__kicker">Advertise with</p>
@@ -1511,7 +1509,6 @@ function renderPromo() {
     }
     return `
       <article class="promo-slide promo-slide--${s.theme || "a"}${i === 0 ? " is-active" : ""}" style="${bg}" aria-hidden="${i === 0 ? "false" : "true"}">
-        <span class="promo-ad-tag">Ad</span>
         <div class="promo-copy">
           <p class="promo-kicker">${escapeHtml(s.kicker || "")}</p>
           <h2>${escapeHtml(s.title || "")}</h2>
@@ -1521,15 +1518,11 @@ function renderPromo() {
       </article>`;
   }).join("");
 
-  dots.innerHTML = PROMO_SLIDES.map(
-    (_, i) =>
-      `<button type="button" role="tab" class="promo-dot${i === 0 ? " is-active" : ""}" data-promo-dot="${i}" aria-label="Advert ${i + 1}" aria-selected="${i === 0}"></button>`
-  ).join("");
+  if (dots) dots.innerHTML = "";
 }
 
 function showPromo(next) {
   const slides = document.querySelectorAll(".promo-slide");
-  const dots = document.querySelectorAll(".promo-dot");
   if (!slides.length) return;
   const count = slides.length;
   promoState.index = ((next % count) + count) % count;
@@ -1537,11 +1530,6 @@ function showPromo(next) {
     const active = i === promoState.index;
     el.classList.toggle("is-active", active);
     el.setAttribute("aria-hidden", String(!active));
-  });
-  dots.forEach((d, i) => {
-    const active = i === promoState.index;
-    d.classList.toggle("is-active", active);
-    d.setAttribute("aria-selected", String(active));
   });
 }
 
@@ -1567,12 +1555,6 @@ function bindPromo() {
   });
   document.getElementById("promoNext").addEventListener("click", () => {
     showPromo(promoState.index + 1);
-    startPromoTimer();
-  });
-  document.getElementById("promoDots").addEventListener("click", (e) => {
-    const dot = e.target.closest("[data-promo-dot]");
-    if (!dot) return;
-    showPromo(Number(dot.dataset.promoDot));
     startPromoTimer();
   });
   document.getElementById("promoTrack").addEventListener("click", (e) => {

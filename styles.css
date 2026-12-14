@@ -2841,18 +2841,10 @@ a {
     linear-gradient(135deg, #0b2a44, #07060f);
 }
 
-.promo-ad-tag {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.14);
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.75);
+.promo-ad-tag,
+.promo-dots,
+.promo-dot {
+  display: none !important;
 }
 
 .promo-copy {
