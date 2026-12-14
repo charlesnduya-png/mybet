@@ -355,6 +355,7 @@
                 <h3>All Matches (<span id="matchCount">0</span>)</h3>
                 <div class="table-tools">
                   <button type="button" id="syncOddsBtn" class="btn btn-gold btn-sm" title="Smart sync stale leagues only. Hold Shift to force all.">Smart Sync Odds</button>
+                  <button type="button" id="exportSportsbookDbBtn" class="btn btn-outline btn-sm" title="Download data/sportsbook-db.json so the live site serves fixtures without spending credits">Export DB</button>
                   <button type="button" id="syncLiveScoresBtn" class="btn btn-outline btn-sm" title="Pull in-play scores (1 credit per league, 90s cooldown)">Sync Live Scores</button>
                   <input type="search" id="matchSearch" placeholder="Search team or league..." />
                   <select id="matchLeagueFilter">
@@ -576,11 +577,12 @@
                   <span>Odds cache TTL (hours)</span>
                   <input type="number" id="setOddsCacheHours" min="1" max="72" step="1" value="24" />
                 </label>
-                <p class="settings-hint" id="oddsSyncHint">Credit saver: homepage uses cache only. +markets are free unless you refresh bookmaker prices. Live scores cooldown 10 min.</p>
+                <p class="settings-hint" id="oddsSyncHint">Credit saver: visitors load data/sportsbook-db.json (0 credits). Smart Sync spends credits, then Export DB and commit the file for everyone.</p>
                 <div class="settings-actions">
                   <button type="submit" class="btn btn-gold">Save Settings</button>
                   <button type="button" id="syncOddsSettingsBtn" class="btn btn-outline">Smart Sync (stale only)</button>
                   <button type="button" id="forceOddsSyncBtn" class="btn btn-outline">Force All Leagues</button>
+                  <button type="button" id="exportSportsbookDbBtn2" class="btn btn-outline">Export Sportsbook DB</button>
                   <button type="button" id="resetSettingsBtn" class="btn btn-danger">Reset All Admin Overrides</button>
                 </div>
               </form>
@@ -595,7 +597,7 @@
     <script src="config.js?v=1"></script>
     <script src="config.local.js"></script>
     <script src="team-logos.js?v=2"></script>
-    <script src="odds-api.js?v=8"></script>
-    <script src="admin.js?v=18"></script>
+    <script src="odds-api.js?v=9"></script>
+    <script src="admin.js?v=19"></script>
   </body>
 </html>

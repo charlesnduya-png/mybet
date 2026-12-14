@@ -11,10 +11,12 @@
   const SETTINGS_KEY = "mybet_admin_settings";
   const CACHE_META_KEY = "mybet_odds_cache_meta";
   const EVENT_MARKETS_KEY = "mybet_event_markets";
+  const SHARED_DB_URL = "data/sportsbook-db.json";
   const DEFAULT_CACHE_HOURS = 24; // odds board stays warm longer
   const EVENT_MARKETS_TTL_MS = 12 * 60 * 60 * 1000; // 12h per-match markets cache
   // Keep API market pulls cheap: 2 markets × 1 region = ~2 credits
   const EVENT_MARKET_KEYS = "btts,totals";
+  let sharedDbHydrated = false;
 
   const SPORTS = [
     { key: "soccer_epl", league: "epl", name: "Premier League" },
@@ -290,6 +292,126 @@
     return sportsbook;
   }
 
+  function buildSharedDbPayload(adminMatches, extra = {}) {
+    const matches = Array.isArray(adminMatches) ? adminMatches : loadJSON(ADMIN_MATCHES_KEY, []);
+    const sportsbook = publishSportsbook(matches);
+    const meta = loadCacheMeta();
+    return {
+      version: 1,
+      updatedAt: Date.now(),
+      source: "the-odds-api",
+      creditsUsed: extra.creditsUsed ?? 0,
+      remaining: extra.remaining ?? getSettings().lastOddsRemaining ?? null,
+      matches,
+      sportsbook,
+      meta,
+    };
+  }
+
+  function applySharedDb(db) {
+    if (!db || !Array.isArray(db.sportsbook) || !db.sportsbook.length) return null;
+    const sportsbook = db.sportsbook.filter((m) => String(m.id || "").startsWith("odds_"));
+    if (!sportsbook.length) return null;
+
+    saveJSON(SPORTSBOOK_MATCHES_KEY, sportsbook);
+    if (Array.isArray(db.matches) && db.matches.length) {
+      saveJSON(ADMIN_MATCHES_KEY, db.matches);
+    }
+    if (db.meta?.leagues) {
+      saveCacheMeta({ leagues: db.meta.leagues });
+    } else {
+      const leagues = {};
+      const at = db.updatedAt || Date.now();
+      for (const m of sportsbook) {
+        const lg = m.league === "kepl" ? "kpl" : m.league;
+        if (!lg || leagues[lg]) continue;
+        leagues[lg] = { at, count: 0, fromSharedDb: true };
+      }
+      for (const lg of Object.keys(leagues)) {
+        leagues[lg].count = sportsbook.filter((m) => (m.league === "kepl" ? "kpl" : m.league) === lg).length;
+      }
+      saveCacheMeta({ leagues });
+    }
+
+    const settings = getSettings();
+    settings.lastOddsSync = db.updatedAt || Date.now();
+    if (db.remaining != null) settings.lastOddsRemaining = db.remaining;
+    settings.lastOddsFromSharedDb = true;
+    saveJSON(SETTINGS_KEY, settings);
+    sharedDbHydrated = true;
+    return {
+      count: sportsbook.length,
+      sportsbook,
+      updatedAt: db.updatedAt || Date.now(),
+      source: "shared-db",
+      creditsUsed: 0,
+    };
+  }
+
+  /**
+   * Load the shared site database (0 Odds API credits).
+   * Prefer this over live API for all visitors.
+   */
+  async function hydrateFromSharedDb(options = {}) {
+    const force = !!options.force;
+    if (sharedDbHydrated && !force) {
+      const board = loadJSON(SPORTSBOOK_MATCHES_KEY, []);
+      if (board.some((m) => String(m.id || "").startsWith("odds_"))) {
+        return { hydrated: true, skipped: true, reason: "already-hydrated", sportsbook: board, creditsUsed: 0 };
+      }
+    }
+
+    const local = loadJSON(SPORTSBOOK_MATCHES_KEY, []);
+    const localHasApi = local.some((m) => String(m.id || "").startsWith("odds_"));
+    const meta = loadCacheMeta();
+    const anyFresh = SPORTS.some((s) => isLeagueFresh(s.league, meta));
+    if (localHasApi && anyFresh && !force) {
+      sharedDbHydrated = true;
+      return { hydrated: true, skipped: true, reason: "local-fresh", sportsbook: local, creditsUsed: 0 };
+    }
+
+    try {
+      const bust = `v=${Date.now()}`;
+      const res = await fetch(`${SHARED_DB_URL}?${bust}`, { cache: "no-store" });
+      if (!res.ok) {
+        return { hydrated: false, reason: `http-${res.status}`, creditsUsed: 0, sportsbook: local };
+      }
+      const db = await res.json();
+      const ageMs = db?.updatedAt ? Date.now() - db.updatedAt : null;
+      const maxAgeMs = cacheHours() * 3600 * 1000;
+      // Always prefer shared DB over empty local; skip only if local is fresher
+      if (localHasApi && anyFresh && ageMs != null && meta) {
+        const localAt = Math.max(0, ...Object.values(meta.leagues || {}).map((r) => r?.at || 0));
+        if (localAt && db.updatedAt && localAt >= db.updatedAt && !force) {
+          sharedDbHydrated = true;
+          return { hydrated: true, skipped: true, reason: "local-newer", sportsbook: local, creditsUsed: 0 };
+        }
+      }
+      if (ageMs != null && ageMs > maxAgeMs * 2 && localHasApi && !force) {
+        // Shared DB very stale but local has data — keep local
+        sharedDbHydrated = true;
+        return { hydrated: true, skipped: true, reason: "shared-stale", sportsbook: local, ageMs, creditsUsed: 0 };
+      }
+      const applied = applySharedDb(db);
+      if (!applied) return { hydrated: false, reason: "empty-db", creditsUsed: 0, sportsbook: local };
+      return { hydrated: true, ...applied, ageMs };
+    } catch (err) {
+      return { hydrated: false, reason: err.message || String(err), creditsUsed: 0, sportsbook: local };
+    }
+  }
+
+  function downloadSharedDb(adminMatches, extra = {}) {
+    const payload = buildSharedDbPayload(adminMatches, extra);
+    const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sportsbook-db.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    return payload;
+  }
+
   function mergeAdminMatches(existing, incoming, leagueIds) {
     const drop = new Set(leagueIds);
     const kept = (existing || []).filter((m) => !drop.has(m.league));
@@ -351,7 +473,21 @@
           sportsbook: board,
         };
       }
-      // No real fixtures yet → one-time load of all leagues so the board is real
+      // No local fixtures: public site must NOT burn credits — shared DB should hydrate first
+      if (!options.allowApiBootstrap) {
+        return {
+          count: 0,
+          fetched: 0,
+          creditsUsed: 0,
+          remaining: getSettings().lastOddsRemaining ?? null,
+          errors: [],
+          skipped: true,
+          reason: "await-shared-db",
+          adminMatches: loadJSON(ADMIN_MATCHES_KEY, []),
+          sportsbook: board,
+        };
+      }
+      // Admin / explicit bootstrap may spend credits once
       sports = [...SPORTS];
     } else if (options.league) {
       const sport = sportForLeague(options.league);
@@ -901,6 +1037,7 @@
     SPORTS,
     ADMIN_MATCHES_KEY,
     SPORTSBOOK_MATCHES_KEY,
+    SHARED_DB_URL,
     DEFAULT_CACHE_HOURS,
     LIVE_SCORE_MIN_MS,
     EVENT_MARKETS_TTL_MS,
@@ -919,5 +1056,9 @@
     loadSportsbookMatches,
     cacheStatus,
     sportForLeague,
+    hydrateFromSharedDb,
+    applySharedDb,
+    buildSharedDbPayload,
+    downloadSharedDb,
   };
 })(typeof window !== "undefined" ? window : globalThis);

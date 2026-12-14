@@ -483,36 +483,44 @@ let MATCHES = loadMatchBoard();
 let oddsFetchBusy = false;
 
 async function refreshOddsIfNeeded() {
-  if (!window.MyBetOdds?.syncLiveOdds || oddsFetchBusy) return;
-  const key = window.MyBetOdds.getApiKey?.();
-  if (!key) return;
-  const hasApi = MATCHES.some((m) => String(m.id || "").startsWith("odds_"));
+  if (oddsFetchBusy) return;
   oddsFetchBusy = true;
   try {
+    const hasApi = MATCHES.some((m) => String(m.id || "").startsWith("odds_"));
     if (!hasApi) {
       els.matches.innerHTML = `<div class="match-empty">Loading live fixtures…</div>`;
     }
-    const result = await window.MyBetOdds.syncLiveOdds({ apiKey: key, bootstrap: true });
-    if (result?.sportsbook?.length) {
-      MATCHES = mergeBoard(result.sportsbook);
-      state.league = "all";
-      state.filter = "all";
-      document.querySelectorAll(".league").forEach((b) => {
-        b.classList.toggle("is-active", b.dataset.league === "all");
-      });
-      document.querySelectorAll(".tab").forEach((t) => {
-        t.classList.toggle("is-active", t.dataset.filter === "all");
-      });
-      renderMatches();
-      if (result.creditsUsed > 0) {
-        showToast(`Live fixtures · ${MATCHES.length} matches`);
+
+    // Shared DB first — 0 Odds API credits for every visitor
+    if (window.MyBetOdds?.hydrateFromSharedDb) {
+      const shared = await window.MyBetOdds.hydrateFromSharedDb();
+      if (shared?.sportsbook?.length) {
+        MATCHES = mergeBoard(shared.sportsbook);
+        if (MATCHES.length) {
+          state.league = "all";
+          state.filter = "all";
+          document.querySelectorAll(".league").forEach((b) => {
+            b.classList.toggle("is-active", b.dataset.league === "all");
+          });
+          document.querySelectorAll(".tab").forEach((t) => {
+            t.classList.toggle("is-active", t.dataset.filter === "all");
+          });
+          renderMatches();
+          return;
+        }
       }
-    } else if (!MATCHES.length) {
-      els.matches.innerHTML = `<div class="match-empty">No live fixtures right now. Try again shortly.</div>`;
     }
+
+    // Fallback: local cache only (still 0 credits). Admin Smart Sync spends credits on purpose.
+    MATCHES = loadMatchBoard();
+    if (MATCHES.length) {
+      renderMatches();
+      return;
+    }
+    els.matches.innerHTML = `<div class="match-empty">Fixtures updating. Open Admin → Smart Sync Odds, then publish the sportsbook DB.</div>`;
   } catch (err) {
     if (!MATCHES.length) {
-      els.matches.innerHTML = `<div class="match-empty">Could not load live fixtures.</div>`;
+      els.matches.innerHTML = `<div class="match-empty">Could not load fixtures from cache.</div>`;
     }
   } finally {
     oddsFetchBusy = false;
@@ -520,28 +528,10 @@ async function refreshOddsIfNeeded() {
 }
 
 async function ensureLeagueOdds(league) {
-  if (!window.MyBetOdds?.syncLiveOdds || !league || league === "all" || league === "live") return;
-  if (!window.MyBetOdds.sportForLeague?.(league)) return;
-  if (oddsFetchBusy) return;
-  const key = window.MyBetOdds.getApiKey?.();
-  if (!key) return;
-  if (window.MyBetOdds.isLeagueFresh?.(league)) return;
-
-  oddsFetchBusy = true;
-  try {
-    const result = await window.MyBetOdds.syncLiveOdds({ apiKey: key, league });
-    if (result?.skipped || !result?.sportsbook) return;
-    MATCHES = mergeBoard(result.sportsbook);
-    renderMatches();
-    if (result.creditsUsed > 0) {
-      const left = result.remaining != null ? ` · ${result.remaining} left` : "";
-      showToast(`Updated ${league.toUpperCase()} · 1 credit${left}`);
-    }
-  } catch (err) {
-    showToast(err.message || "Odds refresh failed");
-  } finally {
-    oddsFetchBusy = false;
-  }
+  // League clicks stay on shared/local cache only — never spend Odds API credits here
+  if (!league || league === "all" || league === "live") return;
+  if (window.MyBetOdds?.isLeagueFresh?.(league)) return;
+  if (MATCHES.some((m) => m.league === league || (league === "kepl" && m.league === "kepl"))) return;
 }
 
 let livePollTimer = null;
@@ -566,6 +556,14 @@ function startLivePolling() {
 }
 
 async function syncLiveNow(options = {}) {
+  // Public site: live board uses shared/local DB only (0 credits).
+  // Admin "Sync Live Scores" is the only place that spends score credits.
+  if (!options.force) {
+    MATCHES = loadMatchBoard();
+    renderMatches();
+    if (!options.quiet) showToast("Live board from cache · 0 credits");
+    return;
+  }
   if (!window.MyBetOdds?.syncLiveScores || oddsFetchBusy) return;
   const key = window.MyBetOdds.getApiKey?.();
   if (!key) return;
@@ -573,7 +571,7 @@ async function syncLiveNow(options = {}) {
   try {
     const result = await window.MyBetOdds.syncLiveScores({
       apiKey: key,
-      force: !!options.force,
+      force: true,
     });
     if (result?.sportsbook) {
       MATCHES = mergeBoard(result.sportsbook);

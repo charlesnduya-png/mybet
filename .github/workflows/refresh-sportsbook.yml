@@ -1,0 +1,37 @@
+name: Refresh sportsbook DB
+
+on:
+  schedule:
+    # Twice daily — keeps fixtures fresh without visitor API pulls
+    - cron: "15 6,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Pull Odds API into shared DB
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: node scripts/refresh-sportsbook-db.mjs
+
+      - name: Commit sportsbook DB
+        run: |
+          git config user.name "mybet-bot"
+          git config user.email "bot@mybet.local"
+          git add data/sportsbook-db.json
+          if git diff --staged --quiet; then
+            echo "No sportsbook DB changes"
+          else
+            git commit -m "chore: refresh shared sportsbook DB (credit saver)"
+            git push
+          fi

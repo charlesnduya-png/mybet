@@ -172,8 +172,19 @@ function fillOddsSettingsFields() {
     const when = settings.lastOddsSync
       ? new Date(settings.lastOddsSync).toLocaleString("en-KE")
       : "never";
-    hint.textContent = `Credit saver on: board cache ${ttl}h, markets free by default, live scores 10min cooldown. Stale leagues if Smart Sync: ${stale}. Last: ${when} · ${left}.`;
+    hint.textContent = `Visitors use shared DB (0 credits). Board TTL ${ttl}h. Smart Sync stale leagues: ~${stale} credit(s). Last API: ${when} · ${left}. After sync, Export DB → replace data/sportsbook-db.json → push.`;
   }
+}
+
+function exportSportsbookDb() {
+  if (!window.MyBetOdds?.downloadSharedDb) {
+    showToast("Odds module missing export");
+    return;
+  }
+  const payload = window.MyBetOdds.downloadSharedDb(matches, {
+    remaining: settings.lastOddsRemaining,
+  });
+  showToast(`Exported sportsbook DB · ${payload.sportsbook?.length || 0} matches — replace data/sportsbook-db.json and push`);
 }
 
 async function runOddsSync(btn, force = false) {
@@ -211,7 +222,7 @@ async function runOddsSync(btn, force = false) {
     b.textContent = "Syncing…";
   });
   try {
-    const result = await window.MyBetOdds.syncLiveOdds({ apiKey, force });
+    const result = await window.MyBetOdds.syncLiveOdds({ apiKey, force, allowApiBootstrap: true });
     matches = result.adminMatches;
     settings = loadJSON(STORAGE_KEYS.settings, settings);
     fillOddsSettingsFields();
@@ -221,6 +232,20 @@ async function runOddsSync(btn, force = false) {
     } else {
       const left = result.remaining != null ? ` · ${result.remaining} left` : "";
       showToast(`Synced ${result.fetched} fixtures · ${result.creditsUsed} credit(s)${left}`);
+      // Keep site-wide DB in sync locally, then download for commit/publish
+      window.MyBetOdds.applySharedDb?.(
+        window.MyBetOdds.buildSharedDbPayload?.(matches, {
+          creditsUsed: result.creditsUsed,
+          remaining: result.remaining,
+        })
+      );
+      if (result.creditsUsed > 0) {
+        window.MyBetOdds.downloadSharedDb?.(matches, {
+          creditsUsed: result.creditsUsed,
+          remaining: result.remaining,
+        });
+        showToast("Downloaded sportsbook-db.json — put it in /data and push to update live site");
+      }
     }
   } catch (err) {
     showToast(err.message || "Odds sync failed");
@@ -406,10 +431,19 @@ function renderAll() {
   publishSportsbookMatches();
 }
 
-function initAdmin() {
+async function initAdmin() {
   document.getElementById("loginGate").hidden = true;
   document.getElementById("adminShell").hidden = false;
   applyAccessControl();
+  try {
+    const shared = await window.MyBetOdds?.hydrateFromSharedDb?.();
+    if (shared?.hydrated && Array.isArray(shared.sportsbook) && shared.sportsbook.length) {
+      matches = loadJSON(STORAGE_KEYS.matches, matches);
+      settings = loadJSON(STORAGE_KEYS.settings, settings);
+    }
+  } catch {
+    /* keep local */
+  }
   renderAll();
   const firstNav = [...document.querySelectorAll(".nav-item")].find((b) => !b.hidden);
   if (firstNav) switchSection(firstNav.dataset.section);
@@ -610,6 +644,8 @@ document.getElementById("syncOddsSettingsBtn")?.addEventListener("click", (e) =>
 document.getElementById("forceOddsSyncBtn")?.addEventListener("click", (e) => {
   runOddsSync(e.currentTarget, true);
 });
+document.getElementById("exportSportsbookDbBtn")?.addEventListener("click", exportSportsbookDb);
+document.getElementById("exportSportsbookDbBtn2")?.addEventListener("click", exportSportsbookDb);
 
 async function runLiveScoreSync(btn) {
   if (!window.MyBetOdds?.syncLiveScores) {
