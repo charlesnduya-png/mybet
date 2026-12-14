@@ -1486,8 +1486,7 @@ function renderPromo() {
       : "";
     if (fullBleed) {
       return `
-      <article class="promo-slide promo-slide--image${i === 0 ? " is-active" : ""}" aria-hidden="${i === 0 ? "false" : "true"}" role="button" tabindex="0" data-promo-cta="${i}" aria-label="${escapeHtml(s.title || s.kicker || "Advert")}">
-        <img class="promo-slide__img" src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title || s.kicker || "Advert")}" decoding="async" />
+      <article class="promo-slide promo-slide--image${i === 0 ? " is-active" : ""}" style="${bg}" aria-hidden="${i === 0 ? "false" : "true"}" role="button" tabindex="0" data-promo-cta="${i}" aria-label="${escapeHtml(s.title || s.kicker || "Advert")}">
         <span class="promo-ad-tag">Ad</span>
       </article>`;
     }
