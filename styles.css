@@ -2778,7 +2778,8 @@ a {
 
 @media (max-width: 640px) {
   .promo {
-    height: 150px;
+    height: auto;
+    aspect-ratio: 694 / 183;
   }
 
   .promo-slide {
@@ -3224,7 +3225,8 @@ html {
 }
 
 .promo {
-  height: 190px;
+  height: auto;
+  aspect-ratio: 694 / 183;
 }
 
 @media (min-width: 1500px) {
@@ -3240,7 +3242,8 @@ html {
   }
 
   .promo {
-    height: 230px;
+    height: auto;
+    aspect-ratio: 694 / 183;
   }
 }
 
@@ -4120,7 +4123,8 @@ html {
   }
 
   .promo {
-    height: 148px;
+    height: auto;
+    aspect-ratio: 694 / 183;
     border-radius: 10px;
   }
 
